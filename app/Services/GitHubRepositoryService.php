@@ -32,7 +32,7 @@ class GitHubRepositoryService
 
         $request = Http::timeout(3)
             ->accept('application/vnd.github+json')
-            ->withHeaders(['User-Agent' => 'Dikasir']);
+            ->withHeaders(['User-Agent' => 'RitelSuma']);
 
         $token = config('services.github.token');
 

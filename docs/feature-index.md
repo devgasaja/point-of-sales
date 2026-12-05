@@ -1,6 +1,6 @@
 # Feature Index
 
-Peta fitur Dikasir: **fitur -> dokumen -> permission**.
+Peta fitur RitelSuma: **fitur -> dokumen -> permission**.
 
 Halaman ini melengkapi [`README.md`](README.md). README menjawab *"dokumen apa
 saja yang ada"*; halaman ini menjawab *"fitur X butuh permission apa"*.

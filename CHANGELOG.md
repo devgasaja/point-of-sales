@@ -37,7 +37,7 @@ All notable application releases are listed here. Git tags using the same
 - **Dine-in sessions and bills**: a table session now holds multiple order rounds that accumulate into one bill, cashiers can send a POS cart to an existing bill, and voiding a round cancels its kitchen ticket.
 - **Menu modifiers**: modifier groups, product assignments and per-product overrides, a modifier picker in the POS cart, and modifier/note support in the web and REST checkout payloads.
 - **REST API v1**: versioned controller and route layout for the public API, plus `api_step_up` middleware and a password-confirmation endpoint for sensitive operations.
-- **Brand identity**: Dikasir "Nota Centang" logo (horizontal, stacked, symbol, wordmark), favicons, PWA icons, and brand guidelines; the new lockup replaces the previous mark across app chrome, auth screens, and the landing page.
+- **Brand identity**: RitelSuma "Nota Centang" logo (horizontal, stacked, symbol, wordmark), favicons, PWA icons, and brand guidelines; the new lockup replaces the previous mark across app chrome, auth screens, and the landing page.
 - **Bilingual public site**: Indonesian and English translations for the landing page and the features, documentation, roadmap, and contributing pages, with theme and language toggles that persist in the browser.
 - **SEO and attribution**: per-page titles, descriptions, canonical URLs and `hreflang` alternates; JSON-LD `SoftwareApplication`/`Person` structured data crediting the author; author links in the site footer and the dashboard sidebar.
 - **Public roadmap timeline**: upcoming stages and shipped releases on a timeline grouped by year, expandable release cards, and the latest commit from the public repository.
@@ -54,7 +54,7 @@ All notable application releases are listed here. Git tags using the same
 - `DineInSettingsSeeder` now sets `dine_in_pay_online_enabled = 0` to match the enforced behavior (only `pay_at_counter` is accepted).
 - `seed:demo` and `DemoSeeder` output now lists all three demo accounts with role and outlet scope.
 - Landing page: dedicated workflow section, floating SaaS-style navigation and footer, official tech-stack logos, and smooth in-page anchor scrolling.
-- Composer and npm metadata now describe Dikasir instead of the Laravel skeleton.
+- Composer and npm metadata now describe RitelSuma instead of the Laravel skeleton.
 
 ### Fixed
 

@@ -9,6 +9,7 @@ use App\Models\Receivable;
 use App\Models\Setting;
 use App\Models\Transaction;
 use App\Models\Warehouse;
+use App\Services\Brand\BrandService;
 use App\Services\OutletAccessService;
 use App\Services\ThermalPrintService;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -56,7 +57,7 @@ class DocumentController extends Controller
         }
 
         return [
-            'name' => Setting::getForOutlet('store_name', $outlet, 'Dikasir'),
+            'name' => Setting::getForOutlet('store_name', $outlet, app(BrandService::class)->get('app_name')),
             'logo' => $logo,
             'logo_data' => $logoData,
             'address' => Setting::getForOutlet('store_address', $outlet, ''),

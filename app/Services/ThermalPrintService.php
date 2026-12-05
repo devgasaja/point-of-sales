@@ -7,13 +7,14 @@ use App\Models\CashierShift;
 use App\Models\Setting;
 use App\Models\ShiftCashMovement;
 use App\Models\Transaction;
+use App\Services\Brand\BrandService;
 
 class ThermalPrintService
 {
     public function generateReceiptText(Transaction $transaction, string $paperSize = '80mm'): string
     {
         $outlet = $transaction->warehouse?->outlet;
-        $storeName = Setting::getForOutlet('store_name', $outlet, 'Dikasir');
+        $storeName = Setting::getForOutlet('store_name', $outlet, app(BrandService::class)->get('app_name'));
         $storeAddress = Setting::getForOutlet('store_address', $outlet, '');
         $storePhone = Setting::getForOutlet('store_phone', $outlet, '');
         $maxWidth = $paperSize === '58mm' ? 32 : 48;
@@ -127,7 +128,7 @@ class ThermalPrintService
     public function generateShiftReportText(CashierShift $shift, string $paperSize = '80mm', string $reportType = 'X'): string
     {
         $outlet = $shift->warehouse?->outlet;
-        $storeName = Setting::getForOutlet('store_name', $outlet, 'Dikasir');
+        $storeName = Setting::getForOutlet('store_name', $outlet, app(BrandService::class)->get('app_name'));
         $storeAddress = Setting::getForOutlet('store_address', $outlet, '');
         $maxWidth = $paperSize === '58mm' ? 32 : 48;
         $isX = $reportType === 'X';

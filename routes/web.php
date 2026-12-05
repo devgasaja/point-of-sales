@@ -50,6 +50,7 @@ use App\Http\Controllers\Apps\System\TourController;
 use App\Http\Controllers\Apps\TransactionController;
 use App\Http\Controllers\Apps\UnitController;
 use App\Http\Controllers\Apps\WarehouseController;
+use App\Http\Controllers\Public\BrandIconController;
 use App\Http\Controllers\Public\DineMenuController;
 use App\Http\Controllers\Public\DineOrderController;
 use App\Http\Controllers\Public\PublicPortalController;
@@ -62,6 +63,13 @@ use App\Services\GitHubRepositoryService;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
+// White-label brand assets. Public so guest pages (login, setup, welcome)
+// render the configured brand rather than the bundled defaults.
+Route::get('/brand/icon/{size}.png', [BrandIconController::class, 'icon'])
+    ->where('size', '16|32|48|180|192|512')
+    ->name('brand.icon');
+Route::get('/manifest.json', [BrandIconController::class, 'manifest'])->name('brand.manifest');
 
 Route::get('/', function () {
     if (! Setting::getBool('app_setup_completed', false)) {

@@ -1,7 +1,7 @@
 {
-    "name": "aryadwiputra/dikasir",
+    "name": "gasaja/ritelsuma",
     "type": "project",
-    "description": "Dikasir — open source point of sale (POS) for small businesses: multi-warehouse inventory, purchasing, receivables, CRM, WhatsApp, offline mode, and REST API.",
+    "description": "RitelSuma — open source point of sale (POS) for small businesses: multi-warehouse inventory, purchasing, receivables, CRM, WhatsApp, offline mode, and REST API.",
     "keywords": [
         "pos",
         "point-of-sale",

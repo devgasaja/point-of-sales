@@ -12,6 +12,7 @@ use App\Models\Receivable;
 use App\Models\Setting;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Services\Brand\BrandService;
 use App\Services\CashierShiftService;
 use App\Services\OutletAccessService;
 use App\Services\PayableAgingService;
@@ -31,6 +32,7 @@ class SharedProps
         private CashierShiftService $cashierShiftService,
         private PayableAgingService $payableAgingService,
         private ReceivableService $receivableService,
+        private BrandService $brand,
     ) {}
 
     public function share(Request $request): array
@@ -47,6 +49,7 @@ class SharedProps
         return [
             'auth' => $this->auth($user, $activeShift, $activeOutlet, $availableOutlets),
             'locale' => $this->locale(),
+            'brand' => $this->brand->toArray(),
             'lowStockNotifications' => $user ? $this->lowStockNotifications($user, $warehouseIds, $includeLegacy) : [],
             'expiringBatchNotifications' => $user ? $this->expiringBatchNotifications($warehouseIds) : [],
             'receivableNotifications' => $user ? $this->receivableNotifications($warehouseIds) : [],
@@ -271,7 +274,7 @@ class SharedProps
     private function storeProfile(?Outlet $outlet): array
     {
         $storeProfile = [
-            'name' => 'Dikasir',
+            'name' => $this->brand->get('app_name'),
             'logo' => null,
             'address' => '',
             'phone' => '',
@@ -284,14 +287,16 @@ class SharedProps
             return $storeProfile;
         }
 
-        $logo = Setting::getForOutlet('store_logo', $outlet);
+        // Fall back to the global brand logo so guest pages and outlet-less
+        // contexts still show the configured logo instead of nothing.
+        $logo = Setting::getForOutlet('store_logo', $outlet) ?: $this->brand->get('store_logo');
         if ($logo && ! str_starts_with($logo, 'http') && ! str_starts_with($logo, '/storage')) {
             $logo = asset('storage/'.ltrim($logo, '/'));
         }
 
         return [
-            'name' => Setting::getForOutlet('store_name', $outlet, 'Dikasir'),
-            'logo' => $logo,
+            'name' => Setting::getForOutlet('store_name', $outlet, $this->brand->get('app_name')),
+            'logo' => $logo ?: null,
             'address' => Setting::getForOutlet('store_address', $outlet, ''),
             'phone' => Setting::getForOutlet('store_phone', $outlet, ''),
             'email' => Setting::getForOutlet('store_email', $outlet, ''),

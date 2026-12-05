@@ -5,8 +5,10 @@ import {
     IconPackage,
 } from "@tabler/icons-react";
 import { formatCurrency, formatDate } from "@/Utils/format";
+import { useBrand } from "@/Context/BrandContext";
 
 export default function ShippingLabel({ transaction, store = {} }) {
+    const brand = useBrand();
     const SimpleBarcode = ({ value }) => {
         const bars = (value || "").split("").map((char, idx) => {
             const weight = (char.charCodeAt(0) + idx * 17) % 4;
@@ -26,7 +28,7 @@ export default function ShippingLabel({ transaction, store = {} }) {
         );
     };
 
-    const storeName = store?.name || "Dikasir";
+    const storeName = store?.name || brand.name;
     const storeInitial = storeName?.[0] || "T";
     const storeLogo = store?.logo;
     const customer = transaction?.customer || {};

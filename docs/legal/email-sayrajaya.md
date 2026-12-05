@@ -9,13 +9,13 @@ simpan buktinya (PDF/email) dan ubah baris `Status:` pada `NOTICE`.
 ## Email
 
 **Kepada:** sayrajaya@gmail.com
-**Subjek:** Konfirmasi kontribusi kode — repositori Dikasir (point-of-sales)
+**Subjek:** Konfirmasi kontribusi kode — repositori RitelSuma (point-of-sales)
 
 ---
 
 Halo Sayrajaya,
 
-Saya Arya Dwi Putra, maintainer proyek **Dikasir** (sebelumnya dikenal sebagai
+Saya Arya Dwi Putra, maintainer proyek **RitelSuma** (sebelumnya dikenal sebagai
 *aplikasi point of sales*) di <https://github.com/aryadwiputra/point-of-sales>.
 
 Saya sedang merapikan catatan provenance dan lisensi proyek. Dalam riwayat
@@ -46,8 +46,8 @@ Terima kasih atas waktunya, dan terima kasih atas bantuan Anda pada proyek ini.
 
 Salam,
 **Arya Dwi Putra**
-Maintainer Dikasir
-<https://dikasir.web.id> · <https://github.com/aryadwiputra/point-of-sales>
+Maintainer RitelSuma
+<https://ritel.edusuma.id> · <https://github.com/aryadwiputra/point-of-sales>
 
 ---
 

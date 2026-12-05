@@ -47,6 +47,7 @@ use App\Http\Controllers\Api\V1\UnitController as V1UnitController;
 use App\Http\Controllers\Api\V1\UserController as V1UserController;
 use App\Http\Controllers\Api\V1\WarehouseController;
 use App\Http\Controllers\Api\V1\Webhooks\PaymentWebhookController;
+use App\Services\Brand\BrandService;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -66,6 +67,12 @@ Route::prefix('webhooks')->group(function () {
 });
 
 Route::prefix('v1')->group(function () {
+    // Branding (public) — lets mobile/PWA clients render the configured
+    // identity before authenticating.
+    Route::get('/brand', function (BrandService $brand) {
+        return response()->json(['data' => $brand->toArray()]);
+    })->middleware('throttle:api')->name('api.brand.show');
+
     // Auth (public)
     Route::prefix('auth')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('api.auth.login');

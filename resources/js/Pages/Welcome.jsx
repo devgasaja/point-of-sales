@@ -161,12 +161,12 @@ export default function Welcome() {
                                     <div className="w-3 h-3 rounded-full bg-green-400" />
                                 </div>
                                 <div className="flex-1 text-center text-xs text-slate-500">
-                                    dikasir.web.id
+                                    ritel.edusuma.id
                                 </div>
                             </div>
                             <img
                                 src="/media/revamp-pos.png"
-                                alt="Preview POS Dikasir"
+                                alt="Preview POS RitelSuma"
                                 className="w-full"
                                 loading="lazy"
                             />

@@ -198,7 +198,7 @@
       "title": "Sign In",
       "subtitle": "Welcome Back",
       "description": "Sign in to access your dashboard",
-      "appName": "Dikasir",
+      "appName": "RitelSuma",
       "email": "Email",
       "emailPlaceholder": "name@email.com",
       "password": "Password",
@@ -218,7 +218,7 @@
         "Multi User"
       ],
       "demoTitle": "Demo Accounts",
-      "demoDescription": "Try Dikasir with the Cafeatrya demo dataset. Password for every account: password. Click an account to autofill the form.",
+      "demoDescription": "Try RitelSuma with the Cafeatrya demo dataset. Password for every account: password. Click an account to autofill the form.",
       "demoAccounts": [
         {
           "email": "arya@gmail.com",

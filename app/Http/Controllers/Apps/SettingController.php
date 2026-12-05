@@ -11,6 +11,7 @@ use App\Http\Requests\Settings\UpdateStoreProfileRequest;
 use App\Http\Requests\Settings\UpdateWhatsappSettingsRequest;
 use App\Models\Setting;
 use App\Services\AuditLogService;
+use App\Services\Brand\BrandService;
 use App\Services\LoyaltyService;
 use App\Services\OutletAccessService;
 use App\Services\WhatsAppService;
@@ -26,6 +27,14 @@ class SettingController extends Controller
         protected readonly WhatsAppService $whatsAppService,
         protected readonly OutletAccessService $outletAccessService
     ) {}
+
+    /**
+     * Drop the memoised brand so the next render sees fresh values.
+     */
+    protected function forgetBrandCache(): void
+    {
+        app(BrandService::class)->flush();
+    }
 
     /**
      * Show the target settings page
@@ -65,6 +74,8 @@ class SettingController extends Controller
     public function storeProfile()
     {
         $outlet = $this->outletAccessService->activeOutlet(request());
+        $brand = app(BrandService::class);
+
         $settings = [
             'store_name' => Setting::getForOutlet('store_name', $outlet, ''),
             'store_logo' => Setting::getForOutlet('store_logo', $outlet, ''),
@@ -78,8 +89,27 @@ class SettingController extends Controller
             'tax_default_rate' => Setting::get('tax_default_rate', '11.00'),
         ];
 
+        // White-label fields edited from the appearance/copy tabs. These are
+        // global-only, but `store_name`/`store_logo` already resolved above
+        // from the active outlet, so they must not be overwritten here.
+        $outletScoped = [
+            'store_name', 'store_logo', 'store_address', 'store_phone',
+            'store_email', 'store_website', 'store_city',
+        ];
+
+        foreach (array_keys(BrandService::DEFAULTS) as $key) {
+            if (in_array($key, $outletScoped, true)) {
+                continue;
+            }
+
+            $settings[$key] = $brand->get($key);
+        }
+
         return Inertia::render('Dashboard/Settings/Store', [
             'settings' => $settings,
+            'brand' => $brand->toArray(),
+            'fontOptions' => BrandService::FONTS,
+            'presets' => BrandService::PRESETS,
         ]);
     }
 
@@ -119,9 +149,15 @@ class SettingController extends Controller
         Setting::setForOutlet('store_website', $validated['store_website'] ?? null, $outlet, 'Website toko');
         Setting::setForOutlet('store_city', $validated['store_city'] ?? null, $outlet, 'Kota/Kabupaten toko');
         Setting::setForOutlet('store_logo', $logoPath, $outlet, 'Logo toko');
+        // Brand assets are deployment-wide: guest pages (login, setup) cannot
+        // resolve an outlet-scoped logo, so mirror it to the global scope.
+        Setting::set('store_logo', $logoPath, 'Logo toko (global/brand)');
+        $this->forgetBrandCache();
         Setting::set('store_npwp', $validated['store_npwp'] ?? null, 'NPWP Toko');
         Setting::set('store_nib', $validated['store_nib'] ?? null, 'NIB Toko');
         Setting::set('tax_default_rate', $validated['tax_default_rate'] ?? null, 'Default tarif PPN (%)');
+
+        $this->saveBrandSettings($request, $validated);
 
         $this->auditLogService->log(
             event: 'store.setting.updated',
@@ -143,6 +179,88 @@ class SettingController extends Controller
         );
 
         return back()->with('success', 'Profil toko berhasil diperbarui');
+    }
+
+    /**
+     * Persist every white-label field edited from the store settings page.
+     *
+     * All of these are global (outlet_id = NULL) because brand identity is
+     * deployment-wide, not per-outlet.
+     *
+     * @param  array<string, mixed>  $validated
+     */
+    protected function saveBrandSettings(Request $request, array $validated): void
+    {
+        $textFields = [
+            'app_name',
+            'tagline',
+            'primary_color',
+            'accent_color',
+            'on_primary_color',
+            'heading_font',
+            'body_font',
+            'font_scale',
+            'receipt_font',
+            'receipt_footer',
+            'copyright_text',
+            'login_welcome',
+            'support_whatsapp',
+            'support_email',
+            'legal_company_name',
+            'legal_terms_url',
+            'legal_privacy_url',
+            'locale',
+            'timezone',
+            'currency_code',
+            'currency_symbol',
+            'currency_position',
+            'currency_decimals',
+            'currency_thousands_sep',
+            'currency_decimal_sep',
+            'date_format',
+            'theme_color',
+        ];
+
+        foreach ($textFields as $field) {
+            if (array_key_exists($field, $validated)) {
+                Setting::set($field, $validated[$field]);
+            }
+        }
+
+        // Booleans always have a definite value, so absence means "off".
+        foreach (['receipt_show_logo', 'show_demo_accounts'] as $flag) {
+            if ($request->has($flag)) {
+                Setting::set($flag, filter_var($request->input($flag), FILTER_VALIDATE_BOOL) ? '1' : '0');
+            }
+        }
+
+        // Optional image slots: logo (light), logo dark mode, logo mono, favicon.
+        foreach (['logo_dark', 'logo_mono', 'favicon'] as $slot) {
+            if ($request->file($slot)) {
+                $previous = Setting::get($slot);
+
+                if ($previous && Storage::disk('public')->exists($previous)) {
+                    Storage::disk('public')->delete($previous);
+                }
+
+                Setting::set($slot, $request->file($slot)->store('brand', 'public'));
+            }
+        }
+
+        // Explicit removals (checkbox "hapus logo").
+        foreach (['store_logo', 'logo_dark', 'logo_mono', 'favicon'] as $slot) {
+            if ($request->boolean("remove_{$slot}")) {
+                $previous = Setting::get($slot);
+
+                if ($previous && Storage::disk('public')->exists($previous)) {
+                    Storage::disk('public')->delete($previous);
+                }
+
+                Setting::set($slot, '');
+            }
+        }
+
+        $this->forgetBrandCache();
     }
 
     public function printer()

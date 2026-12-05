@@ -1,6 +1,6 @@
 # Screenshots Gallery
 
-Berikut adalah seluruh screenshot fitur Dikasir.
+Berikut adalah seluruh screenshot fitur RitelSuma.
 
 ---
 

@@ -1,10 +1,10 @@
-# Dikasir — Logo Guidelines (ringkas)
+# RitelSuma — Logo Guidelines (ringkas)
 
 > Satu halaman untuk tim & kontributor. Versi final: **Struk d**.
 
 ## 1. Logo
 
-- **Idea**: huruf **d** dari nama Dikasir, dibentuk dari **struk kasir** — mangkuk bulat + batang dengan sobekan bergerigi.
+- **Idea**: huruf **d** dari nama RitelSuma, dibentuk dari **struk kasir** — mangkuk bulat + batang dengan sobekan bergerigi.
 - **Versi**: horizontal (utama) · stacked · symbol-only · wordmark-only · two-tone (indigo + cyan)
 - **File**: `src/` (master SVG) · `variants/` (hitam, putih, mono indigo, square, favicon, app icon) · `variants/` juga berisi PNG & set ikon web/PWA
 
@@ -17,7 +17,7 @@ Ruang kosong minimal **1 × ketebalan mangkuk huruf d** (≈ 12% tinggi simbol) 
 | Versi | Layar | Cetak |
 |---|---|---|
 | Horizontal | 96 px lebar | 25 mm lebar |
-| Symbol | 16 px — **pakai `dikasir-symbol-favicon.svg` / potongan small-size** | 6 mm |
+| Symbol | 16 px — **pakai `ritelsuma-symbol-favicon.svg` / potongan small-size** | 6 mm |
 
 Di bawah 24 px selalu pakai potongan small-size (batang rata, mangkuk lebih tebal) — gerigi sobekan dihilangkan karena menjadi tekstur kabur.
 
@@ -34,7 +34,7 @@ Di atas foto: pakai versi putih/hitam di area tenang, atau taruh logo dalam kont
 
 ## 5. Tipografi
 
-- Wordmark: **Inter Bold**, sudah di-outline jadi path (`src/dikasir-wordmark.svg`, lisensi SIL OFL 1.1 — aman untuk logo).
+- Wordmark: **Inter Bold**, sudah di-outline jadi path (`src/ritelsuma-wordmark.svg`, lisensi SIL OFL 1.1 — aman untuk logo).
 - UI/aplikasi: Inter (sudah dibundel di `public/inter/`), fallback `system-ui, -apple-system, Segoe UI, sans-serif`.
 - Wordmark kustom (opsional) bisa dibuat nanti; untuk sekarang Inter Bold dengan tracking −1,9% adalah master yang dipakai.
 

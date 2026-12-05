@@ -17,9 +17,11 @@ import {
     IconInfoCircle,
 } from "@tabler/icons-react";
 import { useState } from "react";
+import { useBrand } from "@/Context/BrandContext";
 
 export default function Login({ status, canResetPassword, canRegister, botGuard }) {
     const { t } = useTranslation();
+    const brand = useBrand();
     const demoAccounts = t("auth.login.demoAccounts", { returnObjects: true });
     const honeypotField = botGuard?.honeypot_field || "company_website";
     const tokenField = botGuard?.token_field || "bot_guard_token";
@@ -207,7 +209,10 @@ export default function Login({ status, canResetPassword, canRegister, botGuard 
                                 </p>
                             )}
 
-                            {/* Demo Accounts */}
+                            {/* Demo Accounts - only shown when the deployment
+                                explicitly enables them in Settings. Production
+                                installs must never advertise working logins. */}
+                            {brand.copy.show_demo_accounts && (
                             <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 p-4">
                                 <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                                     {t("auth.login.demoTitle")}
@@ -241,6 +246,7 @@ export default function Login({ status, canResetPassword, canRegister, botGuard 
                                     {t("auth.login.demoResetNote")}
                                 </p>
                             </div>
+                            )}
                         </form>
                     </div>
                 </div>

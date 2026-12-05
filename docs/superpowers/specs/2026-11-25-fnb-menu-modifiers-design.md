@@ -7,7 +7,7 @@
 
 ## 1. Latar belakang
 
-Dikasir adalah POS retail (Laravel 13 + Inertia/React 19) dengan multi-warehouse, dine-in QR, dan checkout terpusat di `CheckoutService`. Untuk dipakai di F&B, menu membutuhkan pilihan seperti ukuran, suhu, tingkat gula, topping, dan extra shot; saat ini tidak ada model modifier, varian, maupun catatan item di keranjang/transaksi. Produk juga selalu dianggap bers stok sehingga menu non-stok (mis. kopi racikan) memblokir penjualan saat stok nol.
+RitelSuma adalah POS retail (Laravel 13 + Inertia/React 19) dengan multi-warehouse, dine-in QR, dan checkout terpusat di `CheckoutService`. Untuk dipakai di F&B, menu membutuhkan pilihan seperti ukuran, suhu, tingkat gula, topping, dan extra shot; saat ini tidak ada model modifier, varian, maupun catatan item di keranjang/transaksi. Produk juga selalu dianggap bers stok sehingga menu non-stok (mis. kopi racikan) memblokir penjualan saat stok nol.
 
 Phase A menutup gap tersebut tanpa menyentuh siklus meja/bill (B), dapur (C), resep (D), biaya layanan (E), atau analitik (F).
 

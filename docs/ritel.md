@@ -1,4 +1,4 @@
-# Dikasir untuk Ritel — Gambaran Umum Aplikasi
+# RitelSuma untuk Ritel — Gambaran Umum Aplikasi
 
 > Dokumen ini disusun sebagai bahan proposal & materi slide untuk client ritel.
 > Semua fitur di bab **"Fitur yang Sudah Ada"** sudah terverifikasi ada di codebase.
@@ -11,7 +11,7 @@
 
 ## 1. Ringkasan Eksekutif
 
-**Dikasir** adalah sistem kasir (Point of Sale) open source berbasis web yang dibangun dengan
+**RitelSuma** adalah sistem kasir (Point of Sale) open source berbasis web yang dibangun dengan
 Laravel + Inertia + React. Aplikasi sudah berjalan sebagai PWA (bisa dipasang di HP/tablet),
 mendukung multi-outlet, multi-gudang, dan bisa dipakai saat internet mati (offline mode).
 
@@ -22,7 +22,7 @@ diabaikan atau dijadikan nilai tambah tanpa mengganggu operasional ritel.
 
 **Poin jual utama untuk client ritel:**
 
-| Kebutuhan Ritel | Status di Dikasir |
+| Kebutuhan Ritel | Status di RitelSuma |
 |---|---|
 | Kasir cepat dengan barcode | ✅ Siap |
 | Stok akurat per cabang/gudang | ✅ Siap |
@@ -301,7 +301,7 @@ bukan sistem kasir yang hanya "potong stok", tapi rantai operasional ritel lengk
 
 Deck presentasi sudah dibuat dan siap dipakai:
 
-**File:** [`docs/kasirsuma-deck.html`](./kasirsuma-deck.html) — 21 slide, format 16:9
+**File:** [`docs/ritelsuma-deck.html`](./ritelsuma-deck.html) — 21 slide, format 16:9
 (1280×720), HTML mandiri dengan CSS inline.
 
 **Cara membuka:** buka file di browser, lalu `Ctrl+P` → *Save as PDF* untuk
@@ -343,7 +343,7 @@ Seluruh **33 screenshot** terpakai di deck. Path relatif `../public/screenshots/
 - **Semua visual dari aplikasi yang berjalan.** Tidak ada mockup rekaan.
 - **Branding netral.** Sidebar screenshot menampilkan inisial toko ("T") dan header
   POS menampilkan nama toko ("Toko Maju Bersama"), bukan nama aplikasi — sehingga
-  deck bisa memakai brand **KasirSuma** tanpa perlu mengambil ulang screenshot.
+  deck bisa memakai brand **RitelSuma** tanpa perlu mengambil ulang screenshot.
 - **Beberapa layar tampil kosong** (`01`, `02`, `08`, `20`, `21`, `22`, `33`) karena
   environment demo belum berisi data. Caption di deck menjelaskannya sebagai
   kondisi instalasi baru. Daftar lengkap ada di `ritel-roadmap-internal.md`.
@@ -367,7 +367,7 @@ Dokumen ini disusun dengan prinsip **jujur tentang kondisi aplikasi**:
 - `docs/feature-index.md` — indeks semua modul
 - `docs/architecture-overview.md` — stack & arsitektur
 - `docs/screenshots.md` — galeri 33 screenshot
-- `docs/kasirsuma-deck.html` — deck presentasi 21 slide (HTML → PDF)
+- `docs/ritelsuma-deck.html` — deck presentasi 21 slide (HTML → PDF)
 - `docs/ritel-roadmap-internal.md` — roadmap internal (jangan dibagikan ke client)
 - `docs/multi-outlet.md` — detail multi-outlet
 - `docs/features/*.md` — detail per fitur

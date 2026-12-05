@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Head, Link, useForm } from "@inertiajs/react";
 import AuthBotGuardFields from "@/Components/AuthBotGuardFields";
 import { BrandLogo } from "@/Components/Brand/Logo";
+import { useBrand } from "@/Context/BrandContext";
 import Button, { IconButton } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -17,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 
 export default function Register({ botGuard }) {
+    const brand = useBrand();
     const honeypotField = botGuard?.honeypot_field || "company_website";
     const tokenField = botGuard?.token_field || "bot_guard_token";
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -52,7 +54,7 @@ export default function Register({ botGuard }) {
                             Bergabung Bersama Kami
                         </h2>
                         <p className="text-lg opacity-90">
-                            Mulai kelola bisnis Anda dengan Dikasir
+                            Mulai kelola bisnis Anda dengan {brand.name}
                             yang modern, cepat, dan mudah digunakan.
                         </p>
                         <div className="mt-8 space-y-3">

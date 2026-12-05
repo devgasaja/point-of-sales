@@ -1,9 +1,9 @@
 # Third-Party Notices
 
-Dikasir is distributed under the GNU Affero General Public License v3.0
+RitelSuma is distributed under the GNU Affero General Public License v3.0
 (AGPL-3.0). See `LICENSE` and `COPYRIGHT`.
 
-Dikasir depends on third-party open-source packages that are **not** covered
+RitelSuma depends on third-party open-source packages that are **not** covered
 by the AGPL license of this project. Each remains the property of its
 respective copyright holders and is used under the terms of its own license.
 
@@ -26,7 +26,7 @@ application**, provided that:
    modifications must be released under the LGPL); and
 3. This notice and the applicable license texts are retained.
 
-Dikasir uses these packages **unmodified** as Composer dependencies. The
+RitelSuma uses these packages **unmodified** as Composer dependencies. The
 vendored code lives in `vendor/`, which is excluded from version control and
 re-installed from the upstream registry. No LGPL-licensed file in this
 repository has been patched.
@@ -46,8 +46,8 @@ The following packages carry copyleft licenses and require attention.
 | `dompdf/php-svg-lib` | 1.0.2 | LGPL-3.0-or-later | SVG rendering backend for dompdf |
 | `ezyang/htmlpurifier` | v4.19.0 | LGPL-2.1-or-later | HTML sanitisation |
 | `picqer/php-barcode-generator` | v3.2.4 | LGPL-3.0-or-later | Barcode generation for labels |
-| `nette/schema` | v1.3.5 | BSD-3-Clause **or** GPL-2.0-only **or** GPL-3.0-only | Triple-licensed — Dikasir relies on **BSD-3-Clause** |
-| `nette/utils` | v4.1.5 | BSD-3-Clause **or** GPL-2.0-only **or** GPL-3.0-only | Triple-licensed — Dikasir relies on **BSD-3-Clause** |
+| `nette/schema` | v1.3.5 | BSD-3-Clause **or** GPL-2.0-only **or** GPL-3.0-only | Triple-licensed — RitelSuma relies on **BSD-3-Clause** |
+| `nette/utils` | v4.1.5 | BSD-3-Clause **or** GPL-2.0-only **or** GPL-3.0-only | Triple-licensed — RitelSuma relies on **BSD-3-Clause** |
 
 `nette/schema` and `nette/utils` offer a permissive option and are therefore
 used under **BSD-3-Clause**, avoiding the GPL terms entirely.

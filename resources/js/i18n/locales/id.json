@@ -198,7 +198,7 @@
       "title": "Masuk",
       "subtitle": "Selamat Datang Kembali",
       "description": "Masuk untuk mengakses dashboard Anda",
-      "appName": "Dikasir",
+      "appName": "RitelSuma",
       "email": "Email",
       "emailPlaceholder": "nama@email.com",
       "password": "Password",
@@ -218,7 +218,7 @@
         "Multi User"
       ],
       "demoTitle": "Akun Demo",
-      "demoDescription": "Coba Dikasir dengan dataset demo Cafeatrya. Password semua akun: password. Klik akun untuk mengisi form otomatis.",
+      "demoDescription": "Coba RitelSuma dengan dataset demo Cafeatrya. Password semua akun: password. Klik akun untuk mengisi form otomatis.",
       "demoAccounts": [
         {
           "email": "arya@gmail.com",

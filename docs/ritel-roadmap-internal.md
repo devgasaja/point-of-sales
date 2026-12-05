@@ -6,7 +6,7 @@
 > `docs/ritel.md` (materi client) agar presentasi hanya menjual fitur yang sudah
 > benar-benar berjalan. Dipakai untuk scoping, estimasi, dan perencanaan internal.
 >
-> Dokumen client: [`ritel.md`](./ritel.md) · Deck presentasi: [`kasirsuma-deck.html`](./kasirsuma-deck.html)
+> Dokumen client: [`ritel.md`](./ritel.md) · Deck presentasi: [`ritelsuma-deck.html`](./ritelsuma-deck.html)
 
 ---
 

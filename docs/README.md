@@ -1,4 +1,4 @@
-# Dokumentasi Dikasir
+# Dokumentasi RitelSuma
 
 Dokumentasi untuk developer yang ingin melakukan setup, memahami alur modul, dan
 maintain aplikasi. Halaman ini adalah **satu-satunya daftar isi** dokumentasi
@@ -121,7 +121,7 @@ Semua dokumen modul berada di [`features/`](features/).
 |---|---|
 | [`ritel.md`](ritel.md) | Proposal & gambaran produk untuk client ritel |
 | [`ritel-roadmap-internal.md`](ritel-roadmap-internal.md) | Roadmap internal (fitur yang belum ada, estimasi) |
-| [`kasirsuma-deck.html`](kasirsuma-deck.html) | Deck presentasi client (brand KasirSuma, dalam proses rebranding) |
+| [`ritelsuma-deck.html`](ritelsuma-deck.html) | Deck presentasi client (brand RitelSuma, dalam proses rebranding) |
 
 > Dokumen di bagian ini adalah materi komersial, bukan dokumentasi teknis.
 > Roadmap internal jangan dicampur ke materi yang diberikan ke client - lihat

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="brand/dikasir/dikasir-logo-horizontal.svg" alt="Dikasir — Sistem Kasir Open Source untuk UMKM" height="72">
+  <img src="brand/ritelsuma/ritelsuma-logo-horizontal.svg" alt="RitelSuma — Sistem Kasir Open Source untuk UMKM" height="72">
 </p>
 
-# Dikasir
+# RitelSuma
 
 Sistem kasir (POS) open source berbasis Laravel + Inertia + React untuk retail **dan F&B**: transaksi, dine-in dengan QR menu, kitchen display, inventory multi-gudang, purchasing, finance, CRM, loyalty, dan observability operasional — lengkap dengan multi-outlet, PPN, offline mode, dan REST API v1.
 
@@ -94,7 +94,7 @@ Sistem kasir (POS) open source berbasis Laravel + Inertia + React untuk retail *
 - **App Versioning** — versi terpusat dari `APP_VERSION`, tampil di sidebar dan POS navbar
 
 ### Tampilan, Brand & Situs Publik
-- Brand "Dikasir" (Nota Centang) dengan favicon, PWA icon, dan brand guidelines di `brand/dikasir/`
+- Brand "RitelSuma" (Nota Centang) dengan favicon, PWA icon, dan brand guidelines di `brand/ritelsuma/`
 - Dark mode penuh di seluruh dashboard
 - Landing page dan 4 halaman publik (fitur, dokumentasi, roadmap, kontribusi) **bilingual ID/EN** dengan toggle tema & bahasa
 - SEO per halaman: title, description, canonical, `hreflang`, dan JSON-LD
@@ -147,7 +147,7 @@ Ingin langsung mencoba dengan data contoh? Jalankan `php artisan seed:demo --for
 
 ## REST API (OpenAPI)
 
-Dikasir menyediakan REST API v1 untuk integrasi mobile app / pihak ketiga. Dokumentasi interaktif otomatis (Scramble) tersedia di:
+RitelSuma menyediakan REST API v1 untuk integrasi mobile app / pihak ketiga. Dokumentasi interaktif otomatis (Scramble) tersedia di:
 
 - **UI docs:** `/docs/api` — coba endpoint langsung dari browser (Try It)
 - **OpenAPI spec:** `/docs/api.json` — untuk generate client (Postman, OpenAPI Generator, Swagger Codegen)
@@ -156,13 +156,13 @@ Semua endpoint (kecuali `auth/login`, `auth/register`, webhooks) memerlukan **Be
 
 ```bash
 # 1. Login → dapat token (ability mengikuti permission user)
-curl -X POST https://dikasir.web.id/api/v1/auth/login \
+curl -X POST https://ritel.edusuma.id/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@example.com","password":"password"}'
 # → {"token": "1|abc123...", "user": {...}}
 
 # 2. Panggil API dengan token
-curl https://dikasir.web.id/api/v1/products \
+curl https://ritel.edusuma.id/api/v1/products \
   -H "Authorization: Bearer 1|abc123..."
 ```
 
@@ -186,7 +186,7 @@ Token membawa ability yang sama dengan permission Spatie (`products-access`, `po
 | Admin | `users`, `roles`, `permissions`, `audit-logs`, `pricing-rules`, `settings/*` | User, role, audit, harga, pengaturan |
 | Reports | `reports/sales`, `reports/profits`, `reports/insights` | Laporan penjualan, profit, insight |
 
-Base URL: `https://dikasir.web.id/api/v1` (dev: `http://localhost:8000/api/v1`)
+Base URL: `https://ritel.edusuma.id/api/v1` (dev: `http://localhost:8000/api/v1`)
 
 ## Troubleshooting Umum
 
@@ -216,7 +216,7 @@ Copyright (C) 2024-2026 Arya Dwi Putra. Lihat [`LICENSE`](LICENSE) untuk teks
 lisensi lengkap dan [`COPYRIGHT`](COPYRIGHT) untuk pernyataan hak cipta.
 
 AGPL-3.0 berarti Anda bebas menggunakan, memodifikasi, dan mendistribusikan
-Dikasir. Jika Anda menjalankan versi yang dimodifikasi sebagai layanan jaringan,
+RitelSuma. Jika Anda menjalankan versi yang dimodifikasi sebagai layanan jaringan,
 Anda wajib menyediakan source code versi tersebut kepada penggunanya.
 
 Catatan terkait:
@@ -227,5 +227,5 @@ Catatan terkait:
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — panduan kontribusi dan ketentuan
   lisensi untuk kontribusi baru.
 
-Untuk kebutuhan lisensi komersial (misalnya menyematkan Dikasir ke produk
+Untuk kebutuhan lisensi komersial (misalnya menyematkan RitelSuma ke produk
 tertutup tanpa kewajiban AGPL), hubungi <aryadptr.developer@gmail.com>.

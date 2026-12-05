@@ -1,7 +1,7 @@
 {
     "meta": {
-        "title": "Dikasir — Open Source POS for Small Business",
-        "description": "Dikasir — open source point of sale (POS) for small businesses. Multi-warehouse, VAT, loyalty & CRM, WhatsApp gateway, offline mode. Free, GNU AGPL-3.0."
+        "title": "RitelSuma — Open Source POS for Small Business",
+        "description": "RitelSuma — open source point of sale (POS) for small businesses. Multi-warehouse, VAT, loyalty & CRM, WhatsApp gateway, offline mode. Free, GNU AGPL-3.0."
     },
     "nav": {
         "features": "Features",
@@ -33,14 +33,14 @@
         "linkBugs": "Report a bug",
         "linkPrs": "Pull requests",
         "linkReleases": "Latest releases",
-        "copyright": "© {{year}} Dikasir — Built by <a>Arya Dwi Putra</a>",
+        "copyright": "© {{year}} RitelSuma — Built by <a>Arya Dwi Putra</a>",
         "meta": "AGPL-3.0 · Self-hosted · Laravel + React"
     },
     "hero": {
         "badge": "Open Source · AGPL-3.0",
         "title": "The Modern Point of Sale",
         "titleAccent": "Free & Open Source",
-        "desc": "Dikasir is a complete point of sale for shops, warungs, and growing businesses — multi-warehouse stock, tax, loyalty & CRM, a WhatsApp gateway, and offline mode. Self-hosted, so the data is 100% yours.",
+        "desc": "RitelSuma is a complete point of sale for shops, warungs, and growing businesses — multi-warehouse stock, tax, loyalty & CRM, a WhatsApp gateway, and offline mode. Self-hosted, so the data is 100% yours.",
         "ctaStar": "Star on GitHub",
         "ctaDemo": "Try the Demo"
     },
@@ -114,7 +114,7 @@
         }
     },
     "workflow": {
-        "title": "How Dikasir Works",
+        "title": "How RitelSuma Works",
         "desc": "One flow from setup to reports — check whether it matches how you already operate before you commit.",
         "resultLabel": "Result",
         "setup": {
@@ -178,12 +178,12 @@
     "faq": {
         "title": "Frequently Asked",
         "free": {
-            "q": "Is Dikasir really free?",
-            "a": "Yes. Dikasir is released under GNU AGPL-3.0, so you are free to use, modify, and distribute it. Hosting, hardware, payment gateway fees, and third-party services remain your responsibility."
+            "q": "Is RitelSuma really free?",
+            "a": "Yes. RitelSuma is released under GNU AGPL-3.0, so you are free to use, modify, and distribute it. Hosting, hardware, payment gateway fees, and third-party services remain your responsibility."
         },
         "branches": {
             "q": "Can it run a multi-branch business?",
-            "a": "Yes. Dikasir supports multiple warehouses with separate stock per warehouse or branch, stock transfers between them, and per-warehouse reports."
+            "a": "Yes. RitelSuma supports multiple warehouses with separate stock per warehouse or branch, stock transfers between them, and per-warehouse reports."
         },
         "offline": {
             "q": "What if the internet goes down?",
@@ -199,15 +199,15 @@
         }
     },
     "cta": {
-        "title": "Ready to Run Your Business on Dikasir?",
+        "title": "Ready to Run Your Business on RitelSuma?",
         "desc": "Free to use and modify under AGPL-3.0, with your data staying on your own infrastructure.",
         "star": "Star on GitHub",
         "demo": "Try the Demo"
     },
     "pages": {
         "features": {
-            "seoTitle": "Full Feature Set — Dikasir",
-            "seoDesc": "Cashier, multi-warehouse inventory, purchasing, receivables, CRM, reports, and API — every Dikasir module you can use today.",
+            "seoTitle": "Full Feature Set — RitelSuma",
+            "seoDesc": "Cashier, multi-warehouse inventory, purchasing, receivables, CRM, reports, and API — every RitelSuma module you can use today.",
             "badge": "Features",
             "title": "A Complete Feature Set for Real Businesses",
             "desc": "Integrated features from daily checkout to advanced analytics — free to use and open source under the AGPL-3.0 license.",
@@ -218,7 +218,7 @@
                 {
                     "key": "pos",
                     "title": "POS & Transactions",
-                    "desc": "The heart of Dikasir — a cashier that is fast, flexible, and dependable every day.",
+                    "desc": "The heart of RitelSuma — a cashier that is fast, flexible, and dependable every day.",
                     "items": [
                         "Product search by barcode or keyword",
                         "Barcode scanning with the camera (PWA)",
@@ -353,8 +353,8 @@
             "moreItems": "+{{count}} more"
         },
         "docs": {
-            "seoTitle": "Documentation — Dikasir",
-            "seoDesc": "Installation, configuration, architecture, and per-module Dikasir docs — always in sync with the code on GitHub.",
+            "seoTitle": "Documentation — RitelSuma",
+            "seoDesc": "Installation, configuration, architecture, and per-module RitelSuma docs — always in sync with the code on GitHub.",
             "badge": "Documentation",
             "title": "Complete Documentation",
             "desc": "Every guide lives in the GitHub repository — always current and evolving with the code.",
@@ -556,10 +556,10 @@
             ]
         },
         "roadmap": {
-            "seoTitle": "Roadmap — Dikasir",
-            "seoDesc": "Dikasir release history and where the project is heading next, shaped together with the open source community.",
+            "seoTitle": "Roadmap — RitelSuma",
+            "seoDesc": "RitelSuma release history and where the project is heading next, shaped together with the open source community.",
             "badge": "Roadmap",
-            "title": "The Dikasir Journey",
+            "title": "The RitelSuma Journey",
             "desc": "From a simple cashier to a complete POS ecosystem — and still growing with the community.",
             "directionsTitle": "Where We're Heading",
             "directionsDesc": "Priorities are shaped with the community — from user and contributor feedback.",
@@ -596,7 +596,7 @@
                         "Kitchen Display System and stations",
                         "Multi-round dine-in sessions and bills",
                         "Menu modifiers and item notes",
-                        "Dikasir brand, bilingual site, and API v1"
+                        "RitelSuma brand, bilingual site, and API v1"
                     ]
                 },
                 {
@@ -858,10 +858,10 @@
             "latest": "Latest release"
         },
         "contribute": {
-            "seoTitle": "Contributing — Dikasir",
-            "seoDesc": "How to contribute to Dikasir: git workflow, dev environment setup, testing, and the pull request checklist.",
+            "seoTitle": "Contributing — RitelSuma",
+            "seoDesc": "How to contribute to RitelSuma: git workflow, dev environment setup, testing, and the pull request checklist.",
             "badge": "Contributing",
-            "title": "Help Dikasir Grow",
+            "title": "Help RitelSuma Grow",
             "desc": "Open source lives on contributors — bug reports, code fixes, documentation, or just ideas. All are welcome!",
             "gitTitle": "Git Workflow",
             "tableBranch": "Branch",

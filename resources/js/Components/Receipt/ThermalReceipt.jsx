@@ -1,4 +1,5 @@
-import { formatCurrency, formatDate, formatTime } from "@/Utils/format";
+﻿import { formatCurrency, formatDate, formatTime } from "@/Utils/format";
+import { useBrand } from "@/Context/BrandContext";
 
 /**
  * ThermalReceipt - Receipt template optimized for thermal printers (58mm/80mm)
@@ -12,12 +13,14 @@ import { formatCurrency, formatDate, formatTime } from "@/Utils/format";
  */
 export default function ThermalReceipt({
     transaction,
-    storeName = "Dikasir",
+    storeName,
     storeAddress = "",
     storePhone = "",
     storeEmail = "",
     storeWebsite = "",
 }) {
+    const brand = useBrand();
+    const resolvedStoreName = storeName || brand.name;
     const items = transaction?.details ?? [];
     const promoDiscount = items.reduce(
         (sum, item) => sum + Number(item.discount_total || 0),
@@ -84,7 +87,7 @@ export default function ThermalReceipt({
         >
             {/* Store Header */}
             <div className="text-center mb-2">
-                <p className="text-sm font-bold">{storeName}</p>
+                <p className="text-sm font-bold">{resolvedStoreName}</p>
                 {storeAddress && <p className="text-xs">{storeAddress}</p>}
                 {storePhone && <p className="text-xs">Telp: {storePhone}</p>}
                 {storeEmail && <p className="text-xs">Email: {storeEmail}</p>}
@@ -265,11 +268,13 @@ export default function ThermalReceipt({
  */
 export function ThermalReceipt58mm({
     transaction,
-    storeName = "Dikasir",
+    storeName,
     storePhone = "",
     storeEmail = "",
     storeWebsite = "",
 }) {
+    const brand = useBrand();
+    const resolvedStoreName = storeName || brand.name;
     const paymentLabels = {
         cash: "TUNAI",
         bank_transfer: "TRANSFER",
@@ -316,7 +321,7 @@ export function ThermalReceipt58mm({
             style={{ width: "58mm", padding: "2mm" }}
         >
             <div className="text-center">
-                <p className="font-bold">{storeName}</p>
+                <p className="font-bold">{resolvedStoreName}</p>
                 {storePhone && <p>{storePhone}</p>}
                 {storeEmail && <p className="text-[10px]">{storeEmail}</p>}
                 {storeWebsite && <p className="text-[10px]">{storeWebsite}</p>}

@@ -1,5 +1,5 @@
 {
-  "brand": "Dikasir",
+  "brand": "RitelSuma",
   "tagline": "Kasir cepat untuk UMKM",
   "brief": "Aplikasi kasir (POS) open-source untuk UMKM Indonesia: multi-outlet, stok, laporan, dan mode offline. Logo harus terasa cepat, rapi, terpercaya dan ramah — dekat dengan keseharian warung dan toko, bukan korporat.",
   "adjectives": ["cepat", "rapi", "terpercaya", "ramah"],
@@ -7,14 +7,14 @@
   "mockups": ["app-icon", "website", "signage", "payment-card", "readme", "shopping-bag"],
   "brand_color": "#4F46E5",
   "greyscale": false,
-  "designer": "Dikasir",
+  "designer": "RitelSuma",
   "round": 1,
   "concepts": [
     {
       "name": "Struk d",
-      "symbol": "src/dikasir-symbol-two-tone.svg",
-      "lockup": "src/dikasir-lockup-horizontal.svg",
-      "idea": "Huruf d dari nama Dikasir, dibentuk dari struk kasir: mangkuk bulat dan batang dengan sobekan bergerigi.",
+      "symbol": "src/ritelsuma-symbol-two-tone.svg",
+      "lockup": "src/ritelsuma-lockup-horizontal.svg",
+      "idea": "Huruf d dari nama RitelSuma, dibentuk dari struk kasir: mangkuk bulat dan batang dengan sobekan bergerigi.",
       "rationale": [
         "Struk adalah artefak inti kasir — makna terbaca tanpa teks",
         "Satu detail milik sendiri: gerigi sobekan di batang",

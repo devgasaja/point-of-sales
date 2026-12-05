@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\Brand\BrandService;
 use App\Support\ProductionSecurityBaseline;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +19,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Brand settings are read many times per request (shared props, head
+        // meta, manifest, receipts); a singleton keeps that to a single query.
+        $this->app->singleton(BrandService::class);
     }
 
     /**

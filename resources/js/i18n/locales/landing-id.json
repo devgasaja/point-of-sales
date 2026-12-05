@@ -1,7 +1,7 @@
 {
     "meta": {
-        "title": "Dikasir — Sistem Kasir Open Source untuk UMKM",
-        "description": "Dikasir — sistem kasir (POS) open source untuk UMKM. Multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, offline mode. Gratis, GNU AGPL-3.0."
+        "title": "RitelSuma — Sistem Kasir Open Source untuk UMKM",
+        "description": "RitelSuma — sistem kasir (POS) open source untuk UMKM. Multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, offline mode. Gratis, GNU AGPL-3.0."
     },
     "nav": {
         "features": "Fitur",
@@ -33,14 +33,14 @@
         "linkBugs": "Laporkan bug",
         "linkPrs": "Pull request",
         "linkReleases": "Rilis terbaru",
-        "copyright": "© {{year}} Dikasir — Dibuat oleh <a>Arya Dwi Putra</a>",
+        "copyright": "© {{year}} RitelSuma — Dibuat oleh <a>Arya Dwi Putra</a>",
         "meta": "AGPL-3.0 · Self-hosted · Laravel + React"
     },
     "hero": {
         "badge": "Open Source · AGPL-3.0",
         "title": "Sistem Kasir Modern",
         "titleAccent": "Gratis & Open Source",
-        "desc": "Dikasir adalah aplikasi point of sale lengkap untuk warung, toko, dan UMKM Indonesia — multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, hingga offline mode. Self-hosted, data 100% milik Anda.",
+        "desc": "RitelSuma adalah aplikasi point of sale lengkap untuk warung, toko, dan UMKM Indonesia — multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, hingga offline mode. Self-hosted, data 100% milik Anda.",
         "ctaStar": "Star di GitHub",
         "ctaDemo": "Coba Demo"
     },
@@ -114,7 +114,7 @@
         }
     },
     "workflow": {
-        "title": "Bagaimana Dikasir Bekerja",
+        "title": "Bagaimana RitelSuma Bekerja",
         "desc": "Satu alur dari setup sampai laporan — lihat apakah cara kerjanya sesuai dengan operasional Anda sebelum memutuskan.",
         "resultLabel": "Hasil",
         "setup": {
@@ -178,12 +178,12 @@
     "faq": {
         "title": "Pertanyaan Umum",
         "free": {
-            "q": "Apakah Dikasir benar-benar gratis?",
-            "a": "Ya. Dikasir dirilis di bawah lisensi GNU AGPL-3.0, sehingga bebas digunakan, dimodifikasi, dan didistribusikan. Hosting, hardware, biaya payment gateway, dan layanan pihak ketiga tetap menjadi tanggung jawab pengguna."
+            "q": "Apakah RitelSuma benar-benar gratis?",
+            "a": "Ya. RitelSuma dirilis di bawah lisensi GNU AGPL-3.0, sehingga bebas digunakan, dimodifikasi, dan didistribusikan. Hosting, hardware, biaya payment gateway, dan layanan pihak ketiga tetap menjadi tanggung jawab pengguna."
         },
         "branches": {
             "q": "Bisakah dipakai untuk bisnis multi-cabang?",
-            "a": "Bisa. Dikasir mendukung multi-warehouse dengan stok terpisah per gudang/cabang, transfer stok antar gudang, dan laporan per gudang."
+            "a": "Bisa. RitelSuma mendukung multi-warehouse dengan stok terpisah per gudang/cabang, transfer stok antar gudang, dan laporan per gudang."
         },
         "offline": {
             "q": "Bagaimana kalau internet di toko mati?",
@@ -199,15 +199,15 @@
         }
     },
     "cta": {
-        "title": "Siap Kelola Bisnis dengan Dikasir?",
+        "title": "Siap Kelola Bisnis dengan RitelSuma?",
         "desc": "Gratis digunakan dan dimodifikasi di bawah lisensi AGPL-3.0, dengan data tetap berada di infrastruktur Anda.",
         "star": "Star di GitHub",
         "demo": "Coba Demo"
     },
     "pages": {
         "features": {
-            "seoTitle": "Fitur Lengkap — Dikasir",
-            "seoDesc": "Kasir, inventory multi-warehouse, purchasing, piutang, CRM, laporan, hingga API — semua modul Dikasir yang bisa Anda pakai hari ini.",
+            "seoTitle": "Fitur Lengkap — RitelSuma",
+            "seoDesc": "Kasir, inventory multi-warehouse, purchasing, piutang, CRM, laporan, hingga API — semua modul RitelSuma yang bisa Anda pakai hari ini.",
             "badge": "Fitur",
             "title": "Fitur Lengkap untuk Bisnis Nyata",
             "desc": "Fitur terintegrasi dari kasir harian sampai analitik lanjutan, gratis digunakan dan open source di bawah lisensi AGPL-3.0.",
@@ -218,7 +218,7 @@
                 {
                     "key": "pos",
                     "title": "POS & Transaksi",
-                    "desc": "Inti dari Dikasir — kasir yang cepat, fleksibel, dan bisa diandalkan setiap hari.",
+                    "desc": "Inti dari RitelSuma — kasir yang cepat, fleksibel, dan bisa diandalkan setiap hari.",
                     "items": [
                         "Pencarian produk via barcode / keyword",
                         "Scan barcode dengan kamera (PWA)",
@@ -353,8 +353,8 @@
             "moreItems": "+{{count}} lainnya"
         },
         "docs": {
-            "seoTitle": "Dokumentasi — Dikasir",
-            "seoDesc": "Panduan instalasi, konfigurasi, arsitektur, dan dokumentasi per modul Dikasir — selalu mengikuti kode di GitHub.",
+            "seoTitle": "Dokumentasi — RitelSuma",
+            "seoDesc": "Panduan instalasi, konfigurasi, arsitektur, dan dokumentasi per modul RitelSuma — selalu mengikuti kode di GitHub.",
             "badge": "Dokumentasi",
             "title": "Dokumentasi Lengkap",
             "desc": "Semua panduan tersedia di repository GitHub — selalu terbaru, ikut berkembang bersama kode.",
@@ -556,10 +556,10 @@
             ]
         },
         "roadmap": {
-            "seoTitle": "Roadmap — Dikasir",
-            "seoDesc": "Perjalanan rilis Dikasir dan arah pengembangan berikutnya, dibentuk bersama komunitas open source.",
+            "seoTitle": "Roadmap — RitelSuma",
+            "seoDesc": "Perjalanan rilis RitelSuma dan arah pengembangan berikutnya, dibentuk bersama komunitas open source.",
             "badge": "Roadmap",
-            "title": "Perjalanan Dikasir",
+            "title": "Perjalanan RitelSuma",
             "desc": "Dari kasir sederhana menjadi ekosistem POS lengkap — dan masih terus berkembang bersama komunitas.",
             "directionsTitle": "Arah ke Depan",
             "directionsDesc": "Prioritas dibentuk bersama komunitas — dari feedback pengguna dan kontributor.",
@@ -596,7 +596,7 @@
                         "Kitchen Display System dan stasiun dapur",
                         "Sesi dan bill dine-in multi-ronde",
                         "Modifier menu dan catatan item",
-                        "Brand Dikasir, situs bilingual, dan API v1"
+                        "Brand RitelSuma, situs bilingual, dan API v1"
                     ]
                 },
                 {
@@ -858,10 +858,10 @@
             "latest": "Rilis terbaru"
         },
         "contribute": {
-            "seoTitle": "Kontribusi — Dikasir",
-            "seoDesc": "Cara berkontribusi ke Dikasir: git workflow, setup lingkungan dev, testing, dan checklist pull request.",
+            "seoTitle": "Kontribusi — RitelSuma",
+            "seoDesc": "Cara berkontribusi ke RitelSuma: git workflow, setup lingkungan dev, testing, dan checklist pull request.",
             "badge": "Kontribusi",
-            "title": "Bantu Dikasir Tumbuh",
+            "title": "Bantu RitelSuma Tumbuh",
             "desc": "Open source hidup dari kontributor — laporan bug, perbaikan kode, dokumentasi, atau sekadar ide. Semua disambut!",
             "gitTitle": "Git Workflow",
             "tableBranch": "Branch",

@@ -9,6 +9,7 @@ import PrintInvoiceView from "@/Components/Receipt/PrintInvoiceView";
 import PrintPaymentModal from "@/Components/Receipt/PrintPaymentModal";
 import { useAuthorization } from "@/Utils/authorization";
 import { hasCachedPrinter, kickDrawer, printReceipt } from "@/Utils/escpos";
+import { useBrand } from "@/Context/BrandContext";
 import toast from "react-hot-toast";
 import {
     formatCurrency,
@@ -18,6 +19,7 @@ import {
 
 export default function Print({ transaction }) {
     const { storeProfile, printerSettings } = usePage().props;
+    const brand = useBrand();
     const { can } = useAuthorization();
     const [printMode, setPrintMode] = useState("invoice");
     const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -82,8 +84,8 @@ export default function Print({ transaction }) {
 
     const store = useMemo(
         () => ({
-            name: storeProfile?.name || "Dikasir",
-            logo: storeProfile?.logo || null,
+            name: storeProfile?.name || brand.name,
+            logo: storeProfile?.logo || brand.logo || null,
             address: storeProfile?.address || "",
             phone: storeProfile?.phone || "",
             email: storeProfile?.email || "",
