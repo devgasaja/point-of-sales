@@ -1,0 +1,73 @@
+NOTICE
+======
+
+Dikasir — Sistem Kasir Open Source untuk UMKM Indonesia
+
+Copyright (C) 2024-2026 Arya Dwi Putra <aryadptr.developer@gmail.com>
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+See LICENSE and COPYRIGHT.
+
+This file records the provenance of external contributions to this
+repository. Its purpose is to keep the audit trail transparent and to
+document how each contribution was handled.
+
+
+External Contributions
+----------------------
+
+### 1. Pull Request #39 — `bisrider01-star`, `bisrider02-hash`
+
+Commit: `fda9cf8` — "Fix: components validation only for composite products (#39)"
+Date:   2025-11-25
+Scope:  app/Http/Controllers/Apps/ProductController.php (1 line changed)
+
+The validation rule introduced by this pull request was part of a
+`compositeRules()` helper that no longer exists in the codebase.
+
+On 2026-11-29, commit `fe8c22e` ("refactor(catalog): migrate product and
+master-data validation") moved product validation into dedicated Form
+Request classes:
+
+    app/Http/Requests/Product/StoreProductRequest.php
+    app/Http/Requests/Product/UpdateProductRequest.php
+
+As a result, the code attributable to this pull request is no longer
+present in the repository. The behaviour it intended to fix (requiring
+`components` only for composite products) is preserved by the current
+validation rules, which are written in standard Laravel validation syntax.
+
+Status: resolved — no attributable code remains. Credit is acknowledged
+here for the contributor's reported issue and intended fix.
+
+
+### 2. Commit `389aae2` — `Sayrajaya`
+
+Commit: `389aae2` — "update from file manager"
+Date:   2025-12-30
+Scope:  .htaccess, resources/views/pdf/invoice.blade.php,
+        resources/views/pdf/shipping_label.blade.php,
+        storage/fonts/ (generated dompdf font cache)
+
+What remains of this commit in the current codebase:
+
+  - `.htaccess` — 13 lines of standard Apache rewrite rules used to serve
+    a Laravel application from a shared-hosting document root. This
+    configuration is functionally dictated boilerplate; it is retained as
+    is and is not treated as a protectable creative contribution.
+
+  - `resources/views/pdf/invoice.blade.php` and
+    `resources/views/pdf/shipping_label.blade.php` were subsequently
+    rewritten in full by the project author (see `git log -- <file>`).
+
+  - `storage/fonts/*` are machine-generated dompdf font metric caches and
+    are not authored works.
+
+Status: under clarification — a written confirmation from the contributor
+is being requested. The retained `.htaccess` file contains no
+project-specific logic.
+
+Credits
+-------
+
+We thank all contributors who have reported issues, submitted pull
+requests, or taken part in discussions around Dikasir.

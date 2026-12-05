@@ -1,0 +1,29 @@
+# Cline context: keep build artifacts and vendored deps out of the prompt.
+
+# Dependencies
+/vendor
+/node_modules
+whatsapp-service/node_modules
+
+# Build output
+/public/build
+/public/hot
+/public/storage
+
+# Caches
+/.phpunit.cache
+/storage/fonts
+/storage/pail
+whatsapp-service/.wwebjs_cache
+whatsapp-service/session
+
+# Large generated / binary assets
+package-lock.json
+composer.lock
+/brand
+/storage/app/public
+
+# Local env
+.env
+.env.backup
+.env.production

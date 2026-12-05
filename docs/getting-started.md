@@ -13,11 +13,10 @@ Panduan ini membantu developer baru menjalankan aplikasi dari nol sampai bisa lo
 - Node.js 18+ + npm
 - MySQL / MariaDB
 - ekstensi PHP standar Laravel
- - Chrome/Chromium (untuk WhatsApp Gateway — opsional)
+- Chrome/Chromium (untuk WhatsApp Gateway — opsional)
 
- Untuk deployment production yang memakai automation, siapkan queue worker dan scheduler Laravel.
- Jalankan `php artisan schedule:run` setiap menit. WhatsApp Gateway juga memerlukan service Node
- terpisah dan process manager seperti PM2.
+Untuk deployment production yang memakai automation, siapkan queue worker dan scheduler Laravel. Jalankan `php artisan schedule:run` setiap menit.
+WhatsApp Gateway juga memerlukan service Node terpisah dan process manager seperti PM2.
 
 ## Langkah Setup
 

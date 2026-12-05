@@ -2,6 +2,17 @@
 
 Laravel POS with an Inertia/React frontend, multi-warehouse inventory, and a separate optional WhatsApp service.
 
+**This file is the single source of truth.** Other agent tools read thin pointers into it, so update this file first and let the pointers stay thin:
+
+| Tool | Entry point |
+|---|---|
+| Cline | `AGENTS.md` (native) + `.clinerules/` (path-scoped rules, `workflows/` slash commands) |
+| Claude Code | `CLAUDE.md` → imports this file |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Other / generic | `AGENTS.md` |
+
+Do not duplicate rules into those files — if they disagree with this one, this one wins and the pointer needs fixing.
+
 ## Hard constraints
 - Treat `product_warehouse.stock` as operational stock; keep `products.stock` aggregate in sync in the same transaction. Lock affected inventory rows before mutation.
 - Never run the demo seeder against production; it truncates/rebuilds demo data.
@@ -115,12 +126,15 @@ After seeding, a default `PUSAT` warehouse is created and existing product stock
 - Config: `docs/configuration.md`
 - Feature index: `docs/feature-index.md`
 - Manual QA checklist (QRIS, ESC/POS, offline sync): `docs/testing-manual.md`
+- Implementation plans: `docs/superpowers/plans/` — design specs: `docs/superpowers/specs/` (read the relevant one before changing a feature that has one)
+- ADRs (layering, API decoupling, controller/request structure, frontend UI): `docs/adr/`
 
 ## Test Conventions
 
 - Use `RefreshDatabase` trait on every test class
-- Seed: `PermissionSeeder → RoleSeeder → UserSeeder` before every test
-- Admin: `arya@gmail.com` (super-admin, all permissions); manager: `manager@gmail.com`; cashier: `cashier@gmail.com`
+- Seed `PermissionSeeder` → `RoleSeeder` before every test that touches permissions. Add `UserSeeder` only when the test needs the seeded demo accounts — it is **not** part of the root `DatabaseSeeder` (production has no default users), so tests that rely on it must seed it explicitly: `$this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);`
+- Otherwise create the actor with `User::factory()->create()` and grant roles/permissions explicitly
+- `UserSeeder` accounts (password `password`, all email-verified): `arya@gmail.com` (super-admin, all permissions), `manager@gmail.com` (manager), `cashier@gmail.com`, `barista@gmail.com`, `barista2@gmail.com`. Prefer `User::where('email', 'arya@gmail.com')->firstOrFail()` over hardcoded IDs
 - **Always call `markEmailAsVerified()`** before `actingAs()` for HTTP controller tests (email verification is disabled, but the trait method remains available)
 - `PUSAT` warehouse: `type='main'`, `is_active=true`, `sort_order=0`
 - Product needs: `image`, `barcode`, `sku`, `title`, `description`, `category_id`, `buy_price`, `sell_price`, `stock`, `tax_rate=0`
@@ -146,24 +160,47 @@ Master-data API routes (`/api/v1/products`, `/customers`, `/categories`, `/wareh
 
 API tests must use `Sanctum::actingAs($user, ['*'])` or real tokens via `$user->createToken('test', $abilities)->plainTextToken`.
 
-## Skills Integration
+## Working Mode
 
-**LOAD SKILL BEFORE EXECUTING** — do not skip skill loading:
+No external skill bundles are vendored in this repo — the workflow below is self-contained. Follow it directly.
 
-| Trigger | Skill | Action |
-|---------|-------|--------|
-| Before creating features, components, adding functionality | `skill:brainstorming` | Classify request → present design → get approval |
-| Multi-step task after approved design | `skill:writing-plans` | Create implementation plan → execute via `skill:executing-plans` |
-| Code review for over-engineering | `skill:ponytail-review` | Check diff for unnecessary complexity, unused abstractions |
-| E2E browser testing | `skill:webapp-testing` | Use Playwright with `scripts/with_server.py` |
+| Trigger | Required behavior |
+|---------|-------------------|
+| New feature, new component, or behavior change | Write a short design first (problem → approach → files touched → test plan) and get approval before editing code |
+| Multi-step task (≈3+ files or multiple modules) | Save a plan to `docs/superpowers/plans/YYYY-MM-DD-<slug>.md` before implementing, then work through it step by step |
+| Design rationale worth keeping | Save to `docs/superpowers/specs/YYYY-MM-DD-<slug>-design.md` |
+| Reviewing a diff | Check for over-engineering: unused abstractions, needless dependencies, premature config. Prefer stdlib/framework features before new libraries (YAGNI) |
+| E2E / browser verification | Manual checklist in `docs/testing-manual.md`; no Playwright harness is vendored here |
 
-**Default Mode: Ponytail** (`skill:ponytail` active) — stdlib first, YAGNI ruthless, native features before libraries.
+Existing plans and specs live in `docs/superpowers/plans/` and `docs/superpowers/specs/` — read the relevant one before touching a feature that already has one.
 
-**Session Tracking:** After session ends, invoke `skill:obsidian-cli` to export session note to Obsidian vault.
+## Boundaries
+
+- **Do not edit** without explicit instruction: `composer.lock`, `package-lock.json`, existing migrations, `LICENSE`, `brand/`, `.github/workflows/deploy.yml`.
+- **Do not** run `php artisan seed:demo` / `DemoSeeder` against anything but a local throwaway database — it truncates data.
+- **Do not** push to `main` or `development`. Work on a feature branch; PRs target `development`.
+- **Do not** refactor code outside the scope of the task. Unrelated cleanup belongs in its own PR.
+- **Do not** add a new dependency (Composer or npm) when the framework already covers the need; propose it first.
+- **Do not** claim a task is complete without running the relevant verification commands from "Verify changes" and CI above.
 
 ## Route Naming Gotchas
 
 - Price list sidebar link: `price-lists.index` (NOT `settings.price-lists.index`)
 - Profile URL: `/dashboard/profile` (NOT `/apps/profile`)
 - Public invoice: `/share/transactions/{invoice}?token={access_token}`
-- README contribution flow: branch features from `development` and target PRs to `development`; releases go to `main` through a release branch. Run `php artisan test` before submitting. Do not infer CI/deploy behavior from this checkout; no workflow files are present here.
+- README contribution flow: branch features from `development` and target PRs to `development`; releases go to `main` through a release branch. Run `php artisan test` before submitting.
+
+## CI
+
+`.github/workflows/deploy.yml` runs on push/PR to `main`, in this order:
+
+1. `composer validate --no-check-publish`
+2. `composer install --no-interaction --prefer-dist --no-progress`
+3. `vendor/bin/pint --test`
+4. `PUPPETEER_SKIP_DOWNLOAD=true npm install --no-audit --no-fund`
+5. `npm run lint` (with `--max-warnings=0`)
+6. `npm run test` (Vitest)
+7. `npm run build`
+8. `php artisan test --compact` with `DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`, `SESSION_DRIVER=array`, `CACHE_STORE=array`
+
+CI runs on PHP 8.4 and Node 22. Anything CI fails on is a hard gate — run the same commands locally before claiming a task is done.

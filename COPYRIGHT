@@ -1,0 +1,48 @@
+Copyright Notices
+=================
+
+Dikasir — Sistem Kasir Open Source untuk UMKM Indonesia
+https://dikasir.web.id
+
+Copyright (C) 2024-2026 Arya Dwi Putra <aryadptr.developer@gmail.com>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+The full license text is available in the LICENSE file at the root of
+this repository.
+
+
+Ownership
+---------
+
+Arya Dwi Putra is the copyright holder of the original work comprising
+this repository. As the sole copyright holder, the author reserves the
+right to license this work under additional terms (including commercial
+licensing) in the future.
+
+Contributions submitted by third parties are governed by CONTRIBUTING.md.
+See NOTICE for a record of external contributions and their handling.
+
+
+Third-Party Components
+----------------------
+
+This software depends on third-party libraries that are distributed under
+their own licenses. Those components remain the property of their
+respective copyright holders and are NOT covered by the copyright notice
+above. See THIRD-PARTY-NOTICES.md for details.
+
+Bundled or vendored source code originating from third parties, if any,
+retains its original copyright and license, as noted within the relevant
+files or directories.

@@ -210,4 +210,22 @@ Pastikan `php artisan test` lulus sebelum PR.
 
 ## Lisensi
 
-GNU Affero General Public License v3.0 (AGPL-3.0)
+GNU Affero General Public License v3.0 (AGPL-3.0).
+
+Copyright (C) 2024-2026 Arya Dwi Putra. Lihat [`LICENSE`](LICENSE) untuk teks
+lisensi lengkap dan [`COPYRIGHT`](COPYRIGHT) untuk pernyataan hak cipta.
+
+AGPL-3.0 berarti Anda bebas menggunakan, memodifikasi, dan mendistribusikan
+Dikasir. Jika Anda menjalankan versi yang dimodifikasi sebagai layanan jaringan,
+Anda wajib menyediakan source code versi tersebut kepada penggunanya.
+
+Catatan terkait:
+
+- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — lisensi dependency
+  pihak ketiga (MIT, BSD, LGPL) dan kewajibannya.
+- [`NOTICE`](NOTICE) — catatan provenance kontribusi eksternal.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — panduan kontribusi dan ketentuan
+  lisensi untuk kontribusi baru.
+
+Untuk kebutuhan lisensi komersial (misalnya menyematkan Dikasir ke produk
+tertutup tanpa kewajiban AGPL), hubungi <aryadptr.developer@gmail.com>.

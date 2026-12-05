@@ -91,3 +91,26 @@ Buka issue baru di GitHub dengan template Bug Report.
 ## Feature Request
 
 Buka issue baru di GitHub dengan template Feature Request.
+
+## Ketentuan Lisensi Kontribusi
+
+Dengan mengirimkan Pull Request atau kontribusi kode apa pun ke repositori ini,
+Anda menyatakan bahwa:
+
+1. Kontribusi tersebut adalah karya asli Anda dan Anda berhak mengirimkannya;
+2. Anda memberikan izin tak terbatalkan, non-eksklusif, dan berlaku di seluruh
+   dunia kepada Arya Dwi Putra (pemegang hak cipta proyek) untuk menggunakan,
+   memodifikasi, menggandakan, mendistribusikan, dan **memberikan lisensi ulang**
+   atas kontribusi tersebut, termasuk di bawah lisensi lain di kemudian hari;
+3. Kontribusi Anda tidak melanggar hak cipta, merek, paten, atau hak pihak
+   ketiga mana pun;
+4. Anda memahami bahwa kontribusi akan dirilis di bawah AGPL-3.0, dan pemegang
+   hak cipta dapat menawarkan lisensi komersial terpisah atas perangkat lunak
+   yang memuat kontribusi Anda.
+
+Ketentuan ini diperlukan agar proyek dapat mempertahankan model lisensi ganda
+(AGPL-3.0 untuk komunitas dan lisensi komersial untuk kebutuhan korporat) tanpa
+harus menghubungi setiap kontributor secara individual di kemudian hari.
+
+Atribusi kontribusi eksternal dicatat di [`NOTICE`](NOTICE).
+
