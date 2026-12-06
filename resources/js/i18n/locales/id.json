@@ -490,7 +490,17 @@
   },
   "transactions": {
     "title": "Transaksi",
-    "pos": "Kasir",
+    "pos": {
+      "searchLabel": "Cari produk atau scan barcode",
+      "searchPlaceholder": "Cari produk atau scan barcode... (tekan / untuk fokus)",
+      "emptyProducts": "Tidak ada produk",
+      "outOfStock": "Habis",
+      "remainingStock": "Sisa {{count}}",
+      "itemCount": "{{count}} item",
+      "decreaseQty": "Kurangi jumlah",
+      "increaseQty": "Tambah jumlah",
+      "removeItem": "Hapus item"
+    },
     "newTransaction": "Transaksi Baru",
     "holdTransactions": "Transaksi Ditahan",
     "addToCart": "Tambah ke Keranjang",

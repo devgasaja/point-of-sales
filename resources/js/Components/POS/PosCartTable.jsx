@@ -2,6 +2,7 @@ import Button, { IconButton } from "@/Components/UI/Button";
 import { HoldButton } from "@/Components/POS/HeldTransactions";
 import { getProductImageUrl } from "@/Utils/imageUrl";
 import { formatCurrency } from "@/Utils/format";
+import { useTranslation } from "react-i18next";
 import { IconShoppingCart, IconTrash } from "@tabler/icons-react";
 
 export default function PosCartTable({
@@ -13,7 +14,11 @@ export default function PosCartTable({
     onRemoveFromCart,
     onHold,
     isHolding,
+    removingItemId = null,
+    updatingCartId = null,
 }) {
+    const { t } = useTranslation();
+
     return (
         <>
             {carts.length > 0 && (
@@ -30,11 +35,13 @@ export default function PosCartTable({
                 <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         <IconShoppingCart size={16} />
-                        Keranjang
+                        {t("transactions.cart")}
                     </h3>
                     {carts.length > 0 && (
                         <span className="px-2.5 py-0.5 text-xs font-bold bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300 rounded-full whitespace-nowrap">
-                            {cartCount} item
+                            {t("transactions.pos.itemCount", {
+                                count: cartCount,
+                            })}
                         </span>
                     )}
                 </div>
@@ -62,6 +69,9 @@ export default function PosCartTable({
                                 );
                                 const pricingRule =
                                     pricingItem?.pricing_rule;
+                                const isRowBusy =
+                                    removingItemId === item.id ||
+                                    updatingCartId === item.id;
 
                                 return (
                             <div
@@ -112,7 +122,7 @@ export default function PosCartTable({
                                     )}
                                     {item.note && (
                                         <p className="text-[10px] italic text-slate-500 dark:text-slate-400">
-                                            Catatan: {item.note}
+                                            {t("common.labels.note")}: {item.note}
                                         </p>
                                     )}
                                     {(item.modifiers || []).length >
@@ -157,7 +167,7 @@ export default function PosCartTable({
                                 </div>
                                 <div className="flex items-center gap-1">
                                     <IconButton
-                                        label="Kurangi jumlah"
+                                        label={t("transactions.pos.decreaseQty")}
                                         type="button"
                                         variant="ghost"
                                         size="sm"
@@ -170,7 +180,10 @@ export default function PosCartTable({
                                                 )
                                             )
                                         }
-                                        disabled={item.qty <= 1}
+                                        disabled={
+                                            item.qty <= 1 ||
+                                            isRowBusy
+                                        }
                                         className="!h-6 !w-6 !rounded bg-slate-200 text-slate-600 hover:!bg-slate-300 dark:bg-slate-700 dark:text-slate-300 disabled:opacity-50 text-xs"
                                     >
                                         -
@@ -179,7 +192,7 @@ export default function PosCartTable({
                                         {item.qty}
                                     </span>
                                     <IconButton
-                                        label="Tambah jumlah"
+                                        label={t("transactions.pos.increaseQty")}
                                         type="button"
                                         variant="ghost"
                                         size="sm"
@@ -189,12 +202,13 @@ export default function PosCartTable({
                                                 item.qty + 1
                                             )
                                         }
-                                        className="!h-6 !w-6 !rounded bg-slate-200 text-slate-600 hover:!bg-slate-300 dark:bg-slate-700 dark:text-slate-300 text-xs"
+                                        disabled={isRowBusy}
+                                        className="!h-6 !w-6 !rounded bg-slate-200 text-slate-600 hover:!bg-slate-300 dark:bg-slate-700 dark:text-slate-300 disabled:opacity-50 text-xs"
                                     >
                                         +
                                     </IconButton>
                                     <IconButton
-                                        label="Hapus item"
+                                        label={t("transactions.pos.removeItem")}
                                         type="button"
                                         variant="ghost"
                                         size="sm"
@@ -203,9 +217,14 @@ export default function PosCartTable({
                                                 item.id
                                             )
                                         }
-                                        className="!h-6 !w-6 !rounded ml-1 text-slate-400 hover:!text-danger-500 hover:!bg-danger-50 dark:hover:!bg-danger-950/50"
+                                        disabled={isRowBusy}
+                                        className="!h-6 !w-6 !rounded ml-1 text-slate-400 hover:!text-danger-500 hover:!bg-danger-50 dark:hover:!bg-danger-950/50 disabled:opacity-50"
                                     >
-                                        <IconTrash size={12} />
+                                        {removingItemId === item.id ? (
+                                            <span className="block h-3 w-3 animate-spin rounded-full border-2 border-danger-500 border-t-transparent" />
+                                        ) : (
+                                            <IconTrash size={12} />
+                                        )}
                                     </IconButton>
                                 </div>
                                 <p className="text-xs font-semibold text-primary-600 dark:text-primary-400 w-16 text-right">
@@ -225,7 +244,7 @@ export default function PosCartTable({
                             className="mx-auto text-slate-300 dark:text-slate-600 mb-2"
                         />
                         <p className="text-sm text-slate-400">
-                            Keranjang kosong
+                            {t("transactions.cartEmpty")}
                         </p>
                     </div>
                 )}

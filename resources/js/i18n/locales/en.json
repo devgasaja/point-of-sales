@@ -490,7 +490,17 @@
   },
   "transactions": {
     "title": "Transactions",
-    "pos": "POS",
+    "pos": {
+      "searchLabel": "Search product or scan barcode",
+      "searchPlaceholder": "Search product or scan barcode... (press / to focus)",
+      "emptyProducts": "No products",
+      "outOfStock": "Out of stock",
+      "remainingStock": "{{count}} left",
+      "itemCount": "{{count}} item",
+      "decreaseQty": "Decrease quantity",
+      "increaseQty": "Increase quantity",
+      "removeItem": "Remove item"
+    },
     "newTransaction": "New Transaction",
     "holdTransactions": "Held Transactions",
     "addToCart": "Add to Cart",

@@ -5,9 +5,9 @@ import useBarcodeScanner from "@/Hooks/useBarcodeScanner";
 
 export default function usePosCart({ products, carts }) {
     const [addingProductId, setAddingProductId] = useState(null);
-    const [, setRemovingItemId] = useState(null);
+    const [removingItemId, setRemovingItemId] = useState(null);
     const [modifierTarget, setModifierTarget] = useState(null);
-    const [, setUpdatingCartId] = useState(null);
+    const [updatingCartId, setUpdatingCartId] = useState(null);
     const [isHolding, setIsHolding] = useState(false);
 
     const handleBarcodeScan = useCallback(
@@ -180,6 +180,9 @@ export default function usePosCart({ products, carts }) {
 
     return {
         addingProductId,
+        removingItemId,
+        updatingCartId,
+        handleAddToCart,
         modifierTarget,
         setModifierTarget,
         handleSelectModifiers,

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Head, usePage } from "@inertiajs/react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 import POSLayout from "@/Layouts/POSLayout";
 import ProductGrid from "@/Components/POS/ProductGrid";
 import ModifierModal from "@/Components/POS/ModifierModal";
@@ -46,18 +47,15 @@ export default function Index({
     } = usePage().props;
     const offlineScopeKey = `${auth?.user?.id ?? "guest"}:${activeCashierShift?.warehouse_id ?? "none"}`;
     const { can } = useAuthorization();
+    const { t } = useTranslation();
     const canOpenShift = can("cashier-shifts-open");
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedCategory, setSelectedCategory] = useState(null);
-    const [isSearching] = useState(false);
     const [selectedCustomer, setSelectedCustomer] = useState(null);
     const [mobileView, setMobileView] = useState("products");
     const [numpadOpen, setNumpadOpen] = useState(false);
     const [showShortcuts, setShowShortcuts] = useState(false);
-
-    const normalizedSelectedCategory =
-        selectedCategory === null ? null : Number(selectedCategory);
 
     const searchInputRef = useRef(null);
 
@@ -93,6 +91,8 @@ export default function Index({
 
     const {
         addingProductId,
+        removingItemId,
+        updatingCartId,
         handleAddToCart,
         modifierTarget,
         setModifierTarget,
@@ -131,23 +131,6 @@ export default function Index({
 
     const cartCount = useMemo(() => countCartItems(carts), [carts]);
 
-    const allProducts = useMemo(() => {
-        return products.filter((product) => {
-            const matchesCategory =
-                normalizedSelectedCategory === null ||
-                Number(product.category_id) === normalizedSelectedCategory;
-            const matchesSearch =
-                !searchQuery ||
-                product.title
-                    .toLowerCase()
-                    .includes(searchQuery.toLowerCase()) ||
-                product.barcode
-                    ?.toLowerCase()
-                    .includes(searchQuery.toLowerCase());
-            return matchesCategory && matchesSearch;
-        });
-    }, [products, normalizedSelectedCategory, searchQuery]);
-
     if (!activeCashierShift) {
         return (
             <PosShiftGate
@@ -160,7 +143,7 @@ export default function Index({
 
     return (
         <>
-            <Head title="Transaksi" />
+            <Head title={t("transactions.title")} />
 
             <div className="h-[calc(100vh-4rem)] flex flex-col lg:flex-row">
                 <PosMobileTabs
@@ -178,7 +161,7 @@ export default function Index({
                     }`}
                 >
                     <ProductGrid
-                        products={allProducts}
+                        products={products}
                         categories={categories}
                         selectedCategory={selectedCategory}
                         onCategoryChange={(categoryId) =>
@@ -188,7 +171,6 @@ export default function Index({
                         }
                         searchQuery={searchQuery}
                         onSearchChange={setSearchQuery}
-                        isSearching={isSearching}
                         onAddToCart={handleAddToCart}
                         onSelectModifiers={handleSelectModifiers}
                         addingProductId={addingProductId}
@@ -197,10 +179,9 @@ export default function Index({
                 </div>
 
                 <div
-                    className={`w-full min-w-0 lg:w-[420px] xl:w-[480px] flex flex-col bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 min-h-0 overflow-hidden ${
+                    className={`h-[calc(100vh-4rem)] w-full min-w-0 lg:w-[420px] xl:w-[480px] flex flex-col bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 min-h-0 overflow-hidden ${
                         mobileView !== "cart" ? "hidden lg:flex" : "flex"
                     }`}
-                    style={{ height: "calc(100vh - 4rem)" }}
                 >
                     {dineTables.length > 0 && (
                         <div className="border-b border-slate-200 dark:border-slate-800 flex-shrink-0 p-3">
@@ -261,6 +242,8 @@ export default function Index({
                             onRemoveFromCart={handleRemoveFromCart}
                             onHold={handleHoldCart}
                             isHolding={isHolding}
+                            removingItemId={removingItemId}
+                            updatingCartId={updatingCartId}
                         />
 
                         <PosPaymentSection

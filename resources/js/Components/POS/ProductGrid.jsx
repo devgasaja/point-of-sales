@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { IconShoppingBag } from "@tabler/icons-react";
 import Button from "@/Components/UI/Button";
 import Input from "@/Components/UI/Input";
@@ -7,6 +8,7 @@ import { formatCurrency } from "@/Utils/format";
 
 // Single Product Card
 function ProductCard({ product, onAddToCart, onSelectModifiers, isAdding }) {
+    const { t } = useTranslation();
     const tracksStock = product.track_stock !== false;
     const hasStock = !tracksStock || Number(product.stock) > 0;
     const lowStock = tracksStock && Number(product.stock) > 0 && Number(product.stock) <= 5;
@@ -72,7 +74,9 @@ function ProductCard({ product, onAddToCart, onSelectModifiers, isAdding }) {
                 {/* Stock Badge */}
                 {lowStock && (
                     <span className="absolute top-2 right-2 px-2 py-0.5 text-xs font-medium bg-warning-100 text-warning-700 dark:bg-warning-900/50 dark:text-warning-400 rounded-full">
-                        Sisa {product.stock}
+                        {t("transactions.pos.remainingStock", {
+                            count: product.stock,
+                        })}
                     </span>
                 )}
 
@@ -86,7 +90,7 @@ function ProductCard({ product, onAddToCart, onSelectModifiers, isAdding }) {
                 {!hasStock && (
                     <div className="absolute inset-0 bg-slate-900/60 flex items-center justify-center">
                         <span className="px-3 py-1 bg-danger-500 text-white text-xs font-semibold rounded-full">
-                            Habis
+                            {t("transactions.pos.outOfStock")}
                         </span>
                     </div>
                 )}
@@ -95,7 +99,7 @@ function ProductCard({ product, onAddToCart, onSelectModifiers, isAdding }) {
                 {hasStock && (
                     <div className="absolute inset-0 bg-primary-500/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
                         <div className="bg-primary-500 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
-                            + Tambah
+                            + {t("common.buttons.add")}
                         </div>
                     </div>
                 )}
@@ -185,12 +189,12 @@ function CategoryTab({ category, isActive, onClick }) {
 function SearchInput({
     value,
     onChange,
-    onSearch,
-    isSearching,
     placeholder,
     label,
     inputRef,
 }) {
+    const { t } = useTranslation();
+
     return (
         <div className="relative">
             <Input
@@ -198,25 +202,18 @@ function SearchInput({
                 type="text"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && onSearch?.()}
-                aria-label={label ?? "Cari produk atau scan barcode"}
+                aria-label={label ?? t("transactions.pos.searchLabel")}
                 placeholder={
-                    placeholder ||
-                    "Cari produk atau scan barcode... (/ untuk fokus)"
+                    placeholder || t("transactions.pos.searchPlaceholder")
                 }
                 className="w-full h-12 pl-4 pr-12 rounded-xl border border-slate-200 dark:border-slate-700
                     bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200
                     placeholder-slate-400 dark:placeholder-slate-500
                     focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 dark:focus:border-primary-500
                     transition-all text-base"
-                disabled={isSearching}
             />
             <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                {isSearching ? (
-                    <div className="w-5 h-5 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
-                ) : (
-                    <IconShoppingBag size={20} className="text-slate-400" />
-                )}
+                <IconShoppingBag size={20} className="text-slate-400" />
             </div>
         </div>
     );
@@ -230,27 +227,30 @@ export default function ProductGrid({
     onCategoryChange,
     searchQuery,
     onSearchChange,
-    onSearch,
-    isSearching,
     onAddToCart,
     onSelectModifiers,
     addingProductId,
     searchInputRef,
 }) {
-    const normalizedSelectedCategory =
-        selectedCategory === null ? null : Number(selectedCategory);
+    const { t } = useTranslation();
 
     // Filter products by category and search
-    const filteredProducts = products.filter((product) => {
-        const matchesCategory =
-            normalizedSelectedCategory === null ||
-            Number(product.category_id) === normalizedSelectedCategory;
-        const matchesSearch =
-            !searchQuery ||
-            product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            product.barcode?.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesCategory && matchesSearch;
-    });
+    const filteredProducts = useMemo(() => {
+        const normalizedCategory =
+            selectedCategory === null ? null : Number(selectedCategory);
+        const needle = searchQuery.trim().toLowerCase();
+
+        return products.filter((product) => {
+            const matchesCategory =
+                normalizedCategory === null ||
+                Number(product.category_id) === normalizedCategory;
+            const matchesSearch =
+                !needle ||
+                product.title.toLowerCase().includes(needle) ||
+                product.barcode?.toLowerCase().includes(needle);
+            return matchesCategory && matchesSearch;
+        });
+    }, [products, selectedCategory, searchQuery]);
 
     return (
         <div className="h-full flex flex-col">
@@ -262,10 +262,6 @@ export default function ProductGrid({
                 <SearchInput
                     value={searchQuery}
                     onChange={onSearchChange}
-                    onSearch={onSearch}
-                    isSearching={isSearching}
-                    label="Cari produk atau scan barcode"
-                    placeholder="Cari produk atau scan barcode... (tekan / untuk fokus)"
                     inputRef={searchInputRef}
                 />
             </div>
@@ -274,18 +270,15 @@ export default function ProductGrid({
             <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 overflow-x-auto scrollbar-hide">
                 <div className="flex gap-2">
                     <CategoryTab
-                        category={{ id: null, name: "Semua" }}
-                        isActive={normalizedSelectedCategory === null}
+                        category={{ id: null, name: t("common.labels.all") }}
+                        isActive={selectedCategory === null}
                         onClick={() => onCategoryChange(null)}
                     />
                     {categories.map((category) => (
                         <CategoryTab
                             key={category.id}
                             category={category}
-                            isActive={
-                                normalizedSelectedCategory ===
-                                Number(category.id)
-                            }
+                            isActive={selectedCategory === Number(category.id)}
                             onClick={() => onCategoryChange(Number(category.id))}
                         />
                     ))}
@@ -315,8 +308,8 @@ export default function ProductGrid({
                         />
                         <p className="text-sm">
                             {searchQuery
-                                ? "Produk tidak ditemukan"
-                                : "Tidak ada produk"}
+                                ? t("transactions.productNotFound")
+                                : t("transactions.pos.emptyProducts")}
                         </p>
                     </div>
                 )}
