@@ -4,7 +4,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import Button, { IconButton, buttonStyles } from '@/Components/UI/Button';
 import Card from '@/Components/UI/Card';
 import ConfirmDialog from '@/Components/UI/ConfirmDialog';
-import Input from '@/Components/UI/Input';
+import FileInput from '@/Components/UI/FileInput';
 import SearchInput from '@/Components/UI/SearchInput';
 import PageHeader from '@/Components/UI/PageHeader';
 import Table from '@/Components/UI/Table';
@@ -164,11 +164,9 @@ export default function Index({ customers }) {
                                 <IconUpload size={18} />
                                 Import
                             </Button>
-                            <Input
+                            <FileInput
                                 id="import-customers-input"
-                                type="file"
                                 accept=".xlsx,.xls,.csv"
-                                className="hidden"
                                 aria-label="Import pelanggan"
                                 onChange={function (e) {
                                     const file = e.target.files && e.target.files[0];

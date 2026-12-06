@@ -5,6 +5,7 @@ import Card from '@/Components/UI/Card';
 import FormActions from '@/Components/UI/FormActions';
 import Button from '@/Components/UI/Button';
 import Field from '@/Components/UI/Field';
+import FilePicker from '@/Components/UI/FilePicker';
 import Input from '@/Components/UI/Input';
 import Textarea from '@/Components/UI/Textarea';
 import PageHeader from '@/Components/UI/PageHeader';
@@ -76,10 +77,11 @@ export default function Edit({ category }) {
                                     )}
                                 </div>
                                 <Field label="Upload Gambar" error={errors.image}>
-                                    <Input
-                                        type="file"
+                                    <FilePicker
                                         onChange={handleImageChange}
-                                        accept="image/*"
+                                        accept="image/png,image/jpeg,image/webp"
+                                        buttonLabel="Pilih Gambar"
+                                        hint="PNG, JPG, atau WEBP. Maksimal 2 MB."
                                     />
                                 </Field>
                             </div>

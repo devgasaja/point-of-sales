@@ -5,7 +5,7 @@ import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
 import Card from "@/Components/UI/Card";
 import Checkbox from "@/Components/UI/Checkbox";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Input from "@/Components/UI/Input";
+import FileInput from "@/Components/UI/FileInput";
 import SearchInput from "@/Components/UI/SearchInput";
 import PageHeader from "@/Components/UI/PageHeader";
 import Table from "@/Components/UI/Table";
@@ -293,11 +293,9 @@ export default function Index({ products }) {
                                     <IconUpload size={18} />
                                     Import
                                 </Button>
-                                <Input
+                                <FileInput
                                     id="import-products-input"
-                                    type="file"
                                     accept=".xlsx,.xls,.csv"
-                                    className="hidden"
                                     aria-label="Import produk"
                                     onChange={function (e) {
                                         const file =

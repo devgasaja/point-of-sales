@@ -7,6 +7,7 @@ import Button from '@/Components/UI/Button';
 import Checkbox from '@/Components/UI/Checkbox';
 import Field from '@/Components/UI/Field';
 import Fieldset from '@/Components/UI/Fieldset';
+import FilePicker from '@/Components/UI/FilePicker';
 import Input from '@/Components/UI/Input';
 import Label from '@/Components/UI/Label';
 import PageHeader from '@/Components/UI/PageHeader';
@@ -89,9 +90,10 @@ export default function Create() {
                                 </div>
                                 <div className="flex-1">
                                     <Field label="Avatar" error={errors.avatar}>
-                                        <Input
-                                            type="file"
-                                            accept="image/*"
+                                        <FilePicker
+                                            accept="image/png,image/jpeg,image/webp"
+                                            buttonLabel="Pilih Avatar"
+                                            hint="PNG, JPG, atau WEBP. Maksimal 2 MB."
                                             onChange={(e) => {
                                                 const file = e.target.files[0];
                                                 if (file) {

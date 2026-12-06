@@ -3,6 +3,7 @@ import { Transition } from '@headlessui/react';
 import { useEffect, useState } from 'react';
 import Button from '@/Components/UI/Button';
 import Field from '@/Components/UI/Field';
+import FilePicker from '@/Components/UI/FilePicker';
 import Input from '@/Components/UI/Input';
 
 export default function UpdateProfileInformation({ className = '' }) {
@@ -78,9 +79,10 @@ export default function UpdateProfileInformation({ className = '' }) {
                     </div>
                     <div className="flex-1">
                         <Field label="Avatar" error={errors.avatar}>
-                            <Input
-                                type="file"
-                                accept="image/*"
+                            <FilePicker
+                                accept="image/png,image/jpeg,image/webp"
+                                buttonLabel="Pilih Avatar"
+                                hint="PNG, JPG, atau WEBP. Maksimal 2 MB."
                                 onChange={(e) => {
                                     const file = e.target.files[0];
                                     if (file) {

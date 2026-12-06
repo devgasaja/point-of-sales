@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
+import FilePicker from "@/Components/UI/FilePicker";
 import Input from "@/Components/UI/Input";
 import PageHeader from "@/Components/UI/PageHeader";
 import Switch from "@/Components/UI/Switch";
@@ -94,14 +95,14 @@ export default function BankAccountForm({ bankAccount = null }) {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Field label="Logo Bank (opsional)" error={errors.logo}>
-                            <Input
-                                type="file"
-                                accept="image/*"
+                            <FilePicker
+                                accept="image/png,image/jpeg,image/webp"
+                                buttonLabel="Pilih Logo"
+                                hint="PNG, JPG, atau WEBP. Maksimal 2 MB."
+                                disabled={!canUpdatePaymentSettings}
                                 onChange={(e) =>
                                     setData("logo", e.target.files?.[0] || null)
                                 }
-                                disabled={!canUpdatePaymentSettings}
-
                             />
                         </Field>
                         <div className="flex items-end pb-2">

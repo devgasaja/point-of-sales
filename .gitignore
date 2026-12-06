@@ -34,3 +34,4 @@ planning/
 bun.lock
 whatsapp-service/bun.lock
 /storage/pail
+/storage/app/backups

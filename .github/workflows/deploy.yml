@@ -124,6 +124,15 @@ jobs:
             echo "==> Reload PHP-FPM"
             sudo systemctl reload php8.4-fpm
 
+            echo "==> Restart queue workers and scheduler"
+            # Workers hold old code in memory; without this they keep running
+            # the previous release. Both programs are defined in
+            # deploy/supervisor/ and installed on the VPS.
+            sudo supervisorctl reread || true
+            sudo supervisorctl update || true
+            sudo supervisorctl restart ritel-queue-worker:* || echo "WARN: ritel-queue-worker not installed"
+            sudo supervisorctl restart ritel-scheduler || echo "WARN: ritel-scheduler not installed"
+
             echo "==> Verify"
             sleep 3
             check_http() {

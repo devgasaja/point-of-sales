@@ -1,6 +1,6 @@
 import { IconPhoto } from "@tabler/icons-react";
 import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
+import FilePicker from "@/Components/UI/FilePicker";
 
 export default function ProductImageSection({ imagePreview, label, error, onChange }) {
     return (
@@ -27,7 +27,12 @@ export default function ProductImageSection({ imagePreview, label, error, onChan
                 )}
             </div>
             <Field label={label} error={error}>
-                <Input type="file" onChange={onChange} accept="image/*" />
+                <FilePicker
+                    accept="image/png,image/jpeg,image/webp"
+                    buttonLabel="Pilih Gambar"
+                    hint="PNG, JPG, atau WEBP. Maksimal 2 MB."
+                    onChange={onChange}
+                />
             </Field>
         </div>
     );

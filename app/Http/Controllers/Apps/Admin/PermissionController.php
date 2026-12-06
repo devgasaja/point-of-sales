@@ -14,16 +14,26 @@ class PermissionController extends Controller
      */
     public function index()
     {
+        $search = request()->string('search')->toString();
+
+        // Daftar hak akses beserta role yang memakainya. Dikelompokkan per modul
+        // di sisi klien, jadi di sini cukup ambil seluruh baris (118 record) —
+        // memaginasi 7 per halaman membuat daftar ini mustahil dibaca.
         $permissions = Permission::query()
-            ->when(request()->search, fn ($query) => $query->where('name', 'like', '%'.request()->search.'%'))
-            ->select('id', 'name')
-            ->latest()
-            ->paginate(7)
-            ->withQueryString();
+            ->when($search !== '', fn ($query) => $query->where('name', 'like', '%'.$search.'%'))
+            ->with(['roles:id,name'])
+            ->orderBy('name')
+            ->get(['id', 'name'])
+            ->map(fn (Permission $permission) => [
+                'id' => $permission->id,
+                'name' => $permission->name,
+                'roles' => $permission->roles->pluck('name')->sort()->values()->all(),
+            ]);
 
         // render view
         return Inertia::render('Dashboard/Permissions/Index', [
             'permissions' => $permissions,
+            'filters' => ['search' => $search],
         ]);
     }
 
