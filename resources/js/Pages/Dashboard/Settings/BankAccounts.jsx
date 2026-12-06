@@ -1,26 +1,26 @@
-import { useEffect, useState } from "react";
-import { Head, usePage, router, Link } from "@inertiajs/react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
+import { useEffect, useState } from 'react';
+import { Head, usePage, router, Link } from '@inertiajs/react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
 import {
     IconBuildingBank,
     IconPlus,
     IconPencil,
     IconTrash,
     IconGripVertical,
-} from "@tabler/icons-react";
-import toast from "react-hot-toast";
-import { useAuthorization } from "@/Utils/authorization";
-import Card from "@/Components/UI/Card";
-import { IconButton, buttonStyles } from "@/Components/UI/Button";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import PageHeader from "@/Components/UI/PageHeader";
-import Switch from "@/Components/UI/Switch";
+} from '@tabler/icons-react';
+import toast from 'react-hot-toast';
+import { useAuthorization } from '@/Utils/authorization';
+import Card from '@/Components/UI/Card';
+import { IconButton, buttonStyles } from '@/Components/UI/Button';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import PageHeader from '@/Components/UI/PageHeader';
+import Switch from '@/Components/UI/Switch';
 
 export default function BankAccounts({ bankAccounts = [] }) {
     const { flash } = usePage().props;
     const { can } = useAuthorization();
     const [confirming, setConfirming] = useState(null);
-    const canUpdatePaymentSettings = can("payment-settings-update");
+    const canUpdatePaymentSettings = can('payment-settings-update');
 
     useEffect(() => {
         if (flash?.success) toast.success(flash.success);
@@ -28,12 +28,12 @@ export default function BankAccounts({ bankAccounts = [] }) {
     }, [flash]);
 
     const handleDelete = () => {
-        router.delete(route("settings.bank-accounts.destroy", confirming.id));
+        router.delete(route('settings.bank-accounts.destroy', confirming.id));
         setConfirming(null);
     };
 
     const handleToggle = (bank) => {
-        router.patch(route("settings.bank-accounts.toggle", bank.id));
+        router.patch(route('settings.bank-accounts.toggle', bank.id));
     };
 
     return (
@@ -41,7 +41,6 @@ export default function BankAccounts({ bankAccounts = [] }) {
             <Head title="Pengaturan Rekening Bank" />
 
             <PageHeader
-                className="mb-6"
                 title="Rekening Bank"
                 description="Kelola rekening bank untuk pembayaran transfer"
             />
@@ -54,8 +53,8 @@ export default function BankAccounts({ bankAccounts = [] }) {
                         </h3>
                         {canUpdatePaymentSettings && (
                             <Link
-                                href={route("settings.bank-accounts.create")}
-                                className={buttonStyles({ size: "sm" })}
+                                href={route('settings.bank-accounts.create')}
+                                className={buttonStyles({ size: 'sm' })}
                             >
                                 <IconPlus size={18} />
                                 Tambah Bank
@@ -69,7 +68,7 @@ export default function BankAccounts({ bankAccounts = [] }) {
                                 <div
                                     key={bank.id}
                                     className={`p-4 flex items-center gap-4 ${
-                                        !bank.is_active ? "opacity-50" : ""
+                                        !bank.is_active ? 'opacity-50' : ''
                                     }`}
                                 >
                                     <div className="text-slate-400 cursor-move">
@@ -103,12 +102,19 @@ export default function BankAccounts({ bankAccounts = [] }) {
                                                 <Switch
                                                     checked={bank.is_active}
                                                     onChange={() => handleToggle(bank)}
-                                                    label={bank.is_active ? "Aktif" : "Nonaktif"}
+                                                    label={bank.is_active ? 'Aktif' : 'Nonaktif'}
                                                 />
                                                 <Link
-                                                    href={route("settings.bank-accounts.edit", bank.id)}
+                                                    href={route(
+                                                        'settings.bank-accounts.edit',
+                                                        bank.id,
+                                                    )}
                                                     aria-label={`Edit ${bank.bank_name}`}
-                                                    className={buttonStyles({ variant: "ghost", size: "sm", iconOnly: true })}
+                                                    className={buttonStyles({
+                                                        variant: 'ghost',
+                                                        size: 'sm',
+                                                        iconOnly: true,
+                                                    })}
                                                 >
                                                     <IconPencil size={18} />
                                                 </Link>

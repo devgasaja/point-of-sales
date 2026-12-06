@@ -83,7 +83,6 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
 
             <div className="w-full">
                 <PageHeader
-                    className="mb-6"
                     title="Promo Harga"
                     description="Atur diskon dan harga otomatis untuk POS."
                     actions={

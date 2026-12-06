@@ -1,27 +1,27 @@
-import { useEffect, useState, useRef } from "react";
-import { Head, Link, useForm, usePage } from "@inertiajs/react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import Card from "@/Components/UI/Card";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import DateInput from "@/Components/UI/DateInput";
-import Modal from "@/Components/UI/Modal";
-import Select from "@/Components/UI/Select";
-import Textarea from "@/Components/UI/Textarea";
-import PageHeader from "@/Components/UI/PageHeader";
-import Badge from "@/Components/UI/Badge";
+import { useEffect, useState, useRef } from 'react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import Card from '@/Components/UI/Card';
+import Button, { buttonStyles } from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import DateInput from '@/Components/UI/DateInput';
+import Modal from '@/Components/UI/Modal';
+import Select from '@/Components/UI/Select';
+import Textarea from '@/Components/UI/Textarea';
+import PageHeader from '@/Components/UI/PageHeader';
+import Badge from '@/Components/UI/Badge';
 import {
     IconArrowLeft,
     IconCreditCard,
     IconBrandWhatsapp,
     IconCash,
     IconPrinter,
-} from "@tabler/icons-react";
-import toast from "react-hot-toast";
-import { useAuthorization } from "@/Utils/authorization";
-import { formatCurrency, formatDate } from "@/Utils/format";
-import { receivableStatus, statusMeta } from "@/Utils/status";
+} from '@tabler/icons-react';
+import toast from 'react-hot-toast';
+import { useAuthorization } from '@/Utils/authorization';
+import { formatCurrency, formatDate } from '@/Utils/format';
+import { receivableStatus, statusMeta } from '@/Utils/status';
 
 export default function ReceivableShow({ receivable, bankAccounts = [] }) {
     const { flash, storeProfile } = usePage().props;
@@ -30,17 +30,17 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
     const [showPreview, setShowPreview] = useState(false);
     const printRef = useRef(null);
     const { data, setData, post, processing, reset, errors } = useForm({
-        amount: "",
+        amount: '',
         paid_at: new Date().toISOString().slice(0, 10),
-        method: "cash",
-        bank_account_id: "",
-        note: "",
+        method: 'cash',
+        bank_account_id: '',
+        note: '',
     });
     const collectionNotesForm = useForm({
-        collection_notes: receivable.collection_notes || "",
+        collection_notes: receivable.collection_notes || '',
     });
-    const canPayReceivable = can("receivables-pay");
-    const canCreateCrmCampaign = can("crm-campaigns-create");
+    const canPayReceivable = can('receivables-pay');
+    const canCreateCrmCampaign = can('crm-campaigns-create');
 
     useEffect(() => {
         if (flash?.success) toast.success(flash.success);
@@ -48,12 +48,12 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
     }, [flash]);
 
     const shareText = `Invoice ${receivable.invoice} - Total ${formatCurrency(
-        receivable.total
+        receivable.total,
     )} - Sisa ${formatCurrency(receivable.remaining)}`;
 
     const submitPayment = (e) => {
         e.preventDefault();
-        post(route("receivables.pay", receivable.id), {
+        post(route('receivables.pay', receivable.id), {
             preserveScroll: true,
             onSuccess: () => {
                 reset();
@@ -64,78 +64,73 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
 
     const submitCollectionNotes = (e) => {
         e.preventDefault();
-        collectionNotesForm.patch(
-            route("receivables.collection-notes", receivable.id),
-            {
-                preserveScroll: true,
-                onSuccess: () => toast.success("Catatan penagihan berhasil disimpan"),
-                onError: () => toast.error("Gagal menyimpan catatan penagihan"),
-            }
-        );
+        collectionNotesForm.patch(route('receivables.collection-notes', receivable.id), {
+            preserveScroll: true,
+            onSuccess: () => toast.success('Catatan penagihan berhasil disimpan'),
+            onError: () => toast.error('Gagal menyimpan catatan penagihan'),
+        });
     };
 
     return (
         <>
             <Head title={`Nota ${receivable.invoice}`} />
             <div className="space-y-4">
-                <div>
-                    <div className="mb-3">
-                        <Link
-                            href={route("receivables.index")}
-                            className={buttonStyles({ variant: "secondary" })}
-                        >
-                            <IconArrowLeft size={18} />
-                            Kembali
-                        </Link>
-                    </div>
-                    <p className="text-xs text-slate-500">Invoice</p>
-                    <PageHeader
-                        title={receivable.invoice}
-                        actions={
-                            <>
-                                {canCreateCrmCampaign && (
-                                    <Link
-                                        href={route(
-                                            "receivables.share-campaign",
-                                            receivable.id
-                                        )}
-                                        method="post"
-                                        as="button"
-                                        className={buttonStyles({ variant: "primary" })}
-                                    >
-                                        <IconBrandWhatsapp size={18} />
-                                        Campaign WA
-                                    </Link>
-                                )}
-                                <a
-                                    href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={buttonStyles({
-                                        variant: "primary",
-                                        className: "bg-success-500 hover:bg-success-600",
-                                    })}
+                <div className="mb-3">
+                    <Link
+                        href={route('receivables.index')}
+                        className={buttonStyles({ variant: 'secondary' })}
+                    >
+                        <IconArrowLeft size={18} />
+                        Kembali
+                    </Link>
+                </div>
+                <p className="text-xs text-slate-500">Invoice</p>
+                <PageHeader
+                    title={receivable.invoice}
+                    actions={
+                        <>
+                            {canCreateCrmCampaign && (
+                                <Link
+                                    href={route('receivables.share-campaign', receivable.id)}
+                                    method="post"
+                                    as="button"
+                                    className={buttonStyles({ variant: 'primary' })}
                                 >
                                     <IconBrandWhatsapp size={18} />
-                                    Share WhatsApp
-                                </a>
-                                <div>
-                                    <Badge tone={statusMeta(receivableStatus, receivable.status).tone}>
-                                        {statusMeta(receivableStatus, receivable.status).label}
-                                    </Badge>
-                                </div>
-                            </>
-                        }
-                    />
-                </div>
+                                    Campaign WA
+                                </Link>
+                            )}
+                            <a
+                                href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={buttonStyles({
+                                    variant: 'primary',
+                                    className: 'bg-success-500 hover:bg-success-600',
+                                })}
+                            >
+                                <IconBrandWhatsapp size={18} />
+                                Share WhatsApp
+                            </a>
+                            <div>
+                                <Badge tone={statusMeta(receivableStatus, receivable.status).tone}>
+                                    {statusMeta(receivableStatus, receivable.status).label}
+                                </Badge>
+                            </div>
+                        </>
+                    }
+                />
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <Card ref={printRef} className="lg:col-span-2 space-y-4 print:border-0 print:shadow-none">
+                    <Card
+                        ref={printRef}
+                        className="lg:col-span-2 space-y-4 print:border-0 print:shadow-none"
+                    >
                         <div className="grid grid-cols-2 gap-4 text-sm">
                             <div>
                                 <p className="text-slate-500">Pelanggan</p>
                                 <p className="font-semibold text-slate-800 dark:text-white">
-                                    {receivable.customer?.name || "Umum"}
+                                    {receivable.customer?.name || 'Umum'}
                                 </p>
                                 {receivable.customer?.phone && (
                                     <p className="text-xs text-slate-500">
@@ -174,7 +169,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                             <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                                 Riwayat Pembayaran
                             </p>
-                            {receivable.status !== "paid" && canPayReceivable && (
+                            {receivable.status !== 'paid' && canPayReceivable && (
                                 <Button onClick={() => setShowForm(!showForm)}>
                                     Tambah Pembayaran
                                 </Button>
@@ -193,8 +188,9 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                                 {formatCurrency(pay.amount)}
                                             </p>
                                             <p className="text-xs text-slate-500">
-                                                {pay.paid_at || "-"} • {pay.method || "metode"}
-                                                {pay.bank_account && ` • ${pay.bank_account.bank_name}`}
+                                                {pay.paid_at || '-'} • {pay.method || 'metode'}
+                                                {pay.bank_account &&
+                                                    ` • ${pay.bank_account.bank_name}`}
                                             </p>
                                             {pay.note && (
                                                 <p className="text-xs text-slate-500 mt-1">
@@ -203,14 +199,12 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                             )}
                                         </div>
                                         <span className="text-xs text-slate-500">
-                                            {pay.user?.name || "-"}
+                                            {pay.user?.name || '-'}
                                         </span>
                                     </div>
                                 ))
                             ) : (
-                                <div className="text-sm text-slate-500">
-                                    Belum ada pembayaran.
-                                </div>
+                                <div className="text-sm text-slate-500">Belum ada pembayaran.</div>
                             )}
                         </div>
                     </Card>
@@ -233,7 +227,9 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                             <div className="flex justify-between">
                                 <span>Status</span>
                                 <span>
-                                    <Badge tone={statusMeta(receivableStatus, receivable.status).tone}>
+                                    <Badge
+                                        tone={statusMeta(receivableStatus, receivable.status).tone}
+                                    >
                                         {statusMeta(receivableStatus, receivable.status).label}
                                     </Badge>
                                 </span>
@@ -242,7 +238,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                 <div className="flex justify-between">
                                     <span>ID Transaksi</span>
                                     <Link
-                                        href={route("transactions.print", receivable.invoice)}
+                                        href={route('transactions.print', receivable.invoice)}
                                         className="text-primary-600 font-semibold"
                                     >
                                         Lihat
@@ -260,7 +256,10 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                     rows={3}
                                     value={collectionNotesForm.data.collection_notes}
                                     onChange={(e) =>
-                                        collectionNotesForm.setData("collection_notes", e.target.value)
+                                        collectionNotesForm.setData(
+                                            'collection_notes',
+                                            e.target.value,
+                                        )
                                     }
                                     placeholder="Catatan proses penagihan..."
                                 />
@@ -274,7 +273,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                 loading={collectionNotesForm.processing}
                                 fullWidth
                             >
-                                {collectionNotesForm.processing ? "Menyimpan..." : "Simpan Catatan"}
+                                {collectionNotesForm.processing ? 'Menyimpan...' : 'Simpan Catatan'}
                             </Button>
                         </form>
 
@@ -285,42 +284,45 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                         type="number"
                                         min="1"
                                         value={data.amount}
-                                        onChange={(e) => setData("amount", e.target.value)}
+                                        onChange={(e) => setData('amount', e.target.value)}
                                         required
                                     />
                                 </Field>
                                 <Field label="Tanggal Bayar" required>
                                     <DateInput
-                                        
                                         value={data.paid_at}
-                                        onChange={(e) => setData("paid_at", e.target.value)}
+                                        onChange={(e) => setData('paid_at', e.target.value)}
                                         required
                                     />
                                 </Field>
                                 <div className="grid grid-cols-2 gap-2">
                                     <Button
                                         type="button"
-                                        variant={data.method === "cash" ? "primary" : "secondary"}
-                                        onClick={() => setData("method", "cash")}
+                                        variant={data.method === 'cash' ? 'primary' : 'secondary'}
+                                        onClick={() => setData('method', 'cash')}
                                     >
                                         <IconCash size={16} />
                                         Tunai
                                     </Button>
                                     <Button
                                         type="button"
-                                        variant={data.method === "bank_transfer" ? "primary" : "secondary"}
-                                        onClick={() => setData("method", "bank_transfer")}
+                                        variant={
+                                            data.method === 'bank_transfer'
+                                                ? 'primary'
+                                                : 'secondary'
+                                        }
+                                        onClick={() => setData('method', 'bank_transfer')}
                                     >
                                         <IconCreditCard size={16} />
                                         Transfer
                                     </Button>
                                 </div>
-                                {data.method === "bank_transfer" && (
+                                {data.method === 'bank_transfer' && (
                                     <Field label="Rekening">
                                         <Select
                                             value={data.bank_account_id}
                                             onChange={(e) =>
-                                                setData("bank_account_id", e.target.value)
+                                                setData('bank_account_id', e.target.value)
                                             }
                                         >
                                             <option value="">Pilih rekening</option>
@@ -336,7 +338,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                     <Textarea
                                         rows={2}
                                         value={data.note}
-                                        onChange={(e) => setData("note", e.target.value)}
+                                        onChange={(e) => setData('note', e.target.value)}
                                         placeholder="Catatan pembayaran"
                                     />
                                 </Field>
@@ -372,7 +374,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
             >
                 <div className="mb-4 flex justify-end">
                     <a
-                        href={route("pdf.receivables.show", receivable.id)}
+                        href={route('pdf.receivables.show', receivable.id)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold"
@@ -382,119 +384,125 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                     </a>
                 </div>
                 <div className="bg-slate-50 dark:bg-slate-900 p-4">
-                            <Card className="print-area">
-                                <div className="flex items-start justify-between gap-4">
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-12 h-12 border border-slate-200 rounded-md flex items-center justify-center overflow-hidden dark:border-slate-700">
-                                            {storeProfile?.logo ? (
-                                                <img
-                                                    src={storeProfile.logo}
-                                                    alt={storeProfile.name}
-                                                    className="max-w-full max-h-full object-contain"
-                                                />
-                                            ) : (
-                                                <span className="font-bold text-primary-600">
-                                                    {storeProfile?.name?.[0] || "T"}
-                                                </span>
-                                            )}
-                                        </div>
-                                        <div>
-                                            <p className="text-lg font-bold text-slate-900 dark:text-white">
-                                                {storeProfile?.name}
-                                            </p>
-                                            {storeProfile?.address && (
-                                                <p className="text-xs text-slate-500">{storeProfile.address}</p>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <div className="text-right">
-                                        <p className="text-xs text-slate-500">Invoice</p>
-                                        <p className="text-lg font-bold text-slate-900 dark:text-white">
-                                            {receivable.invoice}
-                                        </p>
-                                        <p className="text-xs text-slate-500">
-                                            Jatuh tempo: {formatDate(receivable.due_date)}
-                                        </p>
-                                    </div>
+                    <Card className="print-area">
+                        <div className="flex items-start justify-between gap-4">
+                            <div className="flex items-center gap-3">
+                                <div className="w-12 h-12 border border-slate-200 rounded-md flex items-center justify-center overflow-hidden dark:border-slate-700">
+                                    {storeProfile?.logo ? (
+                                        <img
+                                            src={storeProfile.logo}
+                                            alt={storeProfile.name}
+                                            className="max-w-full max-h-full object-contain"
+                                        />
+                                    ) : (
+                                        <span className="font-bold text-primary-600">
+                                            {storeProfile?.name?.[0] || 'T'}
+                                        </span>
+                                    )}
                                 </div>
-
-                                <div className="grid grid-cols-2 gap-4 text-sm mt-4">
-                                    <div>
-                                        <p className="text-slate-500">Pelanggan</p>
-                                        <p className="font-semibold text-slate-800 dark:text-white">
-                                            {receivable.customer?.name || "Umum"}
-                                        </p>
-                                        {receivable.customer?.phone && (
-                                            <p className="text-xs text-slate-500">
-                                                {receivable.customer.phone}
-                                            </p>
-                                        )}
-                                    </div>
-                                    <div className="text-right">
-                                        <p className="text-slate-500">Status</p>
-                                        <p className="font-semibold text-slate-800 dark:text-white">
-                                            <Badge tone={statusMeta(receivableStatus, receivable.status).tone}>
-                                                {statusMeta(receivableStatus, receivable.status).label}
-                                            </Badge>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-3 mt-4">
-                                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                                        <p className="text-xs text-slate-500">Total</p>
-                                        <p className="text-lg font-bold text-slate-900 dark:text-white">
-                                            {formatCurrency(receivable.total)}
-                                        </p>
-                                    </div>
-                                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                                        <p className="text-xs text-slate-500">Terbayar</p>
-                                        <p className="text-lg font-bold text-success-600">
-                                            {formatCurrency(receivable.paid)}
-                                        </p>
-                                    </div>
-                                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800">
-                                        <p className="text-xs text-amber-700">Sisa</p>
-                                        <p className="text-lg font-bold text-amber-700">
-                                            {formatCurrency(receivable.remaining)}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="mt-4">
-                                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                                        Riwayat Pembayaran
+                                <div>
+                                    <p className="text-lg font-bold text-slate-900 dark:text-white">
+                                        {storeProfile?.name}
                                     </p>
-                                    <div className="space-y-2 text-sm">
-                                        {receivable.payments?.length ? (
-                                            receivable.payments.map((pay) => (
-                                                <div
-                                                    key={pay.id}
-                                                    className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
-                                                >
-                                                    <div>
-                                                        <p className="font-semibold text-slate-800 dark:text-white">
-                                                            {formatCurrency(pay.amount)}
-                                                        </p>
-                                                        <p className="text-xs text-slate-500">
-                                                            {formatDate(pay.paid_at)} • {pay.method || "metode"}
-                                                            {pay.bank_account && ` • ${pay.bank_account.bank_name}`}
-                                                        </p>
-                                                    </div>
-                                                    <span className="text-xs text-slate-500">
-                                                        {pay.user?.name || "-"}
-                                                    </span>
-                                                </div>
-                                            ))
-                                        ) : (
-                                            <div className="text-xs text-slate-500">
-                                                Belum ada pembayaran.
-                                            </div>
-                                        )}
-                                    </div>
+                                    {storeProfile?.address && (
+                                        <p className="text-xs text-slate-500">
+                                            {storeProfile.address}
+                                        </p>
+                                    )}
                                 </div>
-                            </Card>
+                            </div>
+                            <div className="text-right">
+                                <p className="text-xs text-slate-500">Invoice</p>
+                                <p className="text-lg font-bold text-slate-900 dark:text-white">
+                                    {receivable.invoice}
+                                </p>
+                                <p className="text-xs text-slate-500">
+                                    Jatuh tempo: {formatDate(receivable.due_date)}
+                                </p>
+                            </div>
                         </div>
+
+                        <div className="grid grid-cols-2 gap-4 text-sm mt-4">
+                            <div>
+                                <p className="text-slate-500">Pelanggan</p>
+                                <p className="font-semibold text-slate-800 dark:text-white">
+                                    {receivable.customer?.name || 'Umum'}
+                                </p>
+                                {receivable.customer?.phone && (
+                                    <p className="text-xs text-slate-500">
+                                        {receivable.customer.phone}
+                                    </p>
+                                )}
+                            </div>
+                            <div className="text-right">
+                                <p className="text-slate-500">Status</p>
+                                <p className="font-semibold text-slate-800 dark:text-white">
+                                    <Badge
+                                        tone={statusMeta(receivableStatus, receivable.status).tone}
+                                    >
+                                        {statusMeta(receivableStatus, receivable.status).label}
+                                    </Badge>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-3 mt-4">
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <p className="text-xs text-slate-500">Total</p>
+                                <p className="text-lg font-bold text-slate-900 dark:text-white">
+                                    {formatCurrency(receivable.total)}
+                                </p>
+                            </div>
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <p className="text-xs text-slate-500">Terbayar</p>
+                                <p className="text-lg font-bold text-success-600">
+                                    {formatCurrency(receivable.paid)}
+                                </p>
+                            </div>
+                            <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800">
+                                <p className="text-xs text-amber-700">Sisa</p>
+                                <p className="text-lg font-bold text-amber-700">
+                                    {formatCurrency(receivable.remaining)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-4">
+                            <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                Riwayat Pembayaran
+                            </p>
+                            <div className="space-y-2 text-sm">
+                                {receivable.payments?.length ? (
+                                    receivable.payments.map((pay) => (
+                                        <div
+                                            key={pay.id}
+                                            className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                                        >
+                                            <div>
+                                                <p className="font-semibold text-slate-800 dark:text-white">
+                                                    {formatCurrency(pay.amount)}
+                                                </p>
+                                                <p className="text-xs text-slate-500">
+                                                    {formatDate(pay.paid_at)} •{' '}
+                                                    {pay.method || 'metode'}
+                                                    {pay.bank_account &&
+                                                        ` • ${pay.bank_account.bank_name}`}
+                                                </p>
+                                            </div>
+                                            <span className="text-xs text-slate-500">
+                                                {pay.user?.name || '-'}
+                                            </span>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="text-xs text-slate-500">
+                                        Belum ada pembayaran.
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </Card>
+                </div>
             </Modal>
 
             <style>{`

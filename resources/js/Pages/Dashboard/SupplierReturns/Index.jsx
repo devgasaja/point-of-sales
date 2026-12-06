@@ -29,7 +29,6 @@ export default function Index({ returns, filters, suppliers }) {
         <>
             <Head title="Retur Supplier" />
             <PageHeader
-                className="mb-6"
                 title="Retur Supplier"
                 description="Kelola retur barang ke supplier."
                 actions={

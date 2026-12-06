@@ -1,25 +1,25 @@
-import { useState, useRef, useCallback } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import PageHeader from "@/Components/UI/PageHeader";
-import { Head, router, useForm } from "@inertiajs/react";
-import Button, { IconButton } from "@/Components/UI/Button";
+import { useState, useRef, useCallback } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import PageHeader from '@/Components/UI/PageHeader';
+import { Head, router, useForm } from '@inertiajs/react';
+import Button, { IconButton } from '@/Components/UI/Button';
 import {
     IconCirclePlus,
     IconDatabaseOff,
     IconPencilCog,
     IconTrash,
     IconDownload,
-} from "@tabler/icons-react";
-import Table from "@/Components/UI/Table";
-import EmptyState from "@/Components/UI/EmptyState";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import OpenTableModal from "@/Components/DineIn/OpenTableModal";
-import BillDrawer from "@/Components/DineIn/BillDrawer";
-import FloorMap from "@/Components/DineIn/FloorMap";
-import TableFilters from "@/Components/DineIn/TableFilters";
-import TableFormModal from "@/Components/DineIn/TableFormModal";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
+} from '@tabler/icons-react';
+import Table from '@/Components/UI/Table';
+import EmptyState from '@/Components/UI/EmptyState';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import OpenTableModal from '@/Components/DineIn/OpenTableModal';
+import BillDrawer from '@/Components/DineIn/BillDrawer';
+import FloorMap from '@/Components/DineIn/FloorMap';
+import TableFilters from '@/Components/DineIn/TableFilters';
+import TableFormModal from '@/Components/DineIn/TableFormModal';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
 
 export default function Index({
     tables,
@@ -27,28 +27,30 @@ export default function Index({
     sessions = [],
     customers = [],
     paymentGateways = [],
-    defaultPaymentGateway = "cash",
+    defaultPaymentGateway = 'cash',
     bankAccounts = [],
     filters,
 }) {
     const { can } = useAuthorization();
-    const canCreate = can("dine-tables-create");
-    const canUpdate = can("dine-tables-update");
-    const canDelete = can("dine-tables-delete");
-    const canAccess = can("dine-tables-access");
+    const canCreate = can('dine-tables-create');
+    const canUpdate = can('dine-tables-update');
+    const canDelete = can('dine-tables-delete');
+    const canAccess = can('dine-tables-access');
 
     const [selectedTable, setSelectedTable] = useState(null);
     const [modalOpen, setModalOpen] = useState(false);
     const [editingTable, setEditingTable] = useState(null);
     const [confirmingTable, setConfirmingTable] = useState(null);
-    const [filterArea, setFilterArea] = useState(filters?.area_id || "");
-    const [filterStatus, setFilterStatus] = useState(filters?.is_active || "all");
-    const [activeView, setActiveView] = useState("grid");
+    const [filterArea, setFilterArea] = useState(filters?.area_id || '');
+    const [filterStatus, setFilterStatus] = useState(filters?.is_active || 'all');
+    const [activeView, setActiveView] = useState('grid');
     const [openTableTarget, setOpenTableTarget] = useState(null);
     const [activeSessionId, setActiveSessionId] = useState(null);
     const [selectedBillId, setSelectedBillId] = useState(null);
-    const canProcessBills = can("dine-bills-process");
-    const sessionsById = Object.fromEntries((sessions ?? []).map((session) => [session.dine_table_id, session]));
+    const canProcessBills = can('dine-bills-process');
+    const sessionsById = Object.fromEntries(
+        (sessions ?? []).map((session) => [session.dine_table_id, session]),
+    );
     const activeSession = activeSessionId
         ? (sessions ?? []).find((session) => session.id === activeSessionId)
         : null;
@@ -56,10 +58,10 @@ export default function Index({
     const svgRef = useRef(null);
 
     const { data, setData, post, patch, processing, errors, reset } = useForm({
-        dine_area_id: "",
-        name: "",
+        dine_area_id: '',
+        name: '',
         capacity: 4,
-        shape: "square",
+        shape: 'square',
         pos_x: 0,
         pos_y: 0,
         sort_order: 0,
@@ -83,14 +85,14 @@ export default function Index({
             const clampedX = Math.max(0, Math.min(gridWidth - 1, x));
             const clampedY = Math.max(0, Math.min(gridHeight - 1, y));
 
-            patch(route("dine-tables.update", dragItem.current.id), {
+            patch(route('dine-tables.update', dragItem.current.id), {
                 data: { ...dragItem.current, pos_x: clampedX, pos_y: clampedY },
-                onSuccess: () => toast.success("Posisi meja diperbarui."),
+                onSuccess: () => toast.success('Posisi meja diperbarui.'),
                 preserveScroll: true,
             });
             dragItem.current = null;
         },
-        [canUpdate, patch]
+        [canUpdate, patch],
     );
 
     const handleDragOver = (e) => {
@@ -103,7 +105,7 @@ export default function Index({
         let position = { pos_x: 0, pos_y: 0 };
         for (let y = 0; y < gridHeight; y += 1) {
             const x = Array.from({ length: gridWidth }, (_, index) => index).find(
-                (column) => !occupiedPositions.has(`${column},${y}`)
+                (column) => !occupiedPositions.has(`${column},${y}`),
             );
             if (x !== undefined) {
                 position = { pos_x: x, pos_y: y };
@@ -111,10 +113,10 @@ export default function Index({
             }
         }
         reset({
-            dine_area_id: filterArea || (areas[0]?.id ?? ""),
-            name: "",
+            dine_area_id: filterArea || (areas[0]?.id ?? ''),
+            name: '',
             capacity: 4,
-            shape: "square",
+            shape: 'square',
             ...position,
             sort_order: tables.length,
             is_active: true,
@@ -125,7 +127,7 @@ export default function Index({
     const openEdit = (table) => {
         setEditingTable(table);
         setData({
-            dine_area_id: table.dine_area_id ?? "",
+            dine_area_id: table.dine_area_id ?? '',
             name: table.name,
             capacity: table.capacity,
             shape: table.shape,
@@ -140,23 +142,25 @@ export default function Index({
     const submit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(editingTable ? "Meja berhasil diperbarui." : "Meja berhasil ditambahkan.");
+            toast.success(
+                editingTable ? 'Meja berhasil diperbarui.' : 'Meja berhasil ditambahkan.',
+            );
             setModalOpen(false);
         };
-        const onError = () => toast.error("Gagal menyimpan meja.");
+        const onError = () => toast.error('Gagal menyimpan meja.');
 
         if (editingTable) {
-            patch(route("dine-tables.update", editingTable.id), { onSuccess, onError });
+            patch(route('dine-tables.update', editingTable.id), { onSuccess, onError });
         } else {
-            post(route("dine-tables.store"), { onSuccess, onError });
+            post(route('dine-tables.store'), { onSuccess, onError });
         }
     };
 
     const handleDelete = () => {
         if (!confirmingTable) return;
-        router.delete(route("dine-tables.destroy", confirmingTable.id), {
-            onSuccess: () => toast.success("Meja berhasil dihapus."),
-            onError: () => toast.error("Gagal menghapus meja."),
+        router.delete(route('dine-tables.destroy', confirmingTable.id), {
+            onSuccess: () => toast.success('Meja berhasil dihapus.'),
+            onError: () => toast.error('Gagal menghapus meja.'),
             onFinish: () => setConfirmingTable(null),
         });
     };
@@ -166,12 +170,12 @@ export default function Index({
         setFilterStatus(status);
         setSelectedTable(null);
         router.get(
-            route("dine-tables.index"),
+            route('dine-tables.index'),
             {
                 ...(areaId ? { area_id: areaId } : {}),
-                ...(status !== "all" ? { is_active: status } : {}),
+                ...(status !== 'all' ? { is_active: status } : {}),
             },
-            { preserveScroll: true, preserveState: true }
+            { preserveScroll: true, preserveState: true },
         );
     };
 
@@ -180,13 +184,13 @@ export default function Index({
 
     const applyOccupancy = (value) => {
         router.get(
-            route("dine-tables.index"),
+            route('dine-tables.index'),
             {
                 ...(filterArea ? { area_id: filterArea } : {}),
-                ...(filterStatus !== "all" ? { is_active: filterStatus } : {}),
-                ...(value !== "all" ? { occupancy: value } : {}),
+                ...(filterStatus !== 'all' ? { is_active: filterStatus } : {}),
+                ...(value !== 'all' ? { occupancy: value } : {}),
             },
-            { preserveScroll: true, preserveState: true }
+            { preserveScroll: true, preserveState: true },
         );
     };
 
@@ -196,13 +200,13 @@ export default function Index({
         if (session && canProcessBills) {
             setActiveSessionId(session.id);
             setSelectedBillId(
-                (session.bills ?? []).find((bill) => bill.status === "open")?.id ?? null
+                (session.bills ?? []).find((bill) => bill.status === 'open')?.id ?? null,
             );
         }
     };
 
     const downloadQr = (table) => {
-        window.open(route("dine-tables.qr", table.id), "_blank");
+        window.open(route('dine-tables.qr', table.id), '_blank');
     };
 
     return (
@@ -210,16 +214,15 @@ export default function Index({
             <Head title="Meja Dine-In" />
 
             <PageHeader
-                className="mb-6"
                 title="Meja Dine-In"
                 description={`${tables.length} meja ditampilkan`}
                 actions={
                     <>
                         <Button
                             variant="secondary"
-                            onClick={() => setActiveView(activeView === "grid" ? "list" : "grid")}
+                            onClick={() => setActiveView(activeView === 'grid' ? 'list' : 'grid')}
                         >
-                            {activeView === "grid" ? "Daftar" : "Peta"}
+                            {activeView === 'grid' ? 'Daftar' : 'Peta'}
                         </Button>
                         {canCreate && (
                             <Button
@@ -250,20 +253,20 @@ export default function Index({
                 <EmptyState
                     icon={IconDatabaseOff}
                     title={
-                        filterArea || filterStatus !== "all"
-                            ? "Tidak Ada Meja yang Cocok"
-                            : "Belum Ada Meja"
+                        filterArea || filterStatus !== 'all'
+                            ? 'Tidak Ada Meja yang Cocok'
+                            : 'Belum Ada Meja'
                     }
                     description={
-                        filterArea || filterStatus !== "all"
-                            ? "Coba ubah filter area atau status."
-                            : "Tambahkan meja dine-in pertama Anda."
+                        filterArea || filterStatus !== 'all'
+                            ? 'Coba ubah filter area atau status.'
+                            : 'Tambahkan meja dine-in pertama Anda.'
                     }
                     card
                     action={
                         canCreate &&
                         !filterArea &&
-                        filterStatus === "all" && (
+                        filterStatus === 'all' && (
                             <Button onClick={openCreate}>
                                 <IconCirclePlus size={18} />
                                 Tambah Meja
@@ -271,7 +274,7 @@ export default function Index({
                         )
                     }
                 />
-            ) : activeView === "grid" ? (
+            ) : activeView === 'grid' ? (
                 <FloorMap
                     tables={tables}
                     gridWidth={gridWidth}
@@ -290,7 +293,7 @@ export default function Index({
                     onEdit={openEdit}
                 />
             ) : tables.length > 0 ? (
-                <Table.Card title={"Daftar Meja"}>
+                <Table.Card title={'Daftar Meja'}>
                     <Table>
                         <Table.Thead>
                             <Table.Tr>
@@ -309,7 +312,9 @@ export default function Index({
                                 >
                                     <Table.Td>
                                         <div className="flex items-center gap-2">
-                                            <span className={`inline-block w-3 h-3 rounded-sm ${table.shape === "circle" ? "rounded-full" : ""} ${table.is_active ? "bg-primary-500" : "bg-slate-300 dark:bg-slate-600"}`} />
+                                            <span
+                                                className={`inline-block w-3 h-3 rounded-sm ${table.shape === 'circle' ? 'rounded-full' : ''} ${table.is_active ? 'bg-primary-500' : 'bg-slate-300 dark:bg-slate-600'}`}
+                                            />
                                             <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
                                                 {table.name}
                                             </span>
@@ -317,7 +322,7 @@ export default function Index({
                                     </Table.Td>
                                     <Table.Td>
                                         <span className="text-sm text-slate-500 dark:text-slate-400">
-                                            {table.area?.name ?? "-"}
+                                            {table.area?.name ?? '-'}
                                         </span>
                                     </Table.Td>
                                     <Table.Td>
@@ -329,11 +334,11 @@ export default function Index({
                                         <span
                                             className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                                                 table.is_active
-                                                    ? "bg-success-100 text-success-700 dark:bg-success-900/50 dark:text-success-400"
-                                                    : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                                                    ? 'bg-success-100 text-success-700 dark:bg-success-900/50 dark:text-success-400'
+                                                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                                             }`}
                                         >
-                                            {table.is_active ? "Aktif" : "Nonaktif"}
+                                            {table.is_active ? 'Aktif' : 'Nonaktif'}
                                         </span>
                                     </Table.Td>
                                     <Table.Td>

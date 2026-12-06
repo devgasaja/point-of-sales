@@ -1,36 +1,34 @@
-import { useEffect, useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, useForm, usePage, Link } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import Checkbox from "@/Components/UI/Checkbox";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import Select from "@/Components/UI/Select";
-import Textarea from "@/Components/UI/Textarea";
-import PageHeader from "@/Components/UI/PageHeader";
-import toast from "react-hot-toast";
-import {
-    IconDeviceFloppy,
-    IconArrowLeft,
-} from "@tabler/icons-react";
-import { get } from "@/Services/http";
-import { useTranslation } from "react-i18next";
+import { useEffect, useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, useForm, usePage, Link } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import FormActions from '@/Components/UI/FormActions';
+import Button from '@/Components/UI/Button';
+import Checkbox from '@/Components/UI/Checkbox';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
+import Textarea from '@/Components/UI/Textarea';
+import PageHeader from '@/Components/UI/PageHeader';
+import toast from 'react-hot-toast';
+import { IconDeviceFloppy, IconArrowLeft } from '@tabler/icons-react';
+import { get } from '@/Services/http';
+import { useTranslation } from 'react-i18next';
 
 export default function Create() {
     const { t } = useTranslation();
     const { errors, provinces = [], tierOptions = [] } = usePage().props;
 
     const { data, setData, post, processing } = useForm({
-        name: "",
-        no_telp: "",
-        address: "",
+        name: '',
+        no_telp: '',
+        address: '',
         is_loyalty_member: false,
-        loyalty_tier: "regular",
-        province_id: "",
-        regency_id: "",
-        district_id: "",
-        village_id: "",
+        loyalty_tier: 'regular',
+        province_id: '',
+        regency_id: '',
+        district_id: '',
+        village_id: '',
     });
 
     const [regencies, setRegencies] = useState([]);
@@ -42,7 +40,7 @@ export default function Create() {
             setRegencies([]);
             return;
         }
-        const res = await get(route("regions.regencies"), {
+        const res = await get(route('regions.regencies'), {
             params: { province_id: provinceId },
         });
         setRegencies(res.data);
@@ -53,7 +51,7 @@ export default function Create() {
             setDistricts([]);
             return;
         }
-        const res = await get(route("regions.districts"), {
+        const res = await get(route('regions.districts'), {
             params: { regency_id: regencyId },
         });
         setDistricts(res.data);
@@ -64,7 +62,7 @@ export default function Create() {
             setVillages([]);
             return;
         }
-        const res = await get(route("regions.villages"), {
+        const res = await get(route('regions.villages'), {
             params: { district_id: districtId },
         });
         setVillages(res.data);
@@ -72,31 +70,31 @@ export default function Create() {
 
     // reset children when parent changes
     useEffect(() => {
-        setData("regency_id", "");
-        setData("district_id", "");
-        setData("village_id", "");
+        setData('regency_id', '');
+        setData('district_id', '');
+        setData('village_id', '');
         setDistricts([]);
         setVillages([]);
         fetchRegencies(data.province_id);
     }, [data.province_id, setData]);
 
     useEffect(() => {
-        setData("district_id", "");
-        setData("village_id", "");
+        setData('district_id', '');
+        setData('village_id', '');
         setVillages([]);
         fetchDistricts(data.regency_id);
     }, [data.regency_id, setData]);
 
     useEffect(() => {
-        setData("village_id", "");
+        setData('village_id', '');
         fetchVillages(data.district_id);
     }, [data.district_id, setData]);
 
     const submit = (e) => {
         e.preventDefault();
-        post(route("customers.store"), {
-            onSuccess: () => toast.success("Pelanggan berhasil ditambahkan"),
-            onError: () => toast.error("Gagal menyimpan pelanggan"),
+        post(route('customers.store'), {
+            onSuccess: () => toast.success('Pelanggan berhasil ditambahkan'),
+            onError: () => toast.error('Gagal menyimpan pelanggan'),
         });
     };
 
@@ -104,16 +102,14 @@ export default function Create() {
         <>
             <Head title="Tambah Pelanggan" />
 
-            <div className="mb-6">
-                <Link
-                    href={route("customers.index")}
-                    className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600 mb-3"
-                >
-                    <IconArrowLeft size={16} />
-                    Kembali ke Pelanggan
-                </Link>
-                <PageHeader title="Tambah Pelanggan Baru" />
-            </div>
+            <Link
+                href={route('customers.index')}
+                className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600 mb-3"
+            >
+                <IconArrowLeft size={16} />
+                Kembali ke Pelanggan
+            </Link>
+            <PageHeader title="Tambah Pelanggan Baru" />
 
             <form onSubmit={submit}>
                 <div className="max-w-3xl">
@@ -123,9 +119,7 @@ export default function Create() {
                                 <Input
                                     type="text"
                                     placeholder="Masukkan nama lengkap"
-                                    onChange={(e) =>
-                                        setData("name", e.target.value)
-                                    }
+                                    onChange={(e) => setData('name', e.target.value)}
                                     value={data.name}
                                 />
                             </Field>
@@ -133,9 +127,7 @@ export default function Create() {
                                 <Input
                                     type="text"
                                     placeholder="08xxxxxxxxxx"
-                                    onChange={(e) =>
-                                        setData("no_telp", e.target.value)
-                                    }
+                                    onChange={(e) => setData('no_telp', e.target.value)}
                                     value={data.no_telp}
                                 />
                             </Field>
@@ -156,10 +148,7 @@ export default function Create() {
                                         id="is_loyalty_member"
                                         checked={data.is_loyalty_member}
                                         onChange={(e) =>
-                                            setData(
-                                                "is_loyalty_member",
-                                                e.target.checked
-                                            )
+                                            setData('is_loyalty_member', e.target.checked)
                                         }
                                     />
                                     Member
@@ -174,18 +163,10 @@ export default function Create() {
                                 >
                                     <Select
                                         value={data.loyalty_tier}
-                                        onChange={(e) =>
-                                            setData(
-                                                "loyalty_tier",
-                                                e.target.value
-                                            )
-                                        }
+                                        onChange={(e) => setData('loyalty_tier', e.target.value)}
                                     >
                                         {tierOptions.map((tier) => (
-                                            <option
-                                                key={tier.value}
-                                                value={tier.value}
-                                            >
+                                            <option key={tier.value} value={tier.value}>
                                                 {tier.label}
                                             </option>
                                         ))}
@@ -198,7 +179,7 @@ export default function Create() {
                             <Field label="Provinsi" error={errors.province_id}>
                                 <Select
                                     value={data.province_id}
-                                    onChange={(e) => setData("province_id", e.target.value)}
+                                    onChange={(e) => setData('province_id', e.target.value)}
                                 >
                                     <option value="">Pilih Provinsi</option>
                                     {provinces.map((prov) => (
@@ -211,7 +192,7 @@ export default function Create() {
                             <Field label="Kota/Kabupaten" error={errors.regency_id}>
                                 <Select
                                     value={data.regency_id}
-                                    onChange={(e) => setData("regency_id", e.target.value)}
+                                    onChange={(e) => setData('regency_id', e.target.value)}
                                     disabled={!data.province_id}
                                 >
                                     <option value="">Pilih Kota/Kabupaten</option>
@@ -228,7 +209,7 @@ export default function Create() {
                             <Field label="Kecamatan" error={errors.district_id}>
                                 <Select
                                     value={data.district_id}
-                                    onChange={(e) => setData("district_id", e.target.value)}
+                                    onChange={(e) => setData('district_id', e.target.value)}
                                     disabled={!data.regency_id}
                                 >
                                     <option value="">Pilih Kecamatan</option>
@@ -244,16 +225,13 @@ export default function Create() {
                                     value={data.village_id}
                                     onChange={(e) => {
                                         const val = e.target.value;
-                                        setData("village_id", val);
+                                        setData('village_id', val);
                                     }}
                                     disabled={!data.district_id}
                                 >
                                     <option value="">Pilih Kelurahan</option>
                                     {villages.map((item) => (
-                                        <option
-                                            key={item.code}
-                                            value={item.code}
-                                        >
+                                        <option key={item.code} value={item.code}>
                                             {item.name}
                                         </option>
                                     ))}
@@ -264,30 +242,22 @@ export default function Create() {
                         <Field label="Alamat Detail" error={errors.address}>
                             <Textarea
                                 placeholder="Alamat lengkap pelanggan"
-                                onChange={(e) => setData("address", e.target.value)}
+                                onChange={(e) => setData('address', e.target.value)}
                                 value={data.address}
                                 rows={3}
                             />
                         </Field>
                     </Card>
 
-                    <div className="flex justify-end gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
-                        <Link
-                            href={route("customers.index")}
-                            className={buttonStyles({
-                                variant: "secondary",
-                                className: "rounded-xl px-5",
-                            })}
-                        >
-                            {t("common.buttons.cancel")}
-                        </Link>
+                    <FormActions className="mt-6">
+                        <Button as={Link} href={route('customers.index')}>
+                            {t('common.buttons.cancel')}
+                        </Button>
                         <Button type="submit" disabled={processing}>
                             <IconDeviceFloppy size={18} />
-                            {processing
-                                ? t("common.buttons.saving")
-                                : t("common.buttons.save")}
+                            {processing ? t('common.buttons.saving') : t('common.buttons.save')}
                         </Button>
-                    </div>
+                    </FormActions>
                 </div>
             </form>
         </>

@@ -1,27 +1,30 @@
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, useForm } from "@inertiajs/react";
-import { useState, useEffect } from "react";
-import toast from "react-hot-toast";
-import Card from "@/Components/UI/Card";
-import Button from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import PageHeader from "@/Components/UI/PageHeader";
-import Switch from "@/Components/UI/Switch";
-import { get } from "@/Services/http";
-import { IconPlugConnected, IconPlugConnectedX } from "@tabler/icons-react";
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, useForm } from '@inertiajs/react';
+import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
+import Card from '@/Components/UI/Card';
+import FormActions from '@/Components/UI/FormActions';
+import Button from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import PageHeader from '@/Components/UI/PageHeader';
+import Switch from '@/Components/UI/Switch';
+import { get } from '@/Services/http';
+import { IconPlugConnected, IconPlugConnectedX } from '@tabler/icons-react';
 
 export default function Whatsapp({ settings, waStatus }) {
     const { data, setData, post, processing } = useForm({
-        wa_service_url: settings.wa_service_url || "",
+        wa_service_url: settings.wa_service_url || '',
         wa_enabled: settings.wa_enabled || false,
         wa_auto_reminder: settings.wa_auto_reminder || false,
         wa_auto_invoice: settings.wa_auto_invoice || false,
     });
 
-    const [status, setStatus] = useState(waStatus || { connected: false, phone: null, qr: null, starting: false });
+    const [status, setStatus] = useState(
+        waStatus || { connected: false, phone: null, qr: null, starting: false },
+    );
     const [polling, setPolling] = useState(false);
-    const [testNumber, setTestNumber] = useState("");
+    const [testNumber, setTestNumber] = useState('');
 
     useEffect(() => {
         let interval;
@@ -35,7 +38,7 @@ export default function Whatsapp({ settings, waStatus }) {
 
     const fetchStatus = async () => {
         try {
-            const res = await get(route("settings.whatsapp.status"));
+            const res = await get(route('settings.whatsapp.status'));
             setStatus(res.data);
             if (res.data.connected) setPolling(false);
         } catch {
@@ -45,40 +48,40 @@ export default function Whatsapp({ settings, waStatus }) {
 
     const handleConnect = async () => {
         try {
-            await post(route("settings.whatsapp.start"));
+            await post(route('settings.whatsapp.start'));
             setPolling(true);
             setStatus((s) => ({ ...s, starting: true }));
         } catch (e) {
-            toast.error("Gagal menghubungkan");
+            toast.error('Gagal menghubungkan');
         }
     };
 
     const handleDisconnect = async () => {
         try {
-            await post(route("settings.whatsapp.disconnect"));
+            await post(route('settings.whatsapp.disconnect'));
             setStatus({ connected: false, phone: null, qr: null, starting: false });
-            toast.success("Koneksi diputuskan");
+            toast.success('Koneksi diputuskan');
         } catch (e) {
-            toast.error("Gagal memutuskan koneksi");
+            toast.error('Gagal memutuskan koneksi');
         }
     };
 
     const handleSave = (e) => {
         e.preventDefault();
-        post(route("settings.whatsapp.update"), {
+        post(route('settings.whatsapp.update'), {
             preserveScroll: true,
-            onSuccess: () => toast.success("Pengaturan WhatsApp disimpan"),
-            onError: () => toast.error("Gagal menyimpan"),
+            onSuccess: () => toast.success('Pengaturan WhatsApp disimpan'),
+            onError: () => toast.error('Gagal menyimpan'),
         });
     };
 
     const handleTest = async () => {
-        if (!testNumber) return toast.error("Masukkan nomor tujuan");
+        if (!testNumber) return toast.error('Masukkan nomor tujuan');
         try {
-            await post(route("settings.whatsapp.test"), { target: testNumber });
-            toast.success("Pesan test terkirim!");
+            await post(route('settings.whatsapp.test'), { target: testNumber });
+            toast.success('Pesan test terkirim!');
         } catch (e) {
-            toast.error("Gagal mengirim");
+            toast.error('Gagal mengirim');
         }
     };
 
@@ -94,13 +97,15 @@ export default function Whatsapp({ settings, waStatus }) {
                 {/* Status Card */}
                 <Card className="max-w-lg">
                     <div className="flex items-center gap-3 mb-4">
-                        <div className={`w-3 h-3 rounded-full ${status.connected ? "bg-emerald-500" : status.starting ? "bg-amber-400 animate-pulse" : "bg-slate-300"}`} />
+                        <div
+                            className={`w-3 h-3 rounded-full ${status.connected ? 'bg-emerald-500' : status.starting ? 'bg-amber-400 animate-pulse' : 'bg-slate-300'}`}
+                        />
                         <span className="font-medium text-slate-800 dark:text-white">
                             {status.connected
                                 ? `Terhubung (${status.phone})`
                                 : status.starting
-                                    ? "Menghubungkan..."
-                                    : "Terputus"}
+                                  ? 'Menghubungkan...'
+                                  : 'Terputus'}
                         </span>
                     </div>
 
@@ -116,7 +121,7 @@ export default function Whatsapp({ settings, waStatus }) {
                     {!status.connected && (
                         <Button onClick={handleConnect} disabled={processing || status.starting}>
                             <IconPlugConnected size={18} />
-                            {status.starting ? "Menghubungkan..." : "Hubungkan WhatsApp"}
+                            {status.starting ? 'Menghubungkan...' : 'Hubungkan WhatsApp'}
                         </Button>
                     )}
                     {status.connected && (
@@ -128,53 +133,59 @@ export default function Whatsapp({ settings, waStatus }) {
                 </Card>
 
                 {/* Settings Form */}
-                <Card><form onSubmit={handleSave} className="space-y-4 max-w-lg">
-                    <Field
-                        label="URL Service WhatsApp"
-                        hint="Alamat Node.js service whatsapp-web.js"
-                    >
-                        <Input
-                            type="text"
-                            value={data.wa_service_url}
-                            onChange={(e) => setData("wa_service_url", e.target.value)}
+                <Card>
+                    <form onSubmit={handleSave} className="space-y-4 max-w-lg">
+                        <Field
+                            label="URL Service WhatsApp"
+                            hint="Alamat Node.js service whatsapp-web.js"
+                        >
+                            <Input
+                                type="text"
+                                value={data.wa_service_url}
+                                onChange={(e) => setData('wa_service_url', e.target.value)}
 
-                            placeholder="http://localhost:3001"
+                                placeholder="http://localhost:3001"
+                            />
+                        </Field>
+
+                        <Switch
+                            checked={data.wa_enabled}
+                            onChange={(e) => setData('wa_enabled', e.target.checked)}
+                            label="Aktifkan WhatsApp Gateway"
                         />
-                    </Field>
 
-                    <Switch
-                        checked={data.wa_enabled}
-                        onChange={(e) => setData("wa_enabled", e.target.checked)}
-                        label="Aktifkan WhatsApp Gateway"
-                    />
-
-                    <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
-                        <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Kirim Otomatis</h3>
-                        <div className="space-y-2">
-                            <Switch
-                                checked={data.wa_auto_reminder}
-                                onChange={(e) => setData("wa_auto_reminder", e.target.checked)}
-                                label="Kirim reminder piutang otomatis"
-                            />
-                            <Switch
-                                checked={data.wa_auto_invoice}
-                                onChange={(e) => setData("wa_auto_invoice", e.target.checked)}
-                                label="Kirim invoice setelah transaksi"
-                            />
+                        <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+                            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+                                Kirim Otomatis
+                            </h3>
+                            <div className="space-y-2">
+                                <Switch
+                                    checked={data.wa_auto_reminder}
+                                    onChange={(e) => setData('wa_auto_reminder', e.target.checked)}
+                                    label="Kirim reminder piutang otomatis"
+                                />
+                                <Switch
+                                    checked={data.wa_auto_invoice}
+                                    onChange={(e) => setData('wa_auto_invoice', e.target.checked)}
+                                    label="Kirim invoice setelah transaksi"
+                                />
+                            </div>
                         </div>
-                    </div>
 
-                    <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
-                        <Button type="submit" disabled={processing} loading={processing}>
-                            Simpan Pengaturan
-                        </Button>
-                    </div>
-                </form></Card>
+                        <FormActions>
+                            <Button type="submit" disabled={processing} loading={processing}>
+                                Simpan Pengaturan
+                            </Button>
+                        </FormActions>
+                    </form>
+                </Card>
 
                 {/* Test Send */}
                 {status.connected && (
                     <Card className="max-w-lg">
-                        <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Test Kirim Pesan</h3>
+                        <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+                            Test Kirim Pesan
+                        </h3>
                         <div className="flex items-end gap-2">
                             <Field label="Nomor Tujuan" className="flex-1">
                                 <Input
@@ -182,7 +193,6 @@ export default function Whatsapp({ settings, waStatus }) {
                                     value={testNumber}
                                     onChange={(e) => setTestNumber(e.target.value)}
                                     placeholder="0812xxxxxxx"
-
                                 />
                             </Field>
                             <Button onClick={handleTest} disabled={processing}>

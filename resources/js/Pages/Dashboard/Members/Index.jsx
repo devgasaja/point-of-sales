@@ -1,54 +1,53 @@
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import Pagination from "@/Components/App/Pagination";
-import Card from "@/Components/UI/Card";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import Select from "@/Components/UI/Select";
-import SearchInput from "@/Components/UI/SearchInput";
-import Field from "@/Components/UI/Field";
-import { buttonStyles } from "@/Components/UI/Button";
-import { Head, Link, router } from "@inertiajs/react";
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import Pagination from '@/Components/App/Pagination';
+import Card from '@/Components/UI/Card';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import Select from '@/Components/UI/Select';
+import SearchInput from '@/Components/UI/SearchInput';
+import Field from '@/Components/UI/Field';
+import { buttonStyles } from '@/Components/UI/Button';
+import { Head, Link, router } from '@inertiajs/react';
 import {
     IconCirclePlus,
     IconCrown,
     IconFileSearch,
     IconPencil,
     IconUsers,
-} from "@tabler/icons-react";
-import { formatCurrency, formatDate } from "@/Utils/format";
+} from '@tabler/icons-react';
+import { formatCurrency, formatDate } from '@/Utils/format';
 
 export default function Index({ members, filters, tierOptions, summary }) {
     const handleFilterChange = (key, value) => {
         router.get(
-            route("members.index"),
+            route('members.index'),
             { ...filters, [key]: value },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace: true },
         );
     };
 
     const summaryCards = [
         {
-            label: "Total Member",
+            label: 'Total Member',
             value: summary?.total_members || 0,
-            helper: "Seluruh member yang pernah terdaftar",
+            helper: 'Seluruh member yang pernah terdaftar',
         },
         {
-            label: "Member Aktif",
+            label: 'Member Aktif',
             value: summary?.active_members || 0,
-            helper: "Masih menerima benefit member",
+            helper: 'Masih menerima benefit member',
         },
         {
-            label: "Omzet Member",
+            label: 'Omzet Member',
             value: formatCurrency(summary?.member_revenue || 0),
-            helper: "Kontribusi transaksi dari member",
+            helper: 'Kontribusi transaksi dari member',
         },
         {
-            label: "Repeat Rate",
+            label: 'Repeat Rate',
             value: `${summary?.repeat_rate || 0}%`,
-            helper:
-                summary?.top_member?.name
-                    ? `Top member: ${summary.top_member.name}`
-                    : "Belum ada top member",
+            helper: summary?.top_member?.name
+                ? `Top member: ${summary.top_member.name}`
+                : 'Belum ada top member',
         },
     ];
 
@@ -58,14 +57,13 @@ export default function Index({ members, filters, tierOptions, summary }) {
 
             <div className="w-full">
                 <PageHeader
-                    className="mb-6"
                     title="Member"
                     description="Kelola pendaftaran, status, dan performa member tanpa memisahkan data dari customer inti."
                     actions={
                         <Link
-                            href={route("members.create")}
+                            href={route('members.create')}
                             className={buttonStyles({
-                                className: "shadow-lg shadow-primary-500/30",
+                                className: 'shadow-lg shadow-primary-500/30',
                             })}
                         >
                             <IconCirclePlus size={18} />
@@ -78,9 +76,9 @@ export default function Index({ members, filters, tierOptions, summary }) {
                     <div className="flex flex-col gap-3 md:flex-row md:items-end">
                         <div className="w-full md:max-w-md">
                             <SearchInput
-                                value={filters.search || ""}
+                                value={filters.search || ''}
                                 onChange={(event) =>
-                                    handleFilterChange("search", event.target.value)
+                                    handleFilterChange('search', event.target.value)
                                 }
                                 label="Cari member"
                                 placeholder="Cari nama member atau nomor anggota..."
@@ -89,10 +87,8 @@ export default function Index({ members, filters, tierOptions, summary }) {
 
                         <Field label="Tier" className="w-full md:w-48">
                             <Select
-                                value={filters.tier || ""}
-                                onChange={(event) =>
-                                    handleFilterChange("tier", event.target.value)
-                                }
+                                value={filters.tier || ''}
+                                onChange={(event) => handleFilterChange('tier', event.target.value)}
                             >
                                 <option value="">Semua Tier</option>
                                 {tierOptions.map((tier) => (
@@ -105,9 +101,9 @@ export default function Index({ members, filters, tierOptions, summary }) {
 
                         <Field label="Status" className="w-full md:w-48">
                             <Select
-                                value={filters.status || "active"}
+                                value={filters.status || 'active'}
                                 onChange={(event) =>
-                                    handleFilterChange("status", event.target.value)
+                                    handleFilterChange('status', event.target.value)
                                 }
                             >
                                 <option value="active">Member Aktif</option>
@@ -144,9 +140,7 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                 <Table.Th>Total Belanja</Table.Th>
                                 <Table.Th>Transaksi</Table.Th>
                                 <Table.Th>Terakhir Belanja</Table.Th>
-                                <Table.Th className="w-28 text-center">
-                                    Aksi
-                                </Table.Th>
+                                <Table.Th className="w-28 text-center">Aksi</Table.Th>
                             </Table.Tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -155,45 +149,39 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                     <Table.Tr key={member.id}>
                                         <Table.Td>
                                             <Link
-                                                href={route("members.show", member.id)}
+                                                href={route('members.show', member.id)}
                                                 className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100"
                                             >
                                                 {member.name}
                                             </Link>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                {member.member_code || "Belum ada nomor anggota"}
+                                                {member.member_code || 'Belum ada nomor anggota'}
                                             </p>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                {member.no_telp || "-"}
+                                                {member.no_telp || '-'}
                                             </p>
                                         </Table.Td>
                                         <Table.Td>
                                             <span className="inline-flex rounded-full bg-primary-100 px-2.5 py-1 text-xs font-semibold text-primary-700 dark:bg-primary-950/40 dark:text-primary-300">
-                                                {member.loyalty_tier || "regular"}
+                                                {member.loyalty_tier || 'regular'}
                                             </span>
                                             <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
-                                                {member.is_loyalty_member
-                                                    ? "Aktif"
-                                                    : "Nonaktif"}
+                                                {member.is_loyalty_member ? 'Aktif' : 'Nonaktif'}
                                             </p>
                                         </Table.Td>
                                         <Table.Td>{member.loyalty_points || 0}</Table.Td>
                                         <Table.Td>
-                                            {formatCurrency(
-                                                member.loyalty_total_spent || 0
-                                            )}
+                                            {formatCurrency(member.loyalty_total_spent || 0)}
                                         </Table.Td>
-                                        <Table.Td>
-                                            {member.loyalty_transaction_count || 0}
-                                        </Table.Td>
+                                        <Table.Td>{member.loyalty_transaction_count || 0}</Table.Td>
                                         <Table.Td>
                                             {formatDate(member.last_purchase_at, {
-                                                dateStyle: "medium",
+                                                dateStyle: 'medium',
                                             })}
                                         </Table.Td>
                                         <Table.Td className="text-center">
                                             <Link
-                                                href={route("members.edit", member.id)}
+                                                href={route('members.edit', member.id)}
                                                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
                                             >
                                                 <IconPencil size={16} />
@@ -226,7 +214,8 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                     Top Member by Spending
                                 </p>
                                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    {summary.top_member.name} • {formatCurrency(summary.top_member.total_spent)}
+                                    {summary.top_member.name} •{' '}
+                                    {formatCurrency(summary.top_member.total_spent)}
                                 </p>
                             </div>
                         </div>
@@ -245,7 +234,9 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                 Bantuan cepat
                             </p>
                             <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">
-                                Daftarkan member baru dari halaman ini atau langsung dari POS. Untuk upgrade pelanggan biasa menjadi member, gunakan tombol upgrade di detail pelanggan atau picker pelanggan di POS.
+                                Daftarkan member baru dari halaman ini atau langsung dari POS. Untuk
+                                upgrade pelanggan biasa menjadi member, gunakan tombol upgrade di
+                                detail pelanggan atau picker pelanggan di POS.
                             </p>
                         </div>
                     </div>

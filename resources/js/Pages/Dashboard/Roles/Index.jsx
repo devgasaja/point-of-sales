@@ -1,17 +1,17 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, router, useForm, usePage } from "@inertiajs/react";
-import Button from "@/Components/UI/Button";
-import Card from "@/Components/UI/Card";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import SearchInput from "@/Components/UI/SearchInput";
-import Select from "@/Components/UI/Select";
-import Modal from "@/Components/UI/Modal";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Pagination from "@/Components/App/Pagination";
-import PageHeader from "@/Components/UI/PageHeader";
-import { useAuthorization } from "@/Utils/authorization";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
+import Button from '@/Components/UI/Button';
+import Card from '@/Components/UI/Card';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import SearchInput from '@/Components/UI/SearchInput';
+import Select from '@/Components/UI/Select';
+import Modal from '@/Components/UI/Modal';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Pagination from '@/Components/App/Pagination';
+import PageHeader from '@/Components/UI/PageHeader';
+import { useAuthorization } from '@/Utils/authorization';
 import {
     IconDatabaseOff,
     IconCirclePlus,
@@ -20,8 +20,8 @@ import {
     IconPencilCog,
     IconPencilCheck,
     IconShield,
-} from "@tabler/icons-react";
-import { useTranslation } from "react-i18next";
+} from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 
 // Role Card Component
 function RoleCard({ role, onEdit, onDelete, canUpdate, canDelete }) {
@@ -91,7 +91,7 @@ function RoleCard({ role, onEdit, onDelete, canUpdate, canDelete }) {
                             className="flex-1 !h-auto !rounded-none py-3 text-danger-600 hover:bg-danger-50 dark:hover:bg-danger-950/50"
                         >
                             <IconTrash size={16} />
-                            <span>{t("common.buttons.delete")}</span>
+                            <span>{t('common.buttons.delete')}</span>
                         </Button>
                     )}
                 </div>
@@ -104,15 +104,15 @@ export default function Index() {
     const { roles, permissions, errors } = usePage().props;
     const { can } = useAuthorization();
     const { t } = useTranslation();
-    const canCreateRoles = can("roles-create");
-    const canUpdateRoles = can("roles-update");
-    const canDeleteRoles = can("roles-delete");
+    const canCreateRoles = can('roles-create');
+    const canUpdateRoles = can('roles-update');
+    const canDeleteRoles = can('roles-delete');
     const [confirmingRole, setConfirmingRole] = useState(null);
-    const [search, setSearch] = useState("");
+    const [search, setSearch] = useState('');
 
     const submitSearch = (event) => {
         event.preventDefault();
-        router.get(route("roles.index"), { search });
+        router.get(route('roles.index'), { search });
     };
 
     const {
@@ -122,39 +122,35 @@ export default function Index() {
         post,
         delete: destroy,
     } = useForm({
-        id: "",
-        name: "",
+        id: '',
+        name: '',
         selectedPermission: [],
         isUpdate: false,
         isOpen: false,
     });
 
-    const setSelectedPermission = (value) =>
-        setData("selectedPermission", value);
+    const setSelectedPermission = (value) => setData('selectedPermission', value);
 
     transform((data) => ({
         ...data,
-        selectedPermission: data.selectedPermission.map(
-            (permission) => permission.id
-        ),
-        _method: data.isUpdate === true ? "put" : "post",
+        selectedPermission: data.selectedPermission.map((permission) => permission.id),
+        _method: data.isUpdate === true ? 'put' : 'post',
     }));
 
     const saveRole = async (e) => {
         e.preventDefault();
-        post(route("roles.store"), {
-            onSuccess: () =>
-                setData({ selectedPermission: [], name: "", isOpen: false }),
+        post(route('roles.store'), {
+            onSuccess: () => setData({ selectedPermission: [], name: '', isOpen: false }),
         });
     };
 
     const updateRole = async (e) => {
         e.preventDefault();
-        post(route("roles.update", data.id), {
+        post(route('roles.update', data.id), {
             onSuccess: () =>
                 setData({
-                    id: "",
-                    name: "",
+                    id: '',
+                    name: '',
                     selectedPermission: [],
                     isUpdate: false,
                     isOpen: false,
@@ -178,7 +174,7 @@ export default function Index() {
 
     const confirmDeleteRole = () => {
         if (!confirmingRole) return;
-        destroy(route("roles.destroy", confirmingRole), {
+        destroy(route('roles.destroy', confirmingRole), {
             onFinish: () => setConfirmingRole(null),
         });
     };
@@ -189,14 +185,13 @@ export default function Index() {
 
             {/* Header */}
             <PageHeader
-                className="mb-6"
                 title="Akses Group"
                 description={`${roles.total || roles.data?.length || 0} group terdaftar`}
                 actions={
                     canCreateRoles && (
                         <Button
                             className="shadow-lg shadow-primary-500/30"
-                            onClick={() => setData("isOpen", true)}
+                            onClick={() => setData('isOpen', true)}
                         >
                             <IconCirclePlus size={18} strokeWidth={1.5} />
                             Tambah Group
@@ -221,8 +216,8 @@ export default function Index() {
                 onClose={() =>
                     setData({
                         isOpen: false,
-                        id: "",
-                        name: "",
+                        id: '',
+                        name: '',
                         selectedPermission: [],
                         isUpdate: false,
                     })
@@ -230,47 +225,50 @@ export default function Index() {
                 title={
                     <span className="flex items-center gap-2">
                         <IconUserShield size={20} strokeWidth={1.5} />
-                        {data.isUpdate ? "Ubah Akses Group" : "Tambah Akses Group"}
+                        {data.isUpdate ? 'Ubah Akses Group' : 'Tambah Akses Group'}
                     </span>
                 }
                 size="2xl"
             >
-                <form onSubmit={data.isUpdate ? updateRole : saveRole}>
-                    <div className="mb-4">
-                        <Field label="Nama group" error={errors.name} required>
-                            <Input
-                                type="text"
-                                placeholder="Masukan nama group"
-                                value={data.name}
-                                onChange={(e) => setData("name", e.target.value)}
-                            />
-                        </Field>
-                    </div>
-                    <div className="mb-4">
-                        <Field label="Pilih hak akses" error={errors.selectedPermission}>
-                            <Select
-                                multiple
-                                value={data.selectedPermission.map((permission) => String(permission.id))}
-                                onChange={(event) =>
-                                    setSelectedPermission(
-                                        Array.from(event.target.selectedOptions)
-                                            .map((option) => permissions.find((permission) => String(permission.id) === option.value))
-                                            .filter(Boolean)
-                                    )
-                                }
-                                className="min-h-40"
-                            >
-                                {permissions.map((permission) => (
-                                    <option key={permission.id} value={permission.id}>
-                                        {permission.name}
-                                    </option>
-                                ))}
-                            </Select>
-                        </Field>
-                    </div>
+                <form onSubmit={data.isUpdate ? updateRole : saveRole} className="space-y-4">
+                    <Field label="Nama group" error={errors.name} required>
+                        <Input
+                            type="text"
+                            placeholder="Masukan nama group"
+                            value={data.name}
+                            onChange={(e) => setData('name', e.target.value)}
+                        />
+                    </Field>
+                    <Field label="Pilih hak akses" error={errors.selectedPermission}>
+                        <Select
+                            multiple
+                            value={data.selectedPermission.map((permission) =>
+                                String(permission.id),
+                            )}
+                            onChange={(event) =>
+                                setSelectedPermission(
+                                    Array.from(event.target.selectedOptions)
+                                        .map((option) =>
+                                            permissions.find(
+                                                (permission) =>
+                                                    String(permission.id) === option.value,
+                                            ),
+                                        )
+                                        .filter(Boolean),
+                                )
+                            }
+                            className="min-h-40"
+                        >
+                            {permissions.map((permission) => (
+                                <option key={permission.id} value={permission.id}>
+                                    {permission.name}
+                                </option>
+                            ))}
+                        </Select>
+                    </Field>
                     <Button type="submit" fullWidth>
                         <IconPencilCheck size={18} />
-                        {t("common.buttons.save")}
+                        {t('common.buttons.save')}
                     </Button>
                 </form>
             </Modal>
@@ -300,11 +298,7 @@ export default function Index() {
             ) : (
                 <Card className="flex flex-col items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
-                        <IconDatabaseOff
-                            size={32}
-                            className="text-slate-400"
-                            strokeWidth={1.5}
-                        />
+                        <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="text-lg font-medium text-slate-800 dark:text-slate-200 mb-1">
                         Belum Ada Group
@@ -312,7 +306,7 @@ export default function Index() {
                     <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
                         Tambahkan group akses pertama.
                     </p>
-                    <Button onClick={() => setData("isOpen", true)}>
+                    <Button onClick={() => setData('isOpen', true)}>
                         <IconCirclePlus size={18} />
                         Tambah Group
                     </Button>

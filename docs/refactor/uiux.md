@@ -201,6 +201,58 @@ Catatan yang sengaja **tidak** diubah:
 
 ---
 
+## 3b. Normalisasi Form (Fase 1–4)
+
+Audit menemukan bahwa footer form disalin manual di 10 halaman, dan **tidak
+satu pun** memakai prop `footer` milik `Card`. Hasilnya padding
+(`pt-6 border-slate-100` / `pt-4 border-slate-200` / `mt-6 pt-6` / `px-6 py-4`),
+urutan tombol, dan gaya tombol Cancel berbeda antar halaman.
+
+- [x] **F1 — Bug fungsional (kritis).** Delapan file mengimpor `FormButton`
+  dari `Components/UI/Button`, yang tidak pernah mengekspornya (hanya
+  `default Button`, `buttonStyles`, `IconButton`). Bundler diam-diam
+  menghasilkan `undefined`, jadi tombol simpan **tidak dirender sama sekali**
+  pada `CrmCampaigns`, `CustomerSegments`, `CustomerVouchers`,
+  `PricingRules/Form` dan 4 `Components/PricingRules/*Section`. Kedelapan
+  impor diganti ke `Button`. Guard baru
+  `only imports names that its UI primitive actually exports` menolak impor
+  yang tidak ada di file primitif — diverifikasi dengan mengembalikan bug
+  (`FormButton`) lalu memastikan test gagal.
+- [x] **F2 — `FormActions`.** Primitif footer tunggal: `border-t`, padding
+  seragam, `justify-end`, urutan Cancel → Simpan, dan `flex-col-reverse` di
+  mobile agar aksi utama paling dekat jempol. Varian `align="between"` dipakai
+  `Settings/Store` yang punya aksi reset di sisi kiri. **14 footer** diseragamkan
+  (9 hasil codemod + 4 temuan guard + Outlets yang memakai `variant="ghost"`
+  untuk Cancel, satu-satunya di codebase).
+- [x] **F3 — `Button as={Link}`.** Prop `as` baru melepas 19 pemakaian
+  `<Link className={buttonStyles(...)}>` (dari 71 total di codebase, sisanya
+  non-form dan dimigrasi bertahap). Atribut khusus tombol (`type`,
+  `disabled`) tidak diteruskan ke anchor; versi `disabled` memakai
+  `aria-disabled`.
+- [x] **F4 — Tinggi kontrol.** 14 override `h-10` dihapus. Tabel input
+  (GoodsReceivings, PurchaseOrders, SalesReturns, StockOpnames, StockTransfers,
+  SupplierReturns) kini memakai `<Table density="sm">` — itulah tuas yang benar
+  untuk baris rapat, bukan mengecilkan input. Dua override liar (`h-12` di
+  `Settings/Target` dan `StockOpnames/Show`) dibuang. Guard
+  `never overrides control heights` mengecualikan POS (target jempol) dan
+  `Pages/Auth` (input besar sengaja), serta mengabaikan `Textarea`
+  (`h-20` = jumlah baris) dan `min-h-*`.
+- [x] **F5 — `PageHeader` memiliki margin.** `mb-6` dipindah ke dalam
+  komponen. **25** prop `className="mb-6"` dihapus, dan **33** pembungkus
+  `<div>` yang hanya ada untuk membawa `mb-6` di-unwrap (link "Kembali" tetap
+  sebagai sibling dengan `mb-3` miliknya).
+- [x] **F6 — Ritme vertikal.** `space-y-5`/`space-y-6` → `space-y-4` pada
+  `<form>`/`<section>`/`<div>` (Login, Register, ForgotPassword,
+  ConfirmPassword, StepShell, BrandAppearanceTab, Kitchen/Stations).
+  `Roles/Index` mengubah dua pembungkus `mb-4` menjadi `space-y-4` pada form
+  modal agar tombol simpan ikut berirama. Daftar prosa di `Public/Roadmap`
+  sengaja dikecualikan.
+
+`architecture.test.js` kini **26 test**; total suite **86 test** (14 file),
+`npm run build` sukses.
+
+---
+
 ## 4. Log Pengerjaan
 
 - **A — Primitif:** `Card`/`PageHeader`/`Table` diberi densitas baru, `Callout`

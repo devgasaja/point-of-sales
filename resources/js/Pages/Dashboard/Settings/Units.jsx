@@ -1,34 +1,29 @@
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Head, usePage, router } from "@inertiajs/react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import {
-    IconRulerMeasure,
-    IconPlus,
-    IconPencil,
-    IconTrash,
-} from "@tabler/icons-react";
-import toast from "react-hot-toast";
-import { useAuthorization } from "@/Utils/authorization";
-import Card from "@/Components/UI/Card";
-import Button, { IconButton } from "@/Components/UI/Button";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import PageHeader from "@/Components/UI/PageHeader";
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Head, usePage, router } from '@inertiajs/react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { IconRulerMeasure, IconPlus, IconPencil, IconTrash } from '@tabler/icons-react';
+import toast from 'react-hot-toast';
+import { useAuthorization } from '@/Utils/authorization';
+import Card from '@/Components/UI/Card';
+import Button, { IconButton } from '@/Components/UI/Button';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import PageHeader from '@/Components/UI/PageHeader';
 
 export default function Units({ units = [] }) {
     const { t } = useTranslation();
     const { flash } = usePage().props;
     const { can } = useAuthorization();
-    const canCreate = can("units-create");
-    const canUpdate = can("units-update");
-    const canDelete = can("units-delete");
+    const canCreate = can('units-create');
+    const canUpdate = can('units-update');
+    const canDelete = can('units-delete');
 
     const [showForm, setShowForm] = useState(false);
     const [editing, setEditing] = useState(null);
     const [confirming, setConfirming] = useState(null);
-    const [form, setForm] = useState({ code: "", name: "", symbol: "" });
+    const [form, setForm] = useState({ code: '', name: '', symbol: '' });
     const [errors, setErrors] = useState({});
 
     useEffect(() => {
@@ -37,7 +32,7 @@ export default function Units({ units = [] }) {
     }, [flash]);
 
     const resetForm = () => {
-        setForm({ code: "", name: "", symbol: "" });
+        setForm({ code: '', name: '', symbol: '' });
         setErrors({});
         setEditing(null);
         setShowForm(false);
@@ -55,12 +50,12 @@ export default function Units({ units = [] }) {
         setErrors({});
 
         if (editing) {
-            router.put(route("settings.units.update", editing.id), form, {
+            router.put(route('settings.units.update', editing.id), form, {
                 onError: (err) => setErrors(err),
                 onSuccess: () => resetForm(),
             });
         } else {
-            router.post(route("settings.units.store"), form, {
+            router.post(route('settings.units.store'), form, {
                 onError: (err) => setErrors(err),
                 onSuccess: () => resetForm(),
             });
@@ -68,7 +63,7 @@ export default function Units({ units = [] }) {
     };
 
     const handleDelete = () => {
-        router.delete(route("settings.units.destroy", confirming.id));
+        router.delete(route('settings.units.destroy', confirming.id));
         setConfirming(null);
     };
 
@@ -77,7 +72,6 @@ export default function Units({ units = [] }) {
             <Head title="Pengaturan Satuan" />
 
             <PageHeader
-                className="mb-6"
                 title="Satuan"
                 description="Master satuan produk (pcs, box, karton, dll) untuk penjualan multi-satuan"
             />
@@ -91,7 +85,10 @@ export default function Units({ units = [] }) {
                         {canCreate && (
                             <Button
                                 size="sm"
-                                onClick={() => { resetForm(); setShowForm(true); }}
+                                onClick={() => {
+                                    resetForm();
+                                    setShowForm(true);
+                                }}
                             >
                                 <IconPlus size={18} />
                                 Tambah Satuan
@@ -119,7 +116,7 @@ export default function Units({ units = [] }) {
                                             {u.code}
                                             {u.products_count > 0
                                                 ? ` • dipakai ${u.products_count} produk`
-                                                : ""}
+                                                : ''}
                                         </p>
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
@@ -148,7 +145,10 @@ export default function Units({ units = [] }) {
                         </div>
                     ) : (
                         <div className="p-8 text-center">
-                            <IconRulerMeasure size={48} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
+                            <IconRulerMeasure
+                                size={48}
+                                className="mx-auto text-slate-300 dark:text-slate-600 mb-3"
+                            />
                             <p className="text-slate-500 dark:text-slate-400">Belum ada satuan</p>
                         </div>
                     )}
@@ -157,7 +157,7 @@ export default function Units({ units = [] }) {
                 {showForm && (
                     <Card className="space-y-4">
                         <h3 className="font-semibold text-slate-800 dark:text-white">
-                            {editing ? "Edit Satuan" : "Tambah Satuan Baru"}
+                            {editing ? 'Edit Satuan' : 'Tambah Satuan Baru'}
                         </h3>
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -179,16 +179,18 @@ export default function Units({ units = [] }) {
                                     <Input
                                         placeholder="pcs"
                                         value={form.symbol}
-                                        onChange={(e) => setForm({ ...form, symbol: e.target.value })}
+                                        onChange={(e) =>
+                                            setForm({ ...form, symbol: e.target.value })
+                                        }
                                     />
                                 </Field>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Button type="submit">
-                                    {editing ? "Update" : t("common.buttons.save")}
+                                    {editing ? 'Update' : t('common.buttons.save')}
                                 </Button>
                                 <Button variant="secondary" onClick={resetForm}>
-                                    {t("common.buttons.cancel")}
+                                    {t('common.buttons.cancel')}
                                 </Button>
                             </div>
                         </form>

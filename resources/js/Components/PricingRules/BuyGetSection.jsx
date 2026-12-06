@@ -1,17 +1,11 @@
-import Card from "@/Components/UI/Card";
-import Input from "@/Components/UI/Input";
-import Select from "@/Components/UI/Select";
-import FormButton, { IconButton } from "@/Components/UI/Button";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
+﻿import Card from '@/Components/UI/Card';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
+import Button, { IconButton } from '@/Components/UI/Button';
+import { IconPlus, IconTrash } from '@tabler/icons-react';
 
-export default function BuyGetSection({
-    data,
-    updateArrayRow,
-    addRow,
-    removeRow,
-    products,
-}) {
-    if (data.kind !== "buy_x_get_y") {
+export default function BuyGetSection({ data, updateArrayRow, addRow, removeRow, products }) {
+    if (data.kind !== 'buy_x_get_y') {
         return null;
     }
 
@@ -29,12 +23,7 @@ export default function BuyGetSection({
                         <Select
                             value={row.role}
                             onChange={(event) =>
-                                updateArrayRow(
-                                    "buy_get_items",
-                                    index,
-                                    "role",
-                                    event.target.value
-                                )
+                                updateArrayRow('buy_get_items', index, 'role', event.target.value)
                             }
                             aria-label="Peran item"
                         >
@@ -45,10 +34,10 @@ export default function BuyGetSection({
                             value={row.product_id}
                             onChange={(event) =>
                                 updateArrayRow(
-                                    "buy_get_items",
+                                    'buy_get_items',
                                     index,
-                                    "product_id",
-                                    event.target.value
+                                    'product_id',
+                                    event.target.value,
                                 )
                             }
                             aria-label="Produk buy get"
@@ -66,10 +55,10 @@ export default function BuyGetSection({
                             value={row.quantity}
                             onChange={(event) =>
                                 updateArrayRow(
-                                    "buy_get_items",
+                                    'buy_get_items',
                                     index,
-                                    "quantity",
-                                    event.target.value
+                                    'quantity',
+                                    event.target.value,
                                 )
                             }
                             aria-label="Jumlah buy get"
@@ -77,27 +66,27 @@ export default function BuyGetSection({
                         <IconButton
                             label="Hapus item buy get"
                             variant="secondary"
-                            onClick={() => removeRow("buy_get_items", index)}
+                            onClick={() => removeRow('buy_get_items', index)}
                             className="h-11 w-11 border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
                         >
                             <IconTrash size={16} />
                         </IconButton>
                     </div>
                 ))}
-                <FormButton
+                <Button
                     variant="secondary"
                     onClick={() =>
-                        addRow("buy_get_items", {
-                            product_id: "",
-                            role: "buy",
-                            quantity: "1",
+                        addRow('buy_get_items', {
+                            product_id: '',
+                            role: 'buy',
+                            quantity: '1',
                             sort_order: String(data.buy_get_items.length),
                         })
                     }
                 >
                     <IconPlus size={16} />
                     Tambah Item Buy/Get
-                </FormButton>
+                </Button>
             </div>
         </Card>
     );

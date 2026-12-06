@@ -28,7 +28,6 @@ export default function Index({ orders, filters, suppliers }) {
         <>
             <Head title="Purchase Orders" />
             <PageHeader
-                className="mb-6"
                 title="Purchase Orders"
                 description="Kelola pemesanan pembelian ke supplier."
                 actions={

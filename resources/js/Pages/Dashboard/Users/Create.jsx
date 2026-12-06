@@ -3,7 +3,7 @@ import { Head, usePage, useForm, Link } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconDeviceFloppy, IconArrowLeft, IconShield } from '@tabler/icons-react';
 import Card from '@/Components/UI/Card';
-import Button, { buttonStyles } from '@/Components/UI/Button';
+import Button from '@/Components/UI/Button';
 import Checkbox from '@/Components/UI/Checkbox';
 import Field from '@/Components/UI/Field';
 import Fieldset from '@/Components/UI/Fieldset';
@@ -54,7 +54,6 @@ export default function Create() {
             <Head title="Tambah Pengguna" />
 
             <PageHeader
-                className="mb-6"
                 title="Tambah Pengguna Baru"
                 actions={
                     <Link
@@ -230,12 +229,9 @@ export default function Create() {
                     </Card>
 
                     <div className="flex justify-end gap-3">
-                        <Link
-                            href={route('users.index')}
-                            className={buttonStyles({ variant: 'secondary' })}
-                        >
+                        <Button as={Link} href={route('users.index')}>
                             {t('common.buttons.cancel')}
-                        </Link>
+                        </Button>
                         <Button type="submit" disabled={processing} loading={processing}>
                             <IconDeviceFloppy size={18} />
                             {processing ? t('common.buttons.saving') : t('common.buttons.save')}

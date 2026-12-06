@@ -1,44 +1,39 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import PageHeader from "@/Components/UI/PageHeader";
-import { Head, router, useForm } from "@inertiajs/react";
-import Button, { IconButton } from "@/Components/UI/Button";
-import {
-    IconCirclePlus,
-    IconDatabaseOff,
-    IconPencilCog,
-    IconTrash,
-} from "@tabler/icons-react";
-import Table from "@/Components/UI/Table";
-import EmptyState from "@/Components/UI/EmptyState";
-import Modal from "@/Components/UI/Modal";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Checkbox from "@/Components/UI/Checkbox";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import PageHeader from '@/Components/UI/PageHeader';
+import { Head, router, useForm } from '@inertiajs/react';
+import Button, { IconButton } from '@/Components/UI/Button';
+import { IconCirclePlus, IconDatabaseOff, IconPencilCog, IconTrash } from '@tabler/icons-react';
+import Table from '@/Components/UI/Table';
+import EmptyState from '@/Components/UI/EmptyState';
+import Modal from '@/Components/UI/Modal';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Checkbox from '@/Components/UI/Checkbox';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
 
 export default function Index({ areas }) {
     const { can } = useAuthorization();
     const { t } = useTranslation();
-    const canCreate = can("dine-tables-create");
-    const canUpdate = can("dine-tables-access");
-    const canDelete = can("dine-tables-access");
+    const canCreate = can('dine-tables-create');
+    const canUpdate = can('dine-tables-access');
+    const canDelete = can('dine-tables-access');
 
     const [modalOpen, setModalOpen] = useState(false);
     const [editingArea, setEditingArea] = useState(null);
     const [confirmingArea, setConfirmingArea] = useState(null);
     const { data, setData, post, patch, processing, errors, reset } = useForm({
-        name: "",
+        name: '',
         sort_order: 0,
         is_active: true,
     });
 
     const openCreate = () => {
         setEditingArea(null);
-        reset({ name: "", sort_order: areas.length, is_active: true });
+        reset({ name: '', sort_order: areas.length, is_active: true });
         setModalOpen(true);
     };
 
@@ -55,23 +50,23 @@ export default function Index({ areas }) {
     const submit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(editingArea ? "Area berhasil diperbarui." : "Area berhasil ditambahkan.");
+            toast.success(editingArea ? 'Area berhasil diperbarui.' : 'Area berhasil ditambahkan.');
             setModalOpen(false);
         };
-        const onError = () => toast.error("Gagal menyimpan area.");
+        const onError = () => toast.error('Gagal menyimpan area.');
 
         if (editingArea) {
-            patch(route("dine-areas.update", editingArea.id), { onSuccess, onError });
+            patch(route('dine-areas.update', editingArea.id), { onSuccess, onError });
         } else {
-            post(route("dine-areas.store"), { onSuccess, onError });
+            post(route('dine-areas.store'), { onSuccess, onError });
         }
     };
 
     const handleDelete = () => {
         if (!confirmingArea) return;
-        router.delete(route("dine-areas.destroy", confirmingArea.id), {
-            onSuccess: () => toast.success("Area berhasil dihapus."),
-            onError: () => toast.error("Gagal menghapus area."),
+        router.delete(route('dine-areas.destroy', confirmingArea.id), {
+            onSuccess: () => toast.success('Area berhasil dihapus.'),
+            onError: () => toast.error('Gagal menghapus area.'),
             onFinish: () => setConfirmingArea(null),
         });
     };
@@ -81,15 +76,11 @@ export default function Index({ areas }) {
             <Head title="Area Dine-In" />
 
             <PageHeader
-                className="mb-6"
                 title="Area Dine-In"
                 description={`${areas.length} area terdaftar`}
                 actions={
                     canCreate && (
-                        <Button
-                            className="shadow-lg shadow-primary-500/30"
-                            onClick={openCreate}
-                        >
+                        <Button className="shadow-lg shadow-primary-500/30" onClick={openCreate}>
                             <IconCirclePlus size={18} strokeWidth={1.5} />
                             Tambah Area
                         </Button>
@@ -98,7 +89,7 @@ export default function Index({ areas }) {
             />
 
             {areas.length > 0 ? (
-                <Table.Card title={"Data Area"}>
+                <Table.Card title={'Data Area'}>
                     <Table>
                         <Table.Thead>
                             <Table.Tr>
@@ -130,11 +121,11 @@ export default function Index({ areas }) {
                                         <span
                                             className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                                                 area.is_active
-                                                    ? "bg-success-100 text-success-700 dark:bg-success-900/50 dark:text-success-400"
-                                                    : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                                                    ? 'bg-success-100 text-success-700 dark:bg-success-900/50 dark:text-success-400'
+                                                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                                             }`}
                                         >
-                                            {area.is_active ? "Aktif" : "Nonaktif"}
+                                            {area.is_active ? 'Aktif' : 'Nonaktif'}
                                         </span>
                                     </Table.Td>
                                     <Table.Td>
@@ -186,14 +177,14 @@ export default function Index({ areas }) {
             <Modal
                 open={modalOpen}
                 onClose={() => setModalOpen(false)}
-                title={editingArea ? "Edit Area" : "Tambah Area"}
+                title={editingArea ? 'Edit Area' : 'Tambah Area'}
                 size="2xl"
             >
                 <form onSubmit={submit} className="space-y-4">
                     <Field label="Nama Area" error={errors.name} required>
                         <Input
                             value={data.name}
-                            onChange={(e) => setData("name", e.target.value)}
+                            onChange={(e) => setData('name', e.target.value)}
                             placeholder="Contoh: Indoor, Outdoor, VIP"
                             required
                         />
@@ -203,27 +194,24 @@ export default function Index({ areas }) {
                             type="number"
                             min="0"
                             value={data.sort_order}
-                            onChange={(e) => setData("sort_order", parseInt(e.target.value) || 0)}
+                            onChange={(e) => setData('sort_order', parseInt(e.target.value) || 0)}
                         />
                     </Field>
                     <label className="flex items-center gap-3 cursor-pointer">
                         <Checkbox
                             checked={data.is_active}
-                            onChange={(e) => setData("is_active", e.target.checked)}
+                            onChange={(e) => setData('is_active', e.target.checked)}
                         />
                         <span className="text-sm text-slate-700 dark:text-slate-300">
                             Area aktif
                         </span>
                     </label>
                     <div className="flex justify-end gap-3 pt-2">
-                        <Button
-                            variant="secondary"
-                            onClick={() => setModalOpen(false)}
-                        >
-                            {t("common.buttons.cancel")}
+                        <Button variant="secondary" onClick={() => setModalOpen(false)}>
+                            {t('common.buttons.cancel')}
                         </Button>
                         <Button type="submit" loading={processing}>
-                            {editingArea ? t("common.buttons.update") : t("common.buttons.save")}
+                            {editingArea ? t('common.buttons.update') : t('common.buttons.save')}
                         </Button>
                     </div>
                 </form>

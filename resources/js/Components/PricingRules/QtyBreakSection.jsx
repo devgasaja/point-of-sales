@@ -1,11 +1,11 @@
-import Card from "@/Components/UI/Card";
-import Field from "@/Components/UI/Field";
-import FieldError from "@/Components/UI/FieldError";
-import Input from "@/Components/UI/Input";
-import Select from "@/Components/UI/Select";
-import FormButton, { IconButton } from "@/Components/UI/Button";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { discountTypeOptions } from "./constants";
+﻿import Card from '@/Components/UI/Card';
+import Field from '@/Components/UI/Field';
+import FieldError from '@/Components/UI/FieldError';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
+import Button, { IconButton } from '@/Components/UI/Button';
+import { IconPlus, IconTrash } from '@tabler/icons-react';
+import { discountTypeOptions } from './constants';
 
 export default function QtyBreakSection({
     data,
@@ -17,19 +17,13 @@ export default function QtyBreakSection({
 }) {
     return (
         <>
-            {(data.kind === "standard_discount" ||
-                data.kind === "qty_break") && (
-                <Card
-                    title="Diskon Rule"
-                    description="Tentukan tipe diskon yang dipakai rule ini."
-                >
+            {(data.kind === 'standard_discount' || data.kind === 'qty_break') && (
+                <Card title="Diskon Rule" description="Tentukan tipe diskon yang dipakai rule ini.">
                     <div className="grid gap-4 md:grid-cols-2">
                         <Field label="Tipe Diskon">
                             <Select
                                 value={data.discount_type}
-                                onChange={(event) =>
-                                    setData("discount_type", event.target.value)
-                                }
+                                onChange={(event) => setData('discount_type', event.target.value)}
                             >
                                 {discountTypeOptions.map((option) => (
                                     <option key={option.value} value={option.value}>
@@ -44,16 +38,14 @@ export default function QtyBreakSection({
                                 min="0.01"
                                 step="0.01"
                                 value={data.discount_value}
-                                onChange={(event) =>
-                                    setData("discount_value", event.target.value)
-                                }
+                                onChange={(event) => setData('discount_value', event.target.value)}
                             />
                         </Field>
                     </div>
                 </Card>
             )}
 
-            {data.kind === "qty_break" && (
+            {data.kind === 'qty_break' && (
                 <Card
                     title="Qty Break / Grosir"
                     description="Satu rule bisa memiliki beberapa breakpoint quantity."
@@ -70,10 +62,10 @@ export default function QtyBreakSection({
                                     value={row.min_qty}
                                     onChange={(event) =>
                                         updateArrayRow(
-                                            "qty_breaks",
+                                            'qty_breaks',
                                             index,
-                                            "min_qty",
-                                            event.target.value
+                                            'min_qty',
+                                            event.target.value,
                                         )
                                     }
                                     placeholder="Min qty"
@@ -83,10 +75,10 @@ export default function QtyBreakSection({
                                     value={row.discount_type}
                                     onChange={(event) =>
                                         updateArrayRow(
-                                            "qty_breaks",
+                                            'qty_breaks',
                                             index,
-                                            "discount_type",
-                                            event.target.value
+                                            'discount_type',
+                                            event.target.value,
                                         )
                                     }
                                     aria-label="Tipe diskon"
@@ -104,10 +96,10 @@ export default function QtyBreakSection({
                                     value={row.discount_value}
                                     onChange={(event) =>
                                         updateArrayRow(
-                                            "qty_breaks",
+                                            'qty_breaks',
                                             index,
-                                            "discount_value",
-                                            event.target.value
+                                            'discount_value',
+                                            event.target.value,
                                         )
                                     }
                                     placeholder="Nilai"
@@ -116,27 +108,27 @@ export default function QtyBreakSection({
                                 <IconButton
                                     label="Hapus break"
                                     variant="secondary"
-                                    onClick={() => removeRow("qty_breaks", index)}
+                                    onClick={() => removeRow('qty_breaks', index)}
                                     className="h-11 w-11 border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
                                 >
                                     <IconTrash size={16} />
                                 </IconButton>
                             </div>
                         ))}
-                        <FormButton
+                        <Button
                             variant="secondary"
                             onClick={() =>
-                                addRow("qty_breaks", {
-                                    min_qty: "1",
-                                    discount_type: "fixed_price",
-                                    discount_value: "",
+                                addRow('qty_breaks', {
+                                    min_qty: '1',
+                                    discount_type: 'fixed_price',
+                                    discount_value: '',
                                     sort_order: String(data.qty_breaks.length),
                                 })
                             }
                         >
                             <IconPlus size={16} />
                             Tambah Break
-                        </FormButton>
+                        </Button>
                         <FieldError>{errors.qty_breaks}</FieldError>
                     </div>
                 </Card>

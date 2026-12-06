@@ -1,23 +1,17 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import Card from "@/Components/UI/Card";
-import PageHeader from "@/Components/UI/PageHeader";
-import Badge from "@/Components/UI/Badge";
-import { formatCurrency } from "@/Utils/format";
-import { dineOrderStatus, statusMeta } from "@/Utils/status";
-import { Head, Link, router } from "@inertiajs/react";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import {
-    IconClock,
-    IconCheck,
-    IconX,
-    IconDatabaseOff,
-    IconArmchair,
-} from "@tabler/icons-react";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import PromptDialog from "@/Components/UI/PromptDialog";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import Card from '@/Components/UI/Card';
+import PageHeader from '@/Components/UI/PageHeader';
+import Badge from '@/Components/UI/Badge';
+import { formatCurrency } from '@/Utils/format';
+import { dineOrderStatus, statusMeta } from '@/Utils/status';
+import { Head, Link, router } from '@inertiajs/react';
+import Button, { buttonStyles } from '@/Components/UI/Button';
+import { IconClock, IconCheck, IconX, IconDatabaseOff, IconArmchair } from '@tabler/icons-react';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import PromptDialog from '@/Components/UI/PromptDialog';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
 
 const STATUS_ICONS = {
     submitted: IconClock,
@@ -28,12 +22,12 @@ const STATUS_ICONS = {
 };
 
 const PAY_CONFIG = {
-    pay_at_counter: { label: "Bayar di Kasir", color: "text-slate-600 dark:text-slate-400" },
+    pay_at_counter: { label: 'Bayar di Kasir', color: 'text-slate-600 dark:text-slate-400' },
 };
 
 export default function Index({ orders }) {
     const { can } = useAuthorization();
-    const canProcess = can("dine-orders-process");
+    const canProcess = can('dine-orders-process');
     const [confirmingOrder, setConfirmingOrder] = useState(null);
     const [rejectingOrder, setRejectingOrder] = useState(null);
 
@@ -43,26 +37,26 @@ export default function Index({ orders }) {
     const confirmAccept = () => {
         if (!confirmingOrder) return;
         router.post(
-            route("dine-orders.accept", confirmingOrder.id),
+            route('dine-orders.accept', confirmingOrder.id),
             {},
             {
-                onSuccess: () => toast.success("Pesanan diterima."),
-                onError: () => toast.error("Gagal menerima pesanan."),
+                onSuccess: () => toast.success('Pesanan diterima.'),
+                onError: () => toast.error('Gagal menerima pesanan.'),
                 onFinish: () => setConfirmingOrder(null),
-            }
+            },
         );
     };
 
     const confirmReject = (reason) => {
         if (!rejectingOrder) return;
         router.post(
-            route("dine-orders.reject", rejectingOrder.id),
+            route('dine-orders.reject', rejectingOrder.id),
             { reason },
             {
-                onSuccess: () => toast.success("Pesanan ditolak."),
-                onError: () => toast.error("Gagal menolak pesanan."),
+                onSuccess: () => toast.success('Pesanan ditolak.'),
+                onError: () => toast.error('Gagal menolak pesanan.'),
                 onFinish: () => setRejectingOrder(null),
-            }
+            },
         );
     };
 
@@ -70,18 +64,17 @@ export default function Index({ orders }) {
         <>
             <Head title="Pesanan Dine-In" />
 
-            <PageHeader
-                className="mb-6"
-                title="Pesanan Dine-In"
-                description={`${orders.length} pesanan`}
-            />
+            <PageHeader title="Pesanan Dine-In" description={`${orders.length} pesanan`} />
 
             {orders.length > 0 ? (
                 <div className="space-y-4">
                     {orders.map((order) => {
                         const status = statusMeta(dineOrderStatus, order.status);
                         const StatusIcon = STATUS_ICONS[order.status] ?? IconClock;
-                        const pay = PAY_CONFIG[order.payment_option] ?? { label: order.payment_option, color: "text-slate-500" };
+                        const pay = PAY_CONFIG[order.payment_option] ?? {
+                            label: order.payment_option,
+                            color: 'text-slate-500',
+                        };
 
                         return (
                             <Card key={order.id} className="overflow-hidden">
@@ -90,21 +83,26 @@ export default function Index({ orders }) {
                                         <div>
                                             <div className="flex items-center gap-2 mb-1">
                                                 <span className="font-semibold text-slate-800 dark:text-slate-200">
-                                                    {order.table?.name ?? "Meja"}
+                                                    {order.table?.name ?? 'Meja'}
                                                 </span>
-                                                <Badge tone={status.tone} className="gap-1 px-2.5 py-0.5 font-medium">
+                                                <Badge
+                                                    tone={status.tone}
+                                                    className="gap-1 px-2.5 py-0.5 font-medium"
+                                                >
                                                     <StatusIcon size={12} />
                                                     {status.label}
                                                 </Badge>
                                             </div>
                                             <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
                                                 <span>{order.item_count} item</span>
-                                                <span>Subtotal: {formatCurrency(order.subtotal)}</span>
+                                                <span>
+                                                    Subtotal: {formatCurrency(order.subtotal)}
+                                                </span>
                                                 <span className={pay.color}>{pay.label}</span>
                                             </div>
                                         </div>
                                         <div className="flex gap-2">
-                                            {canProcess && order.status === "submitted" && (
+                                            {canProcess && order.status === 'submitted' && (
                                                 <>
                                                     <Button
                                                         onClick={() => handleAccept(order)}
@@ -123,19 +121,22 @@ export default function Index({ orders }) {
                                                     </Button>
                                                 </>
                                             )}
-                                            {order.dine_session_id && ["accepted", "completed"].includes(order.status) && (
-                                                <Link
-                                                    href={route("dine-tables.index")}
-                                                    className={buttonStyles({
-                                                        variant: "secondary",
-                                                        className:
-                                                            "border-primary-200 text-primary-600 hover:bg-primary-50 dark:border-primary-800 dark:text-primary-400",
-                                                    })}
-                                                >
-                                                    <IconArmchair size={16} strokeWidth={1.5} />
-                                                    Lihat Meja & Bill
-                                                </Link>
-                                            )}
+                                            {order.dine_session_id &&
+                                                ['accepted', 'completed'].includes(
+                                                    order.status,
+                                                ) && (
+                                                    <Link
+                                                        href={route('dine-tables.index')}
+                                                        className={buttonStyles({
+                                                            variant: 'secondary',
+                                                            className:
+                                                                'border-primary-200 text-primary-600 hover:bg-primary-50 dark:border-primary-800 dark:text-primary-400',
+                                                        })}
+                                                    >
+                                                        <IconArmchair size={16} strokeWidth={1.5} />
+                                                        Lihat Meja & Bill
+                                                    </Link>
+                                                )}
                                         </div>
                                     </div>
                                 </div>
@@ -143,17 +144,23 @@ export default function Index({ orders }) {
                                 <div className="p-4">
                                     <div className="space-y-2">
                                         {(order.items ?? []).map((item) => (
-                                            <div key={item.id} className="flex justify-between items-center py-2 border-b border-slate-50 dark:border-slate-800 last:border-0">
+                                            <div
+                                                key={item.id}
+                                                className="flex justify-between items-center py-2 border-b border-slate-50 dark:border-slate-800 last:border-0"
+                                            >
                                                 <div>
                                                     <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                                        {item.product?.title ?? "Produk"}
+                                                        {item.product?.title ?? 'Produk'}
                                                     </p>
                                                     {item.note && (
-                                                        <p className="text-xs text-slate-400 mt-0.5">Catatan: {item.note}</p>
+                                                        <p className="text-xs text-slate-400 mt-0.5">
+                                                            Catatan: {item.note}
+                                                        </p>
                                                     )}
                                                     {item.bill && (
                                                         <p className="text-[11px] text-slate-400">
-                                                            Bill {item.bill.sequence} · {item.bill.status}
+                                                            Bill {item.bill.sequence} ·{' '}
+                                                            {item.bill.status}
                                                         </p>
                                                     )}
                                                 </div>
@@ -169,7 +176,8 @@ export default function Index({ orders }) {
                                     {order.notes && (
                                         <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                                <span className="font-medium">Catatan:</span> {order.notes}
+                                                <span className="font-medium">Catatan:</span>{' '}
+                                                {order.notes}
                                             </p>
                                         </div>
                                     )}

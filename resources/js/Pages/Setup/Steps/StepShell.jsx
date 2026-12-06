@@ -1,11 +1,7 @@
-import Card from "@/Components/UI/Card";
-import Button from "@/Components/UI/Button";
-import PageHeader from "@/Components/UI/PageHeader";
-import {
-    IconArrowLeft,
-    IconArrowRight,
-    IconCheck,
-} from "@tabler/icons-react";
+import Card from '@/Components/UI/Card';
+import Button from '@/Components/UI/Button';
+import PageHeader from '@/Components/UI/PageHeader';
+import { IconArrowLeft, IconArrowRight, IconCheck } from '@tabler/icons-react';
 
 export default function StepShell({
     step,
@@ -22,7 +18,7 @@ export default function StepShell({
         <Card className="shadow-sm">
             <div className="mb-8">
                 <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
-                    {t("setup.step", {
+                    {t('setup.step', {
                         current: step + 1,
                         total: steps.length,
                     })}
@@ -32,30 +28,23 @@ export default function StepShell({
                         const Icon = icons[i];
 
                         return (
-                            <div
-                                key={key}
-                                className="flex-1 flex items-center gap-2"
-                            >
+                            <div key={key} className="flex-1 flex items-center gap-2">
                                 <div
                                     className={`flex items-center justify-center w-9 h-9 rounded-full shrink-0 ${
                                         i < step
-                                            ? "bg-success-500 text-white"
+                                            ? 'bg-success-500 text-white'
                                             : i === step
-                                              ? "bg-primary-500 text-white"
-                                              : "bg-slate-100 dark:bg-slate-800 text-slate-400"
+                                              ? 'bg-primary-500 text-white'
+                                              : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
                                     }`}
                                 >
-                                    {i < step ? (
-                                        <IconCheck size={16} />
-                                    ) : (
-                                        <Icon size={16} />
-                                    )}
+                                    {i < step ? <IconCheck size={16} /> : <Icon size={16} />}
                                 </div>
                                 <span
                                     className={`hidden sm:block text-xs font-medium ${
                                         i === step
-                                            ? "text-slate-900 dark:text-white"
-                                            : "text-slate-400"
+                                            ? 'text-slate-900 dark:text-white'
+                                            : 'text-slate-400'
                                     }`}
                                 >
                                     {t(`setup.steps.${key}`)}
@@ -64,8 +53,8 @@ export default function StepShell({
                                     <div
                                         className={`flex-1 h-0.5 rounded ${
                                             i < step
-                                                ? "bg-success-500"
-                                                : "bg-slate-200 dark:bg-slate-800"
+                                                ? 'bg-success-500'
+                                                : 'bg-slate-200 dark:bg-slate-800'
                                         }`}
                                     />
                                 )}
@@ -75,13 +64,9 @@ export default function StepShell({
                 </div>
             </div>
 
-            <PageHeader
-                title={t(`setup.steps.${steps[step]}`)}
-                description={t("setup.subtitle")}
-                className="mb-6"
-            />
+            <PageHeader title={t(`setup.steps.${steps[step]}`)} description={t('setup.subtitle')} />
 
-            <div className="space-y-5">
+            <div className="space-y-4">
                 {children}
 
                 <div className="flex items-center justify-between pt-4">
@@ -93,16 +78,12 @@ export default function StepShell({
                         className="rounded-xl px-4 text-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
                     >
                         <IconArrowLeft size={16} />
-                        {t("setup.back")}
+                        {t('setup.back')}
                     </Button>
 
                     {step < steps.length - 1 ? (
-                        <Button
-                            type="button"
-                            onClick={onNext}
-                            className="rounded-xl px-5"
-                        >
-                            {t("setup.next")}
+                        <Button type="button" onClick={onNext} className="rounded-xl px-5">
+                            {t('setup.next')}
                             <IconArrowRight size={16} />
                         </Button>
                     ) : (
@@ -112,7 +93,7 @@ export default function StepShell({
                             loading={processing}
                             className="rounded-xl px-5"
                         >
-                            {t("setup.finish")}
+                            {t('setup.finish')}
                         </Button>
                     )}
                 </div>

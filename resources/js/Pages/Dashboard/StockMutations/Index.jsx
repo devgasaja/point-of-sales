@@ -30,7 +30,6 @@ export default function Index({ stockMutations, products, warehouses = [], filte
             <Head title="Mutasi Stok" />
 
             <PageHeader
-                className="mb-6"
                 title="Mutasi Stok"
                 description="Histori perubahan stok dari stock opname dan initial stock produk."
             />
@@ -83,7 +82,6 @@ export default function Index({ stockMutations, products, warehouses = [], filte
                     <DateInput
                         value={filters.date_from || ''}
                         onChange={(event) => updateFilter('date_from', event.target.value)}
-
                     />
                 </Field>
 
@@ -91,7 +89,6 @@ export default function Index({ stockMutations, products, warehouses = [], filte
                     <DateInput
                         value={filters.date_to || ''}
                         onChange={(event) => updateFilter('date_to', event.target.value)}
-
                     />
                 </Field>
             </Card>

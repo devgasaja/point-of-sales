@@ -1,30 +1,34 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, router } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import { IconButton, buttonStyles } from "@/Components/UI/Button";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Pagination from "@/Components/App/Pagination";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import Select from "@/Components/UI/Select";
-import Field from "@/Components/UI/Field";
-import { IconBroadcast, IconCirclePlus, IconPencil, IconTrash } from "@tabler/icons-react";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
-import Badge from "@/Components/UI/Badge";
-import { crmCampaignStatus } from "@/Utils/status";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, router } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import { IconButton, buttonStyles } from '@/Components/UI/Button';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Pagination from '@/Components/App/Pagination';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import Select from '@/Components/UI/Select';
+import Field from '@/Components/UI/Field';
+import { IconBroadcast, IconCirclePlus, IconPencil, IconTrash } from '@tabler/icons-react';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
+import Badge from '@/Components/UI/Badge';
+import { crmCampaignStatus } from '@/Utils/status';
 
 export default function Index({ campaigns, filters }) {
     const { can } = useAuthorization();
     const [confirming, setConfirming] = useState(null);
     const handleFilterChange = (key, value) => {
-        router.get(route("crm-campaigns.index"), { ...filters, [key]: value }, { preserveState: true, replace: true });
+        router.get(
+            route('crm-campaigns.index'),
+            { ...filters, [key]: value },
+            { preserveState: true, replace: true },
+        );
     };
 
     const handleDelete = () => {
-        router.delete(route("crm-campaigns.destroy", confirming.id));
-        toast.success("Data berhasil dihapus!");
+        router.delete(route('crm-campaigns.destroy', confirming.id));
+        toast.success('Data berhasil dihapus!');
         setConfirming(null);
     };
 
@@ -33,15 +37,14 @@ export default function Index({ campaigns, filters }) {
             <Head title="CRM Campaigns" />
             <div className="w-full">
                 <PageHeader
-                    className="mb-6"
                     title="CRM Campaigns"
                     description="Kelola promo broadcast, reminder, dan share invoice berbasis audience CRM."
                     actions={
-                        can("crm-campaigns-create") && (
+                        can('crm-campaigns-create') && (
                             <Link
-                                href={route("crm-campaigns.create")}
+                                href={route('crm-campaigns.create')}
                                 className={buttonStyles({
-                                    className: "shadow-lg shadow-primary-500/30",
+                                    className: 'shadow-lg shadow-primary-500/30',
                                 })}
                             >
                                 <IconCirclePlus size={18} />
@@ -55,8 +58,8 @@ export default function Index({ campaigns, filters }) {
                     <div className="flex flex-col gap-3 md:flex-row md:items-end">
                         <Field label="Tipe" className="w-full md:w-48">
                             <Select
-                                value={filters.type || ""}
-                                onChange={(event) => handleFilterChange("type", event.target.value)}
+                                value={filters.type || ''}
+                                onChange={(event) => handleFilterChange('type', event.target.value)}
                             >
                                 <option value="">Semua Tipe</option>
                                 <option value="promo_broadcast">Promo Broadcast</option>
@@ -67,8 +70,10 @@ export default function Index({ campaigns, filters }) {
                         </Field>
                         <Field label="Status" className="w-full md:w-48">
                             <Select
-                                value={filters.status || ""}
-                                onChange={(event) => handleFilterChange("status", event.target.value)}
+                                value={filters.status || ''}
+                                onChange={(event) =>
+                                    handleFilterChange('status', event.target.value)
+                                }
                             >
                                 <option value="">Semua Status</option>
                                 <option value="draft">Draft</option>
@@ -96,31 +101,38 @@ export default function Index({ campaigns, filters }) {
                                 campaigns.data.map((campaign) => (
                                     <Table.Tr key={campaign.id}>
                                         <Table.Td>
-                                            <Link href={route("crm-campaigns.show", campaign.id)} className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100">
+                                            <Link
+                                                href={route('crm-campaigns.show', campaign.id)}
+                                                className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100"
+                                            >
                                                 {campaign.name}
                                             </Link>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Dibuat oleh {campaign.creator?.name || "-"}
+                                                Dibuat oleh {campaign.creator?.name || '-'}
                                             </p>
                                         </Table.Td>
                                         <Table.Td>{campaign.type}</Table.Td>
                                         <Table.Td>
                                             <Badge tone={crmCampaignStatus[campaign.status]?.tone}>
-                                                {crmCampaignStatus[campaign.status]?.label ?? campaign.status}
+                                                {crmCampaignStatus[campaign.status]?.label ??
+                                                    campaign.status}
                                             </Badge>
                                         </Table.Td>
                                         <Table.Td>{campaign.logs_count}</Table.Td>
                                         <Table.Td className="text-center">
                                             <div className="flex items-center justify-center gap-2">
-                                                {can("crm-campaigns-update") && (
+                                                {can('crm-campaigns-update') && (
                                                     <Link
-                                                        href={route("crm-campaigns.edit", campaign.id)}
+                                                        href={route(
+                                                            'crm-campaigns.edit',
+                                                            campaign.id,
+                                                        )}
                                                         className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
                                                     >
                                                         <IconPencil size={16} />
                                                     </Link>
                                                 )}
-                                                {can("crm-campaigns-delete") && (
+                                                {can('crm-campaigns-delete') && (
                                                     <IconButton
                                                         label={`Hapus ${campaign.name}`}
                                                         variant="secondary"

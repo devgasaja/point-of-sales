@@ -1,9 +1,9 @@
-import Card from "@/Components/UI/Card";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import Select from "@/Components/UI/Select";
-import FormButton, { IconButton } from "@/Components/UI/Button";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
+﻿import Card from '@/Components/UI/Card';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
+import Button, { IconButton } from '@/Components/UI/Button';
+import { IconPlus, IconTrash } from '@tabler/icons-react';
 
 export default function BundleSection({
     data,
@@ -13,24 +13,19 @@ export default function BundleSection({
     removeRow,
     products,
 }) {
-    if (data.kind !== "bundle_price") {
+    if (data.kind !== 'bundle_price') {
         return null;
     }
 
     return (
-        <Card
-            title="Bundle Price"
-            description="Pilih kombinasi produk dan harga paket final."
-        >
+        <Card title="Bundle Price" description="Pilih kombinasi produk dan harga paket final.">
             <div className="mb-4">
                 <Field label="Harga Bundle">
                     <Input
                         type="number"
                         min="1"
                         value={data.discount_value}
-                        onChange={(event) =>
-                            setData("discount_value", event.target.value)
-                        }
+                        onChange={(event) => setData('discount_value', event.target.value)}
                     />
                 </Field>
             </div>
@@ -44,10 +39,10 @@ export default function BundleSection({
                             value={row.product_id}
                             onChange={(event) =>
                                 updateArrayRow(
-                                    "bundle_items",
+                                    'bundle_items',
                                     index,
-                                    "product_id",
-                                    event.target.value
+                                    'product_id',
+                                    event.target.value,
                                 )
                             }
                             aria-label="Produk bundle"
@@ -65,10 +60,10 @@ export default function BundleSection({
                             value={row.quantity}
                             onChange={(event) =>
                                 updateArrayRow(
-                                    "bundle_items",
+                                    'bundle_items',
                                     index,
-                                    "quantity",
-                                    event.target.value
+                                    'quantity',
+                                    event.target.value,
                                 )
                             }
                             placeholder="Qty"
@@ -77,26 +72,26 @@ export default function BundleSection({
                         <IconButton
                             label="Hapus item bundle"
                             variant="secondary"
-                            onClick={() => removeRow("bundle_items", index)}
+                            onClick={() => removeRow('bundle_items', index)}
                             className="h-11 w-11 border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
                         >
                             <IconTrash size={16} />
                         </IconButton>
                     </div>
                 ))}
-                <FormButton
+                <Button
                     variant="secondary"
                     onClick={() =>
-                        addRow("bundle_items", {
-                            product_id: "",
-                            quantity: "1",
+                        addRow('bundle_items', {
+                            product_id: '',
+                            quantity: '1',
                             sort_order: String(data.bundle_items.length),
                         })
                     }
                 >
                     <IconPlus size={16} />
                     Tambah Item Bundle
-                </FormButton>
+                </Button>
             </div>
         </Card>
     );

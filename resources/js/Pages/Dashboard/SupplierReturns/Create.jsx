@@ -1,106 +1,109 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, useForm, usePage } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import SearchInput from "@/Components/UI/SearchInput";
-import Select from "@/Components/UI/Select";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import { formatCurrency } from "@/Utils/format";
-import { IconArrowLeft, IconPlus, IconTrash } from "@tabler/icons-react";
-import toast from "react-hot-toast";
+﻿import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button, { IconButton, buttonStyles } from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import SearchInput from '@/Components/UI/SearchInput';
+import Select from '@/Components/UI/Select';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import { formatCurrency } from '@/Utils/format';
+import { IconArrowLeft, IconPlus, IconTrash } from '@tabler/icons-react';
+import toast from 'react-hot-toast';
 
 export default function Create({ suppliers, goodsReceivings, products }) {
     const { errors } = usePage().props;
     const { data, setData, post, processing } = useForm({
-        supplier_id: "",
-        goods_receiving_id: "",
-        payable_id: "",
-        notes: "",
+        supplier_id: '',
+        goods_receiving_id: '',
+        payable_id: '',
+        notes: '',
         items: [],
     });
 
-    const [selectedGrId, setSelectedGrId] = useState("");
-    const [searchProduct, setSearchProduct] = useState("");
+    const [selectedGrId, setSelectedGrId] = useState('');
+    const [searchProduct, setSearchProduct] = useState('');
 
     const selectedGr = goodsReceivings.find((gr) => gr.id === Number(selectedGrId));
 
     const filteredProducts = products.filter(
         (p) =>
             p.title.toLowerCase().includes(searchProduct.toLowerCase()) ||
-            (p.sku && p.sku.toLowerCase().includes(searchProduct.toLowerCase()))
+            (p.sku && p.sku.toLowerCase().includes(searchProduct.toLowerCase())),
     );
 
     const addItemFromProduct = (product) => {
         if (data.items.some((i) => i.product_id === product.id)) {
-            toast.error("Produk sudah ada di daftar.");
+            toast.error('Produk sudah ada di daftar.');
             return;
         }
-        setData("items", [
+        setData('items', [
             ...data.items,
             {
                 product_id: product.id,
                 product_title: product.title,
-                product_sku: product.sku || "-",
+                product_sku: product.sku || '-',
                 qty_returned: 1,
                 unit_price: Number(product.buy_price) || 0,
-                reason: "",
-                notes: "",
+                reason: '',
+                notes: '',
             },
         ]);
     };
 
     const addItemFromGr = (grItem) => {
         if (data.items.some((i) => i.goods_receiving_item_id === grItem.id)) {
-            toast.error("Item sudah ada di daftar.");
+            toast.error('Item sudah ada di daftar.');
             return;
         }
-        setData("items", [
+        setData('items', [
             ...data.items,
             {
                 goods_receiving_item_id: grItem.id,
                 product_id: grItem.product_id,
-                product_title: grItem.product?.title || "Produk #" + grItem.product_id,
-                product_sku: grItem.product?.sku || "-",
+                product_title: grItem.product?.title || 'Produk #' + grItem.product_id,
+                product_sku: grItem.product?.sku || '-',
                 qty_returned: 1,
                 unit_price: Number(grItem.purchase_order_item?.unit_price) || 0,
-                reason: "",
-                notes: "",
+                reason: '',
+                notes: '',
             },
         ]);
     };
 
     const removeItem = (index) => {
-        setData("items", data.items.filter((_, i) => i !== index));
+        setData(
+            'items',
+            data.items.filter((_, i) => i !== index),
+        );
     };
 
     const updateItem = (index, key, value) => {
         const items = [...data.items];
-        if (key === "qty_returned") {
+        if (key === 'qty_returned') {
             items[index] = { ...items[index], qty_returned: parseInt(value) || 0 };
-        } else if (key === "unit_price") {
+        } else if (key === 'unit_price') {
             items[index] = { ...items[index], unit_price: Number(value) || 0 };
         } else {
             items[index] = { ...items[index], [key]: value };
         }
-        setData("items", items);
+        setData('items', items);
     };
 
     const submit = (e) => {
         e.preventDefault();
         if (data.items.length === 0) {
-            toast.error("Tambahkan minimal satu item.");
+            toast.error('Tambahkan minimal satu item.');
             return;
         }
         if (!data.supplier_id) {
-            toast.error("Pilih supplier.");
+            toast.error('Pilih supplier.');
             return;
         }
-        post(route("supplier-returns.store"), {
-            onError: () => toast.error("Gagal membuat retur supplier"),
+        post(route('supplier-returns.store'), {
+            onError: () => toast.error('Gagal membuat retur supplier'),
         });
     };
 
@@ -109,33 +112,40 @@ export default function Create({ suppliers, goodsReceivings, products }) {
     return (
         <>
             <Head title="Buat Retur Supplier" />
-            <div className="mb-6">
-                <Link
-                    href={route("supplier-returns.index")}
-                    className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
-                >
-                    <IconArrowLeft size={16} />
-                    Kembali ke daftar retur
-                </Link>
-                <PageHeader title="Buat Retur Supplier" />
-            </div>
+            <Link
+                href={route('supplier-returns.index')}
+                className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
+            >
+                <IconArrowLeft size={16} />
+                Kembali ke daftar retur
+            </Link>
+            <PageHeader title="Buat Retur Supplier" />
 
             <form onSubmit={submit} className="max-w-5xl">
                 <div className="space-y-4">
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Informasi Retur</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Informasi Retur
+                        </h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                             <Field label="Supplier" error={errors.supplier_id}>
                                 <Select
                                     value={data.supplier_id}
                                     onChange={(e) => {
-                                        setData({ supplier_id: e.target.value, goods_receiving_id: "", payable_id: "", items: [] });
-                                        setSelectedGrId("");
+                                        setData({
+                                            supplier_id: e.target.value,
+                                            goods_receiving_id: '',
+                                            payable_id: '',
+                                            items: [],
+                                        });
+                                        setSelectedGrId('');
                                     }}
                                 >
                                     <option value="">Pilih Supplier</option>
                                     {suppliers.map((s) => (
-                                        <option key={s.id} value={s.id}>{s.name}</option>
+                                        <option key={s.id} value={s.id}>
+                                            {s.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
@@ -144,7 +154,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                     value={selectedGrId}
                                     onChange={(e) => {
                                         setSelectedGrId(e.target.value);
-                                        setData("goods_receiving_id", e.target.value);
+                                        setData('goods_receiving_id', e.target.value);
                                     }}
                                     disabled={!data.supplier_id}
                                 >
@@ -160,16 +170,17 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                 <Input
                                     type="text"
                                     value={data.notes}
-                                    onChange={(e) => setData("notes", e.target.value)}
+                                    onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="Catatan retur"
-
                                 />
                             </Field>
                         </div>
                     </Card>
 
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Item Retur</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Item Retur
+                        </h2>
 
                         {selectedGr && (
                             <div className="mb-4">
@@ -190,13 +201,20 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                             >
                                                 <div>
                                                     <p className="font-medium text-slate-800 dark:text-slate-200">
-                                                        {grItem.product?.title || "Produk #" + grItem.product_id}
+                                                        {grItem.product?.title ||
+                                                            'Produk #' + grItem.product_id}
                                                     </p>
                                                     <p className="text-xs text-slate-500">
-                                                        {grItem.product?.sku || "-"} &bull; Harga: {formatCurrency(grItem.purchase_order_item?.unit_price || 0)}
+                                                        {grItem.product?.sku || '-'} &bull; Harga:{' '}
+                                                        {formatCurrency(
+                                                            grItem.purchase_order_item
+                                                                ?.unit_price || 0,
+                                                        )}
                                                     </p>
                                                 </div>
-                                                <span className="text-xs text-primary-600">+ Tambah</span>
+                                                <span className="text-xs text-primary-600">
+                                                    + Tambah
+                                                </span>
                                             </Button>
                                         ) : null;
                                     })}
@@ -226,17 +244,23 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                         className="!h-auto justify-between rounded-lg border border-slate-100 bg-slate-50 px-4 py-3 text-left text-sm hover:border-primary-200 hover:bg-primary-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-primary-700 dark:hover:bg-primary-950/20"
                                     >
                                         <div>
-                                            <p className="font-medium text-slate-800 dark:text-slate-200">{product.title}</p>
-                                            <p className="text-xs text-slate-500">{product.sku || "-"} &bull; Stok: {product.stock}</p>
+                                            <p className="font-medium text-slate-800 dark:text-slate-200">
+                                                {product.title}
+                                            </p>
+                                            <p className="text-xs text-slate-500">
+                                                {product.sku || '-'} &bull; Stok: {product.stock}
+                                            </p>
                                         </div>
-                                        <span className="text-xs text-slate-500">{formatCurrency(product.buy_price)}</span>
+                                        <span className="text-xs text-slate-500">
+                                            {formatCurrency(product.buy_price)}
+                                        </span>
                                     </Button>
                                 ))}
                             </div>
                         )}
 
                         {data.items.length > 0 ? (
-                            <Table className="mt-4">
+                            <Table density="sm" className="mt-4">
                                 <Table.Thead>
                                     <Table.Tr>
                                         <Table.Th>Produk</Table.Th>
@@ -251,8 +275,12 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                     {data.items.map((item, index) => (
                                         <Table.Tr key={index}>
                                             <Table.Td>
-                                                <p className="font-medium text-slate-800 dark:text-slate-200">{item.product_title}</p>
-                                                <p className="text-xs text-slate-500">{item.product_sku}</p>
+                                                <p className="font-medium text-slate-800 dark:text-slate-200">
+                                                    {item.product_title}
+                                                </p>
+                                                <p className="text-xs text-slate-500">
+                                                    {item.product_sku}
+                                                </p>
                                             </Table.Td>
                                             <Table.Td align="right">
                                                 <Input
@@ -260,8 +288,14 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                                     min="1"
                                                     aria-label={`Qty retur ${item.product_title}`}
                                                     value={item.qty_returned}
-                                                    onChange={(e) => updateItem(index, "qty_returned", e.target.value)}
-                                                    className="h-10 w-20 text-right"
+                                                    onChange={(e) =>
+                                                        updateItem(
+                                                            index,
+                                                            'qty_returned',
+                                                            e.target.value,
+                                                        )
+                                                    }
+                                                    className="w-20 text-right"
                                                 />
                                             </Table.Td>
                                             <Table.Td align="right">
@@ -271,21 +305,34 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                                     step="100"
                                                     aria-label={`Harga ${item.product_title}`}
                                                     value={item.unit_price}
-                                                    onChange={(e) => updateItem(index, "unit_price", e.target.value)}
-                                                    className="h-10 w-28 text-right"
+                                                    onChange={(e) =>
+                                                        updateItem(
+                                                            index,
+                                                            'unit_price',
+                                                            e.target.value,
+                                                        )
+                                                    }
+                                                    className="w-28 text-right"
                                                 />
                                             </Table.Td>
-                                            <Table.Td align="right" className="font-semibold text-slate-800 dark:text-slate-200">
-                                                {formatCurrency(item.qty_returned * item.unit_price)}
+                                            <Table.Td
+                                                align="right"
+                                                className="font-semibold text-slate-800 dark:text-slate-200"
+                                            >
+                                                {formatCurrency(
+                                                    item.qty_returned * item.unit_price,
+                                                )}
                                             </Table.Td>
                                             <Table.Td>
                                                 <Input
                                                     type="text"
-                                                    value={item.reason || ""}
-                                                    onChange={(e) => updateItem(index, "reason", e.target.value)}
+                                                    value={item.reason || ''}
+                                                    onChange={(e) =>
+                                                        updateItem(index, 'reason', e.target.value)
+                                                    }
                                                     aria-label={`Alasan retur ${item.product_title}`}
                                                     placeholder="Alasan retur"
-                                                    className="h-10 w-full"
+                                                    className="w-full"
                                                 />
                                             </Table.Td>
                                             <Table.Td align="center">
@@ -303,8 +350,19 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                         </Table.Tr>
                                     ))}
                                     <Table.Tr>
-                                        <Table.Td colSpan={3} align="right" className="font-bold text-slate-800 dark:text-slate-200">Total</Table.Td>
-                                        <Table.Td align="right" className="font-bold text-danger-600">{formatCurrency(total)}</Table.Td>
+                                        <Table.Td
+                                            colSpan={3}
+                                            align="right"
+                                            className="font-bold text-slate-800 dark:text-slate-200"
+                                        >
+                                            Total
+                                        </Table.Td>
+                                        <Table.Td
+                                            align="right"
+                                            className="font-bold text-danger-600"
+                                        >
+                                            {formatCurrency(total)}
+                                        </Table.Td>
                                         <Table.Td colSpan={2} />
                                     </Table.Tr>
                                 </Table.Tbody>
@@ -312,26 +370,20 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                         ) : (
                             <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center dark:border-slate-700">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Pilih supplier, lalu tambahkan item dari GR atau cari produk di atas.
+                                    Pilih supplier, lalu tambahkan item dari GR atau cari produk di
+                                    atas.
                                 </p>
                             </div>
                         )}
                     </Card>
 
                     <div className="flex justify-end gap-3">
-                        <Link
-                            href={route("supplier-returns.index")}
-                            className={buttonStyles({ variant: "secondary" })}
-                        >
+                        <Button as={Link} href={route('supplier-returns.index')}>
                             Batal
-                        </Link>
-                        <Button
-                            type="submit"
-                            loading={processing}
-                            disabled={processing}
-                        >
+                        </Button>
+                        <Button type="submit" loading={processing} disabled={processing}>
                             <IconPlus size={18} />
-                            {processing ? "Menyimpan..." : "Simpan Retur"}
+                            {processing ? 'Menyimpan...' : 'Simpan Retur'}
                         </Button>
                     </div>
                 </div>

@@ -1,15 +1,15 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, router } from "@inertiajs/react";
-import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
-import Card from "@/Components/UI/Card";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Input from "@/Components/UI/Input";
-import SearchInput from "@/Components/UI/SearchInput";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import EmptyState from "@/Components/UI/EmptyState";
-import Pagination from "@/Components/App/Pagination";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, router } from '@inertiajs/react';
+import Button, { IconButton, buttonStyles } from '@/Components/UI/Button';
+import Card from '@/Components/UI/Card';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Input from '@/Components/UI/Input';
+import SearchInput from '@/Components/UI/SearchInput';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import EmptyState from '@/Components/UI/EmptyState';
+import Pagination from '@/Components/App/Pagination';
 import {
     IconCirclePlus,
     IconDatabaseOff,
@@ -21,10 +21,10 @@ import {
     IconMapPin,
     IconUpload,
     IconDownload,
-} from "@tabler/icons-react";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
+} from '@tabler/icons-react';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
 
 // Customer Card for Grid View
 function CustomerCard({ customer, canUpdate, canDelete, onDelete }) {
@@ -51,7 +51,7 @@ function CustomerCard({ customer, canUpdate, canDelete, onDelete }) {
                     <div>
                         <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200">
                             <Link
-                                href={route("customers.show", customer.id)}
+                                href={route('customers.show', customer.id)}
                                 className="hover:text-primary-600"
                             >
                                 {customer.name}
@@ -59,9 +59,7 @@ function CustomerCard({ customer, canUpdate, canDelete, onDelete }) {
                         </h3>
                         <div className="mt-1 flex flex-wrap gap-1">
                             <span className="inline-flex rounded-full bg-primary-100 px-2 py-0.5 text-[11px] font-semibold text-primary-700 dark:bg-primary-950/40 dark:text-primary-300">
-                                {customer.is_loyalty_member
-                                    ? customer.loyalty_tier
-                                    : "non-member"}
+                                {customer.is_loyalty_member ? customer.loyalty_tier : 'non-member'}
                             </span>
                             <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                                 {customer.loyalty_points || 0} poin
@@ -81,10 +79,7 @@ function CustomerCard({ customer, canUpdate, canDelete, onDelete }) {
                 )}
                 {customer.address && (
                     <div className="flex items-start gap-2 text-sm text-slate-500 dark:text-slate-400">
-                        <IconMapPin
-                            size={16}
-                            className="flex-shrink-0 mt-0.5"
-                        />
+                        <IconMapPin size={16} className="flex-shrink-0 mt-0.5" />
                         <span className="line-clamp-2">{customer.address}</span>
                     </div>
                 )}
@@ -95,11 +90,11 @@ function CustomerCard({ customer, canUpdate, canDelete, onDelete }) {
                 <div className="flex gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                     {canUpdate && (
                         <Link
-                            href={route("customers.edit", customer.id)}
+                            href={route('customers.edit', customer.id)}
                             className={buttonStyles({
-                                variant: "ghost",
+                                variant: 'ghost',
                                 className:
-                                    "flex-1 gap-1.5 !bg-warning-100 !text-warning-600 hover:!bg-warning-200 dark:!bg-warning-900/50 dark:!text-warning-400",
+                                    'flex-1 gap-1.5 !bg-warning-100 !text-warning-600 hover:!bg-warning-200 dark:!bg-warning-900/50 dark:!text-warning-400',
                             })}
                         >
                             <IconPencilCog size={16} />
@@ -113,7 +108,7 @@ function CustomerCard({ customer, canUpdate, canDelete, onDelete }) {
                             className="flex-1 border-danger-200 bg-danger-50 text-danger-600 hover:bg-danger-100 dark:bg-danger-950/30"
                         >
                             <IconTrash size={16} />
-                            <span>{t("common.buttons.delete")}</span>
+                            <span>{t('common.buttons.delete')}</span>
                         </Button>
                     )}
                 </div>
@@ -124,21 +119,21 @@ function CustomerCard({ customer, canUpdate, canDelete, onDelete }) {
 
 export default function Index({ customers }) {
     const { can } = useAuthorization();
-    const [viewMode, setViewMode] = useState("grid");
-    const [search, setSearch] = useState("");
+    const [viewMode, setViewMode] = useState('grid');
+    const [search, setSearch] = useState('');
     const [confirming, setConfirming] = useState(null);
-    const canCreateCustomers = can("customers-create");
-    const canEditCustomers = can("customers-edit");
-    const canDeleteCustomers = can("customers-delete");
+    const canCreateCustomers = can('customers-create');
+    const canEditCustomers = can('customers-edit');
+    const canDeleteCustomers = can('customers-delete');
 
     const submitSearch = (event) => {
         event.preventDefault();
-        router.get(route("customers.index"), { search });
+        router.get(route('customers.index'), { search });
     };
 
     const handleDelete = () => {
-        router.delete(route("customers.destroy", confirming.id));
-        toast.success("Data berhasil dihapus!");
+        router.delete(route('customers.destroy', confirming.id));
+        toast.success('Data berhasil dihapus!');
         setConfirming(null);
     };
 
@@ -147,52 +142,52 @@ export default function Index({ customers }) {
             <Head title="Pelanggan" />
 
             {/* Header */}
-            <div className="mb-6">
-                <PageHeader
-                    title="Pelanggan"
-                    description={`${customers.total || customers.data?.length || 0} pelanggan terdaftar`}
-                    actions={
-                        canCreateCustomers && (
-                            <div className="flex items-center gap-2">
-                                <Link
-                                    href={route("export.customers")}
-                                    className={buttonStyles({ variant: "secondary" })}
-                                >
-                                    <IconDownload size={18} />
-                                    Export
-                                </Link>
-                                <Button
-                                    variant="secondary"
-                                    onClick={() =>
-                                        document
-                                            .getElementById("import-customers-input")
-                                            ?.click()
-                                    }
-                                >
-                                    <IconUpload size={18} />
-                                    Import
-                                </Button>
-                                <Input id="import-customers-input" type="file" accept=".xlsx,.xls,.csv" className="hidden" aria-label="Import pelanggan"
-                                    onChange={function(e) {
-                                        const file = e.target.files && e.target.files[0];
-                                        if (file) router.post(route("import.customers"), { file });
-                                    }}
-                                />
-                                <Link
-                                    href={route("customers.create")}
-                                    className={buttonStyles({
-                                        className:
-                                            "shadow-lg shadow-primary-500/30",
-                                    })}
-                                >
-                                    <IconCirclePlus size={18} strokeWidth={1.5} />
-                                    Tambah Pelanggan
-                                </Link>
-                            </div>
-                        )
-                    }
-                />
-            </div>
+            <PageHeader
+                title="Pelanggan"
+                description={`${customers.total || customers.data?.length || 0} pelanggan terdaftar`}
+                actions={
+                    canCreateCustomers && (
+                        <div className="flex items-center gap-2">
+                            <Link
+                                href={route('export.customers')}
+                                className={buttonStyles({ variant: 'secondary' })}
+                            >
+                                <IconDownload size={18} />
+                                Export
+                            </Link>
+                            <Button
+                                variant="secondary"
+                                onClick={() =>
+                                    document.getElementById('import-customers-input')?.click()
+                                }
+                            >
+                                <IconUpload size={18} />
+                                Import
+                            </Button>
+                            <Input
+                                id="import-customers-input"
+                                type="file"
+                                accept=".xlsx,.xls,.csv"
+                                className="hidden"
+                                aria-label="Import pelanggan"
+                                onChange={function (e) {
+                                    const file = e.target.files && e.target.files[0];
+                                    if (file) router.post(route('import.customers'), { file });
+                                }}
+                            />
+                            <Link
+                                href={route('customers.create')}
+                                className={buttonStyles({
+                                    className: 'shadow-lg shadow-primary-500/30',
+                                })}
+                            >
+                                <IconCirclePlus size={18} strokeWidth={1.5} />
+                                Tambah Pelanggan
+                            </Link>
+                        </div>
+                    )
+                }
+            />
 
             {/* Toolbar */}
             <div className="mb-4 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
@@ -207,15 +202,15 @@ export default function Index({ customers }) {
                 <div className="flex items-center gap-2">
                     <IconButton
                         label="Grid View"
-                        variant={viewMode === "grid" ? "secondary" : "ghost"}
-                        onClick={() => setViewMode("grid")}
+                        variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+                        onClick={() => setViewMode('grid')}
                     >
                         <IconLayoutGrid size={20} />
                     </IconButton>
                     <IconButton
                         label="List View"
-                        variant={viewMode === "list" ? "secondary" : "ghost"}
-                        onClick={() => setViewMode("list")}
+                        variant={viewMode === 'list' ? 'secondary' : 'ghost'}
+                        onClick={() => setViewMode('list')}
                     >
                         <IconList size={20} />
                     </IconButton>
@@ -224,7 +219,7 @@ export default function Index({ customers }) {
 
             {/* Content */}
             {customers.data.length > 0 ? (
-                viewMode === "grid" ? (
+                viewMode === 'grid' ? (
                     /* Grid View */
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                         {customers.data.map((customer) => (
@@ -239,7 +234,7 @@ export default function Index({ customers }) {
                     </div>
                 ) : (
                     /* List View */
-                    <Table.Card title={"Data Pelanggan"}>
+                    <Table.Card title={'Data Pelanggan'}>
                         <Table>
                             <Table.Thead>
                                 <Table.Tr>
@@ -259,8 +254,7 @@ export default function Index({ customers }) {
                                     >
                                         <Table.Td className="text-center">
                                             {++i +
-                                                (customers.current_page - 1) *
-                                                    customers.per_page}
+                                                (customers.current_page - 1) * customers.per_page}
                                         </Table.Td>
                                         <Table.Td>
                                             <div className="flex items-center gap-3">
@@ -272,17 +266,12 @@ export default function Index({ customers }) {
                                                     />
                                                 ) : (
                                                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
-                                                        {customer.name
-                                                            .charAt(0)
-                                                            .toUpperCase()}
+                                                        {customer.name.charAt(0).toUpperCase()}
                                                     </div>
                                                 )}
                                                 <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
                                                     <Link
-                                                        href={route(
-                                                            "customers.show",
-                                                            customer.id
-                                                        )}
+                                                        href={route('customers.show', customer.id)}
                                                         className="hover:text-primary-600"
                                                     >
                                                         {customer.name}
@@ -295,41 +284,35 @@ export default function Index({ customers }) {
                                                 <span className="text-xs font-semibold text-primary-600 dark:text-primary-300">
                                                     {customer.is_loyalty_member
                                                         ? customer.loyalty_tier
-                                                        : "non-member"}
+                                                        : 'non-member'}
                                                 </span>
                                                 <span className="text-xs text-slate-500 dark:text-slate-400">
-                                                    {customer.loyalty_points ||
-                                                        0}{" "}
-                                                    poin
+                                                    {customer.loyalty_points || 0} poin
                                                 </span>
                                             </div>
                                         </Table.Td>
                                         <Table.Td>
                                             <span className="text-sm text-slate-600 dark:text-slate-400">
-                                                {customer.no_telp || "-"}
+                                                {customer.no_telp || '-'}
                                             </span>
                                         </Table.Td>
                                         <Table.Td>
                                             <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">
-                                                {customer.address || "-"}
+                                                {customer.address || '-'}
                                             </p>
                                         </Table.Td>
                                         <Table.Td>
                                             <div className="flex gap-2">
                                                 {canEditCustomers && (
                                                     <Link
-                                                        href={route(
-                                                            "customers.edit",
-                                                            customer.id
-                                                        )}
+                                                        href={route('customers.edit', customer.id)}
                                                         aria-label={`Edit ${customer.name}`}
                                                         className={buttonStyles({
-                                                            size: "sm",
+                                                            size: 'sm',
                                                             iconOnly: true,
-                                                            variant:
-                                                                "secondary",
+                                                            variant: 'secondary',
                                                             className:
-                                                                "border-warning-200 text-warning-600 hover:bg-warning-50",
+                                                                'border-warning-200 text-warning-600 hover:bg-warning-50',
                                                         })}
                                                     >
                                                         <IconPencilCog size={16} />
@@ -340,11 +323,7 @@ export default function Index({ customers }) {
                                                         label={`Hapus ${customer.name}`}
                                                         variant="secondary"
                                                         size="sm"
-                                                        onClick={() =>
-                                                            setConfirming(
-                                                                customer
-                                                            )
-                                                        }
+                                                        onClick={() => setConfirming(customer)}
                                                         className="border-danger-200 text-danger-600 hover:bg-danger-50"
                                                     >
                                                         <IconTrash size={16} />
@@ -366,10 +345,7 @@ export default function Index({ customers }) {
                     description="Tambahkan pelanggan pertama Anda."
                     card
                     action={
-                        <Link
-                            href={route("customers.create")}
-                            className={buttonStyles()}
-                        >
+                        <Link href={route('customers.create')} className={buttonStyles()}>
                             <IconCirclePlus size={18} />
                             Tambah Pelanggan
                         </Link>
@@ -377,9 +353,7 @@ export default function Index({ customers }) {
                 />
             )}
 
-            {customers.last_page !== 1 && (
-                <Pagination links={customers.links} />
-            )}
+            {customers.last_page !== 1 && <Pagination links={customers.links} />}
 
             <ConfirmDialog
                 open={Boolean(confirming)}

@@ -303,11 +303,25 @@ describe('frontend architecture', () => {
         expect(violations).toEqual([]);
     });
 
-    it('uses the compact vertical rhythm instead of space-y-6 in pages', () => {
+    it('uses the compact vertical rhythm instead of space-y-5/6 in pages', () => {
+        // `space-y-4` is the standard gap between stacked sections and between
+        // fields. `space-y-5`/`space-y-6` were sprinkled in by hand and made
+        // two otherwise identical forms breathe differently.
+        //
+        // Long-form prose lists are exempt: a marketing page's `<ul>` wants its
+        // own measure and is not part of the form/section rhythm.
         const violations = walk(join(sourceRoot, 'Pages'))
             .filter((file) => /\.(js|jsx)$/.test(file) && !/\.test\.(js|jsx)$/.test(file))
-            .filter((file) => /space-y-6/.test(readFileSync(file, 'utf8')))
-            .map((file) => rel(file));
+            .flatMap((file) => {
+                const source = readFileSync(file, 'utf8');
+                const found = source.match(/<(form|section|div)\b[^>]*className="[^"]*space-y-[56]\b/g);
+
+                return (found ?? []).map((tag) => {
+                    const token = tag.match(/space-y-[56]/)[0];
+
+                    return `${rel(file)} uses ${token} on a <${tag.match(/<(\w+)/)[1]}>; use space-y-4`;
+                });
+            });
 
         expect(violations).toEqual([]);
     });
@@ -498,6 +512,187 @@ describe('frontend architecture', () => {
             };
 
             visit(ast);
+        }
+
+        expect(violations).toEqual([]);
+    });
+
+    it('only imports names that its UI primitive actually exports', () => {
+        // Regression guard for a real bug: eight files imported `FormButton`
+        // from Components/UI/Button, which never exported it. The bundler
+        // happily emitted `undefined` and the save buttons silently rendered
+        // nothing, so four create forms had no way to be submitted.
+        const violations = [];
+
+        for (const file of sourceFiles) {
+            if (!/\.(jsx)$/.test(file)) continue;
+
+            const source = readFileSync(file, 'utf8');
+            // The clause must not cross a `from`, otherwise the lazy match
+            // runs from one import statement into the next.
+            const importRe = /import\s+((?:(?!\bfrom\b)[\s\S])*?)\s+from\s+['"]@\/Components\/UI\/([^'"]+)['"]/g;
+
+            for (const match of source.matchAll(importRe)) {
+                const [, clause, modulePath] = match;
+                const target = join(sourceRoot, 'Components/UI', `${modulePath}.jsx`);
+                if (!existsSync(target)) continue;
+
+                const targetSource = readFileSync(target, 'utf8');
+                const exported = new Set();
+
+                // export default X / export default function X
+                const defaultMatch = targetSource.match(
+                    /export\s+default\s+(?:function\s+|class\s+)?(\w+)/,
+                );
+                if (defaultMatch) exported.add(defaultMatch[1]);
+                if (/export\s+default\s+(?:function|class)\b/.test(targetSource)) {
+                    exported.add('default');
+                }
+                // export { a, b } and export function/const a
+                for (const named of targetSource.matchAll(
+                    /export\s*\{([^}]*)\}/g,
+                )) {
+                    named[1]
+                        .split(',')
+                        .map((part) => part.trim().split(/\s+as\s+/).pop())
+                        .filter(Boolean)
+                        .forEach((name) => exported.add(name));
+                }
+                for (const named of targetSource.matchAll(
+                    /export\s+(?:async\s+)?(?:function|const|let|var|class)\s+(\w+)/g,
+                )) {
+                    exported.add(named[1]);
+                }
+
+                const defaultName = clause.match(/^\s*(\w+)\s*(?:,|$)/)?.[1];
+                if (defaultName && defaultName !== '{' && !exported.has(defaultName)) {
+                    violations.push(
+                        `${rel(file)} imports default \`${defaultName}\` from UI/${modulePath}, which exports no such default`,
+                    );
+                }
+
+                const braces = clause.match(/\{([\s\S]*)\}/)?.[1];
+                if (braces) {
+                    for (const raw of braces.split(',')) {
+                        const name = raw.trim().split(/\s+as\s+/)[0];
+                        if (!name) continue;
+                        if (!exported.has(name)) {
+                            violations.push(
+                                `${rel(file)} imports \`${name}\` from UI/${modulePath}, which does not export it`,
+                            );
+                        }
+                    }
+                }
+            }
+        }
+
+        expect(violations).toEqual([]);
+    });
+
+    it('builds form footers with FormActions instead of a hand-rolled row', () => {
+        // Ten pages had each copied their own footer div: pt-4 vs pt-6,
+        // border-slate-100 vs border-slate-200, mt-6 on some and nothing on
+        // others, and Outlets used a ghost Button for Cancel while everyone
+        // else used a secondary link. FormActions is the single owner now.
+        const violations = [];
+
+        for (const file of sourceFiles) {
+            if (!/\.jsx$/.test(file) || isUiPrimitive(file)) continue;
+
+            const source = readFileSync(file, 'utf8');
+            if (!/<form\b/.test(source)) continue;
+
+            // A footer is a container that right-aligns a submit action and
+            // sits behind a divider, inside the form.
+            const footerRe =
+                /<(div|section)\b[^>]*className=\{?["'`][^"'`]*(?:justify-end|justify-between)[^"'`]*["'`]\}?[^>]*>/g;
+
+            for (const match of source.matchAll(footerRe)) {
+                const tag = match[0];
+                const after = source.slice(match.index, match.index + 2500);
+                if (!/type=["']submit["']/.test(after)) continue;
+                if (!/border-t/.test(tag)) continue;
+                violations.push(
+                    `${rel(file)} hand-rolls a form footer (${tag.slice(0, 60)}...); use <FormActions>`,
+                );
+            }
+        }
+
+        expect(violations).toEqual([]);
+    });
+
+    it('never overrides control heights on form fields', () => {
+        // Controls own their height (h-11) so a label + input + hint row lines
+        // up in a grid. Fourteen pages typed h-10 by hand, which made those
+        // fields 4px shorter than the field beside them. Table rows use
+        // <Table density="sm"> instead of shrinking the input.
+        //
+        // Two areas are deliberately exempt and sized for their context:
+        //   - POS surfaces are thumb targets; they scale up (h-12) or compact
+        //     deliberately inside a dense cart/tender panel.
+        //   - Auth screens are single-purpose pages with oversized inputs.
+        const violations = [];
+        // Textarea is excluded on purpose: its height *is* its row count
+        // (h-20 for a notes box), which is a content decision, not a field
+        // alignment one.
+        const CONTROLS = /^(Input|Select|Combobox|DateInput|DateTimeInput|SearchInput)$/;
+        const EXEMPT = [/^Components\/POS\//, /^Pages\/Auth\//];
+
+        for (const file of sourceFiles) {
+            if (!/\.jsx$/.test(file) || isUiPrimitive(file)) continue;
+            if (EXEMPT.some((re) => re.test(rel(file)))) continue;
+
+            const ast = parse(readFileSync(file, 'utf8'), {
+                sourceType: 'module',
+                plugins: ['jsx'],
+            });
+
+            const visit = (node) => {
+                if (!node || typeof node !== 'object') return;
+                if (Array.isArray(node)) return node.forEach(visit);
+
+                if (node.type === 'JSXElement') {
+                    const name = node.openingElement.name?.name;
+                    if (CONTROLS.test(name ?? '')) {
+                        for (const attr of node.openingElement.attributes) {
+                            if (attr.name?.name !== 'className') continue;
+                            const text = attr.value?.value ?? '';
+                            // `min-h-40` / `max-h-64` size a textarea's box, not
+                            // the control, so they are not height overrides.
+                            const height = text.match(/(?<![-\w])(h-\d+)\b/);
+                            if (height) {
+                                violations.push(
+                                    `${rel(file)} sets ${height[1]} on <${name}>; let the control own its height`,
+                                );
+                            }
+                        }
+                    }
+                }
+
+                for (const value of Object.values(node)) visit(value);
+            };
+
+            visit(ast);
+        }
+
+        expect(violations).toEqual([]);
+    });
+
+    it('lets PageHeader own its own bottom margin', () => {
+        // The gap under a page title was typed per page: mb-6 on some, absent
+        // on others. PageHeader carries it now, so a page that re-adds it
+        // would double the spacing.
+        const violations = [];
+
+        for (const file of sourceFiles) {
+            if (!/\.jsx$/.test(file) || isUiPrimitive(file)) continue;
+
+            const source = readFileSync(file, 'utf8');
+            for (const match of source.matchAll(/<PageHeader\b[\s\S]{0,600}?\/>/g)) {
+                if (/className=\{?["'`][^"'`]*\bmb-/.test(match[0])) {
+                    violations.push(`${rel(file)} adds its own margin to <PageHeader>`);
+                }
+            }
         }
 
         expect(violations).toEqual([]);

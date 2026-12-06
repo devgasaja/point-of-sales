@@ -1,16 +1,16 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, router } from "@inertiajs/react";
-import { IconButton, buttonStyles } from "@/Components/UI/Button";
-import Card from "@/Components/UI/Card";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import SearchInput from "@/Components/UI/SearchInput";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import EmptyState from "@/Components/UI/EmptyState";
-import Pagination from "@/Components/App/Pagination";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, router } from '@inertiajs/react';
+import { IconButton, buttonStyles } from '@/Components/UI/Button';
+import Card from '@/Components/UI/Card';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import SearchInput from '@/Components/UI/SearchInput';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import EmptyState from '@/Components/UI/EmptyState';
+import Pagination from '@/Components/App/Pagination';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
 import {
     IconCirclePlus,
     IconDatabaseOff,
@@ -19,7 +19,7 @@ import {
     IconLayoutGrid,
     IconList,
     IconCategory,
-} from "@tabler/icons-react";
+} from '@tabler/icons-react';
 
 // Category Card for Grid View
 function CategoryCard({ category, canUpdate, canDelete, onDelete }) {
@@ -52,13 +52,13 @@ function CategoryCard({ category, canUpdate, canDelete, onDelete }) {
                     <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-all flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
                         {canUpdate && (
                             <Link
-                                href={route("categories.edit", category.id)}
+                                href={route('categories.edit', category.id)}
                                 aria-label={`Edit ${category.name}`}
                                 className={buttonStyles({
-                                    size: "sm",
+                                    size: 'sm',
                                     iconOnly: true,
                                     className:
-                                        "bg-white text-warning-600 hover:bg-warning-50 shadow-lg",
+                                        'bg-white text-warning-600 hover:bg-warning-50 shadow-lg',
                                 })}
                             >
                                 <IconPencilCog size={18} />
@@ -96,21 +96,21 @@ function CategoryCard({ category, canUpdate, canDelete, onDelete }) {
 
 export default function Index({ categories }) {
     const { can } = useAuthorization();
-    const [viewMode, setViewMode] = useState("grid");
-    const [search, setSearch] = useState("");
+    const [viewMode, setViewMode] = useState('grid');
+    const [search, setSearch] = useState('');
     const [confirming, setConfirming] = useState(null);
-    const canCreateCategories = can("categories-create");
-    const canEditCategories = can("categories-edit");
-    const canDeleteCategories = can("categories-delete");
+    const canCreateCategories = can('categories-create');
+    const canEditCategories = can('categories-edit');
+    const canDeleteCategories = can('categories-delete');
 
     const submitSearch = (e) => {
         e.preventDefault();
-        router.get(route("categories.index"), { search });
+        router.get(route('categories.index'), { search });
     };
 
     const handleDelete = () => {
-        router.delete(route("categories.destroy", confirming.id));
-        toast.success("Data berhasil dihapus!");
+        router.delete(route('categories.destroy', confirming.id));
+        toast.success('Data berhasil dihapus!');
         setConfirming(null);
     };
 
@@ -119,26 +119,23 @@ export default function Index({ categories }) {
             <Head title="Kategori" />
 
             {/* Header */}
-            <div className="mb-6">
-                <PageHeader
-                    title="Kategori"
-                    description={`${categories.total || categories.data?.length || 0} kategori terdaftar`}
-                    actions={
-                        canCreateCategories && (
-                            <Link
-                                href={route("categories.create")}
-                                className={buttonStyles({
-                                    className:
-                                        "shadow-lg shadow-primary-500/30",
-                                })}
-                            >
-                                <IconCirclePlus size={18} strokeWidth={1.5} />
-                                Tambah Kategori
-                            </Link>
-                        )
-                    }
-                />
-            </div>
+            <PageHeader
+                title="Kategori"
+                description={`${categories.total || categories.data?.length || 0} kategori terdaftar`}
+                actions={
+                    canCreateCategories && (
+                        <Link
+                            href={route('categories.create')}
+                            className={buttonStyles({
+                                className: 'shadow-lg shadow-primary-500/30',
+                            })}
+                        >
+                            <IconCirclePlus size={18} strokeWidth={1.5} />
+                            Tambah Kategori
+                        </Link>
+                    )
+                }
+            />
 
             {/* Toolbar */}
             <div className="mb-4 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
@@ -153,15 +150,15 @@ export default function Index({ categories }) {
                 <div className="flex items-center gap-2">
                     <IconButton
                         label="Grid View"
-                        variant={viewMode === "grid" ? "secondary" : "ghost"}
-                        onClick={() => setViewMode("grid")}
+                        variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+                        onClick={() => setViewMode('grid')}
                     >
                         <IconLayoutGrid size={20} />
                     </IconButton>
                     <IconButton
                         label="List View"
-                        variant={viewMode === "list" ? "secondary" : "ghost"}
-                        onClick={() => setViewMode("list")}
+                        variant={viewMode === 'list' ? 'secondary' : 'ghost'}
+                        onClick={() => setViewMode('list')}
                     >
                         <IconList size={20} />
                     </IconButton>
@@ -170,7 +167,7 @@ export default function Index({ categories }) {
 
             {/* Content */}
             {categories.data.length > 0 ? (
-                viewMode === "grid" ? (
+                viewMode === 'grid' ? (
                     /* Grid View */
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                         {categories.data.map((category) => (
@@ -185,7 +182,7 @@ export default function Index({ categories }) {
                     </div>
                 ) : (
                     /* List View */
-                    <Table.Card title={"Data Kategori"}>
+                    <Table.Card title={'Data Kategori'}>
                         <Table>
                             <Table.Thead>
                                 <Table.Tr>
@@ -203,8 +200,7 @@ export default function Index({ categories }) {
                                     >
                                         <Table.Td className="text-center">
                                             {++i +
-                                                (categories.current_page - 1) *
-                                                    categories.per_page}
+                                                (categories.current_page - 1) * categories.per_page}
                                         </Table.Td>
                                         <Table.Td>
                                             <div className="flex items-center gap-3">
@@ -231,25 +227,21 @@ export default function Index({ categories }) {
                                         </Table.Td>
                                         <Table.Td>
                                             <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
-                                                {category.description || "-"}
+                                                {category.description || '-'}
                                             </p>
                                         </Table.Td>
                                         <Table.Td>
                                             <div className="flex gap-2">
                                                 {canEditCategories && (
                                                     <Link
-                                                        href={route(
-                                                            "categories.edit",
-                                                            category.id
-                                                        )}
+                                                        href={route('categories.edit', category.id)}
                                                         aria-label={`Edit ${category.name}`}
                                                         className={buttonStyles({
-                                                            size: "sm",
+                                                            size: 'sm',
                                                             iconOnly: true,
-                                                            variant:
-                                                                "secondary",
+                                                            variant: 'secondary',
                                                             className:
-                                                                "border-warning-200 text-warning-600 hover:bg-warning-50",
+                                                                'border-warning-200 text-warning-600 hover:bg-warning-50',
                                                         })}
                                                     >
                                                         <IconPencilCog size={16} />
@@ -260,11 +252,7 @@ export default function Index({ categories }) {
                                                         label={`Hapus ${category.name}`}
                                                         variant="secondary"
                                                         size="sm"
-                                                        onClick={() =>
-                                                            setConfirming(
-                                                                category
-                                                            )
-                                                        }
+                                                        onClick={() => setConfirming(category)}
                                                         className="border-danger-200 text-danger-600 hover:bg-danger-50"
                                                     >
                                                         <IconTrash size={16} />
@@ -286,10 +274,7 @@ export default function Index({ categories }) {
                     description="Tambahkan kategori pertama Anda."
                     card
                     action={
-                        <Link
-                            href={route("categories.create")}
-                            className={buttonStyles()}
-                        >
+                        <Link href={route('categories.create')} className={buttonStyles()}>
                             <IconCirclePlus size={18} />
                             Tambah Kategori
                         </Link>
@@ -297,9 +282,7 @@ export default function Index({ categories }) {
                 />
             )}
 
-            {categories.last_page !== 1 && (
-                <Pagination links={categories.links} />
-            )}
+            {categories.last_page !== 1 && <Pagination links={categories.links} />}
 
             <ConfirmDialog
                 open={Boolean(confirming)}

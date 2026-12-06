@@ -1,29 +1,29 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, router, useForm } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { IconButton } from "@/Components/UI/Button";
-import Checkbox from "@/Components/UI/Checkbox";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import Modal from "@/Components/UI/Modal";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Select from "@/Components/UI/Select";
-import PageHeader from "@/Components/UI/PageHeader";
-import { useAuthorization } from "@/Utils/authorization";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, router, useForm } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button, { IconButton } from '@/Components/UI/Button';
+import Checkbox from '@/Components/UI/Checkbox';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import Modal from '@/Components/UI/Modal';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Select from '@/Components/UI/Select';
+import PageHeader from '@/Components/UI/PageHeader';
+import { useAuthorization } from '@/Utils/authorization';
 import {
     IconAdjustments,
     IconCirclePlus,
     IconDatabaseOff,
     IconPencil,
     IconTrash,
-} from "@tabler/icons-react";
-import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
-import { formatCurrency } from "@/Utils/format";
+} from '@tabler/icons-react';
+import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '@/Utils/format';
 
 const formatDelta = (value) => {
-    const sign = value >= 0 ? "+" : "-";
+    const sign = value >= 0 ? '+' : '-';
 
     return `${sign}${formatCurrency(Math.abs(value))}`;
 };
@@ -31,9 +31,9 @@ const formatDelta = (value) => {
 export default function Index({ groups }) {
     const { can } = useAuthorization();
     const { t } = useTranslation();
-    const canCreate = can("modifiers-create");
-    const canEdit = can("modifiers-edit");
-    const canDelete = can("modifiers-delete");
+    const canCreate = can('modifiers-create');
+    const canEdit = can('modifiers-edit');
+    const canDelete = can('modifiers-delete');
 
     const [groupModal, setGroupModal] = useState(false);
     const [editingGroup, setEditingGroup] = useState(null);
@@ -43,8 +43,8 @@ export default function Index({ groups }) {
     const [confirming, setConfirming] = useState(null);
 
     const groupForm = useForm({
-        name: "",
-        selection_type: "single",
+        name: '',
+        selection_type: 'single',
         min_select: 0,
         max_select: 1,
         sort_order: 0,
@@ -53,7 +53,7 @@ export default function Index({ groups }) {
 
     const optionForm = useForm({
         modifier_group_id: null,
-        name: "",
+        name: '',
         price_delta: 0,
         is_default: false,
         sort_order: 0,
@@ -63,7 +63,7 @@ export default function Index({ groups }) {
     const openCreateGroup = () => {
         setEditingGroup(null);
         groupForm.reset();
-        groupForm.setData("sort_order", groups.length);
+        groupForm.setData('sort_order', groups.length);
         setGroupModal(true);
     };
 
@@ -85,16 +85,18 @@ export default function Index({ groups }) {
         const options = {
             preserveScroll: true,
             onSuccess: () => {
-                toast.success(editingGroup ? "Grup modifier diperbarui." : "Grup modifier ditambahkan.");
+                toast.success(
+                    editingGroup ? 'Grup modifier diperbarui.' : 'Grup modifier ditambahkan.',
+                );
                 setGroupModal(false);
             },
-            onError: () => toast.error("Gagal menyimpan grup modifier."),
+            onError: () => toast.error('Gagal menyimpan grup modifier.'),
         };
 
         if (editingGroup) {
-            groupForm.patch(route("modifiers.groups.update", editingGroup.id), options);
+            groupForm.patch(route('modifiers.groups.update', editingGroup.id), options);
         } else {
-            groupForm.post(route("modifiers.groups.store"), options);
+            groupForm.post(route('modifiers.groups.store'), options);
         }
     };
 
@@ -102,7 +104,7 @@ export default function Index({ groups }) {
         setEditingOption(null);
         setOptionGroupId(group.id);
         optionForm.reset();
-        optionForm.setData("modifier_group_id", group.id);
+        optionForm.setData('modifier_group_id', group.id);
         setOptionModal(true);
     };
 
@@ -125,44 +127,46 @@ export default function Index({ groups }) {
         const options = {
             preserveScroll: true,
             onSuccess: () => {
-                toast.success(editingOption ? "Opsi modifier diperbarui." : "Opsi modifier ditambahkan.");
+                toast.success(
+                    editingOption ? 'Opsi modifier diperbarui.' : 'Opsi modifier ditambahkan.',
+                );
                 setOptionModal(false);
             },
-            onError: () => toast.error("Gagal menyimpan opsi modifier."),
+            onError: () => toast.error('Gagal menyimpan opsi modifier.'),
         };
 
         if (editingOption) {
-            optionForm.patch(route("modifiers.options.update", editingOption.id), options);
+            optionForm.patch(route('modifiers.options.update', editingOption.id), options);
         } else {
-            optionForm.post(route("modifiers.options.store"), options);
+            optionForm.post(route('modifiers.options.store'), options);
         }
     };
 
     const deleteGroup = (group) => {
-        setConfirming({ type: "group", item: group });
+        setConfirming({ type: 'group', item: group });
     };
 
     const deleteOption = (option) => {
-        setConfirming({ type: "option", item: option });
+        setConfirming({ type: 'option', item: option });
     };
 
     const confirmDelete = () => {
         if (!confirming) return;
 
-        if (confirming.type === "group") {
-            router.delete(route("modifiers.groups.destroy", confirming.item.id), {
+        if (confirming.type === 'group') {
+            router.delete(route('modifiers.groups.destroy', confirming.item.id), {
                 preserveScroll: true,
-                onSuccess: () => toast.success("Grup modifier dihapus."),
-                onError: () => toast.error("Gagal menghapus grup modifier."),
+                onSuccess: () => toast.success('Grup modifier dihapus.'),
+                onError: () => toast.error('Gagal menghapus grup modifier.'),
                 onFinish: () => setConfirming(null),
             });
             return;
         }
 
-        router.delete(route("modifiers.options.destroy", confirming.item.id), {
+        router.delete(route('modifiers.options.destroy', confirming.item.id), {
             preserveScroll: true,
-            onSuccess: () => toast.success("Opsi modifier dihapus."),
-            onError: () => toast.error("Gagal menghapus opsi modifier."),
+            onSuccess: () => toast.success('Opsi modifier dihapus.'),
+            onError: () => toast.error('Gagal menghapus opsi modifier.'),
             onFinish: () => setConfirming(null),
         });
     };
@@ -171,23 +175,21 @@ export default function Index({ groups }) {
         <>
             <Head title="Modifier Menu" />
 
-            <div className="mb-6">
-                <PageHeader
-                    title="Modifier Menu"
-                    description="Grup opsi seperti ukuran, tingkat gula, dan topping untuk menu F&B."
-                    actions={
-                        canCreate && (
-                            <Button
-                                className="shadow-lg shadow-primary-500/30"
-                                onClick={openCreateGroup}
-                            >
-                                <IconCirclePlus size={18} strokeWidth={1.5} />
-                                Tambah Grup
-                            </Button>
-                        )
-                    }
-                />
-            </div>
+            <PageHeader
+                title="Modifier Menu"
+                description="Grup opsi seperti ukuran, tingkat gula, dan topping untuk menu F&B."
+                actions={
+                    canCreate && (
+                        <Button
+                            className="shadow-lg shadow-primary-500/30"
+                            onClick={openCreateGroup}
+                        >
+                            <IconCirclePlus size={18} strokeWidth={1.5} />
+                            Tambah Grup
+                        </Button>
+                    )
+                }
+            />
 
             {groups.length > 0 ? (
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
@@ -196,7 +198,11 @@ export default function Index({ groups }) {
                             <div className="flex items-start justify-between gap-3">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <IconAdjustments size={18} className="text-primary-500" strokeWidth={1.5} />
+                                        <IconAdjustments
+                                            size={18}
+                                            className="text-primary-500"
+                                            strokeWidth={1.5}
+                                        />
                                         <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                                             {group.name}
                                         </h2>
@@ -207,10 +213,12 @@ export default function Index({ groups }) {
                                         )}
                                     </div>
                                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                        {group.selection_type === "single" ? "Pilih satu" : "Pilih banyak"}
-                                        {" · "}min {group.min_select}
-                                        {group.max_select ? ` · maks ${group.max_select}` : ""}
-                                        {" · "}dipakai {group.products_count} produk
+                                        {group.selection_type === 'single'
+                                            ? 'Pilih satu'
+                                            : 'Pilih banyak'}
+                                        {' · '}min {group.min_select}
+                                        {group.max_select ? ` · maks ${group.max_select}` : ''}
+                                        {' · '}dipakai {group.products_count} produk
                                     </p>
                                 </div>
                                 <div className="flex gap-2">
@@ -268,7 +276,9 @@ export default function Index({ groups }) {
                                                         label={`Edit ${option.name}`}
                                                         variant="secondary"
                                                         size="sm"
-                                                        onClick={() => openEditOption(group, option)}
+                                                        onClick={() =>
+                                                            openEditOption(group, option)
+                                                        }
                                                         className="bg-warning-100 text-warning-600 hover:bg-warning-200 dark:border-warning-800 dark:bg-warning-900/50 dark:text-warning-400"
                                                     >
                                                         <IconPencil size={14} strokeWidth={1.5} />
@@ -332,14 +342,14 @@ export default function Index({ groups }) {
             <Modal
                 open={groupModal}
                 onClose={() => setGroupModal(false)}
-                title={editingGroup ? "Edit Grup Modifier" : "Tambah Grup Modifier"}
+                title={editingGroup ? 'Edit Grup Modifier' : 'Tambah Grup Modifier'}
                 size="2xl"
             >
                 <form onSubmit={submitGroup} className="space-y-4">
                     <Field label="Nama Grup" error={groupForm.errors.name} required>
                         <Input
                             value={groupForm.data.name}
-                            onChange={(event) => groupForm.setData("name", event.target.value)}
+                            onChange={(event) => groupForm.setData('name', event.target.value)}
                             placeholder="Contoh: Ukuran, Level Gula, Topping"
                             required
                         />
@@ -347,7 +357,9 @@ export default function Index({ groups }) {
                     <Field label="Tipe Pilihan" error={groupForm.errors.selection_type}>
                         <Select
                             value={groupForm.data.selection_type}
-                            onChange={(event) => groupForm.setData("selection_type", event.target.value)}
+                            onChange={(event) =>
+                                groupForm.setData('selection_type', event.target.value)
+                            }
                         >
                             <option value="single">Pilih satu</option>
                             <option value="multiple">Pilih banyak</option>
@@ -359,16 +371,26 @@ export default function Index({ groups }) {
                                 type="number"
                                 min="0"
                                 value={groupForm.data.min_select}
-                                onChange={(event) => groupForm.setData("min_select", parseInt(event.target.value) || 0)}
+                                onChange={(event) =>
+                                    groupForm.setData(
+                                        'min_select',
+                                        parseInt(event.target.value) || 0,
+                                    )
+                                }
                             />
                         </Field>
                         <Field label="Maksimal Dipilih" error={groupForm.errors.max_select}>
                             <Input
                                 type="number"
                                 min="1"
-                                disabled={groupForm.data.selection_type === "single"}
+                                disabled={groupForm.data.selection_type === 'single'}
                                 value={groupForm.data.max_select}
-                                onChange={(event) => groupForm.setData("max_select", parseInt(event.target.value) || 1)}
+                                onChange={(event) =>
+                                    groupForm.setData(
+                                        'max_select',
+                                        parseInt(event.target.value) || 1,
+                                    )
+                                }
                             />
                         </Field>
                     </div>
@@ -377,13 +399,17 @@ export default function Index({ groups }) {
                             type="number"
                             min="0"
                             value={groupForm.data.sort_order}
-                            onChange={(event) => groupForm.setData("sort_order", parseInt(event.target.value) || 0)}
+                            onChange={(event) =>
+                                groupForm.setData('sort_order', parseInt(event.target.value) || 0)
+                            }
                         />
                     </Field>
                     <label className="flex items-center gap-3 cursor-pointer">
                         <Checkbox
                             checked={groupForm.data.is_active}
-                            onChange={(event) => groupForm.setData("is_active", event.target.checked)}
+                            onChange={(event) =>
+                                groupForm.setData('is_active', event.target.checked)
+                            }
                         />
                         <span className="text-sm text-slate-700 dark:text-slate-300">
                             Grup aktif
@@ -391,10 +417,10 @@ export default function Index({ groups }) {
                     </label>
                     <div className="flex justify-end gap-3 pt-2">
                         <Button variant="secondary" onClick={() => setGroupModal(false)}>
-                            {t("common.buttons.cancel")}
+                            {t('common.buttons.cancel')}
                         </Button>
                         <Button type="submit" loading={groupForm.processing}>
-                            {editingGroup ? t("common.buttons.update") : t("common.buttons.save")}
+                            {editingGroup ? t('common.buttons.update') : t('common.buttons.save')}
                         </Button>
                     </div>
                 </form>
@@ -403,14 +429,14 @@ export default function Index({ groups }) {
             <Modal
                 open={optionModal}
                 onClose={() => setOptionModal(false)}
-                title={editingOption ? "Edit Opsi Modifier" : "Tambah Opsi Modifier"}
+                title={editingOption ? 'Edit Opsi Modifier' : 'Tambah Opsi Modifier'}
                 size="2xl"
             >
                 <form onSubmit={submitOption} className="space-y-4">
                     <Field label="Nama Opsi" error={optionForm.errors.name} required>
                         <Input
                             value={optionForm.data.name}
-                            onChange={(event) => optionForm.setData("name", event.target.value)}
+                            onChange={(event) => optionForm.setData('name', event.target.value)}
                             placeholder="Contoh: Large, Less Sugar, Boba"
                             required
                         />
@@ -419,7 +445,9 @@ export default function Index({ groups }) {
                         <Input
                             type="number"
                             value={optionForm.data.price_delta}
-                            onChange={(event) => optionForm.setData("price_delta", parseInt(event.target.value) || 0)}
+                            onChange={(event) =>
+                                optionForm.setData('price_delta', parseInt(event.target.value) || 0)
+                            }
                             placeholder="Contoh: 5000 atau -2000"
                         />
                     </Field>
@@ -428,13 +456,17 @@ export default function Index({ groups }) {
                             type="number"
                             min="0"
                             value={optionForm.data.sort_order}
-                            onChange={(event) => optionForm.setData("sort_order", parseInt(event.target.value) || 0)}
+                            onChange={(event) =>
+                                optionForm.setData('sort_order', parseInt(event.target.value) || 0)
+                            }
                         />
                     </Field>
                     <label className="flex items-center gap-3 cursor-pointer">
                         <Checkbox
                             checked={optionForm.data.is_default}
-                            onChange={(event) => optionForm.setData("is_default", event.target.checked)}
+                            onChange={(event) =>
+                                optionForm.setData('is_default', event.target.checked)
+                            }
                         />
                         <span className="text-sm text-slate-700 dark:text-slate-300">
                             Terpilih otomatis
@@ -443,7 +475,9 @@ export default function Index({ groups }) {
                     <label className="flex items-center gap-3 cursor-pointer">
                         <Checkbox
                             checked={optionForm.data.is_active}
-                            onChange={(event) => optionForm.setData("is_active", event.target.checked)}
+                            onChange={(event) =>
+                                optionForm.setData('is_active', event.target.checked)
+                            }
                         />
                         <span className="text-sm text-slate-700 dark:text-slate-300">
                             Opsi aktif
@@ -451,10 +485,10 @@ export default function Index({ groups }) {
                     </label>
                     <div className="flex justify-end gap-3 pt-2">
                         <Button variant="secondary" onClick={() => setOptionModal(false)}>
-                            {t("common.buttons.cancel")}
+                            {t('common.buttons.cancel')}
                         </Button>
                         <Button type="submit" loading={optionForm.processing}>
-                            {editingOption ? t("common.buttons.update") : t("common.buttons.save")}
+                            {editingOption ? t('common.buttons.update') : t('common.buttons.save')}
                         </Button>
                     </div>
                 </form>
@@ -464,9 +498,9 @@ export default function Index({ groups }) {
                 open={Boolean(confirming)}
                 onClose={() => setConfirming(null)}
                 onConfirm={confirmDelete}
-                title={confirming?.type === "group" ? "Hapus Grup Modifier" : "Hapus Opsi Modifier"}
+                title={confirming?.type === 'group' ? 'Hapus Grup Modifier' : 'Hapus Opsi Modifier'}
                 description={
-                    confirming?.type === "group"
+                    confirming?.type === 'group'
                         ? `Hapus grup "${confirming?.item?.name}" beserta semua opsinya?`
                         : `Hapus opsi "${confirming?.item?.name}"?`
                 }

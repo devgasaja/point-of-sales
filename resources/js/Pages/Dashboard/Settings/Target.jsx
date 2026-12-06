@@ -1,27 +1,28 @@
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { useTranslation } from "react-i18next";
-import { Head, useForm } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import PageHeader from "@/Components/UI/PageHeader";
-import toast from "react-hot-toast";
-import { IconTarget, IconDeviceFloppy } from "@tabler/icons-react";
-import { formatCurrency } from "@/Utils/format";
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
+import { Head, useForm } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import FormActions from '@/Components/UI/FormActions';
+import Button from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import PageHeader from '@/Components/UI/PageHeader';
+import toast from 'react-hot-toast';
+import { IconTarget, IconDeviceFloppy } from '@tabler/icons-react';
+import { formatCurrency } from '@/Utils/format';
 
 export default function Target({ settings }) {
     const { t } = useTranslation();
     const { data, setData, post, processing, errors } = useForm({
-        monthly_sales_target: settings?.monthly_sales_target || "",
+        monthly_sales_target: settings?.monthly_sales_target || '',
     });
 
     const submit = (e) => {
         e.preventDefault();
-        post(route("settings.target.update"), {
+        post(route('settings.target.update'), {
             preserveScroll: true,
-            onSuccess: () => toast.success("Target berhasil disimpan"),
-            onError: () => toast.error("Gagal menyimpan target"),
+            onSuccess: () => toast.success('Target berhasil disimpan'),
+            onError: () => toast.error('Gagal menyimpan target'),
         });
     };
 
@@ -55,41 +56,33 @@ export default function Target({ settings }) {
                                         type="number"
                                         value={data.monthly_sales_target}
                                         onChange={(e) =>
-                                            setData(
-                                                "monthly_sales_target",
-                                                e.target.value
-                                            )
+                                            setData('monthly_sales_target', e.target.value)
                                         }
                                         placeholder="Contoh: 50000000"
-                                        className="h-12"
                                     />
                                 </Field>
                                 {data.monthly_sales_target > 0 && (
                                     <p className="mt-2 text-sm text-slate-500">
-                                        Target:{" "}
-                                        {formatCurrency(
-                                            data.monthly_sales_target
-                                        )}
+                                        Target: {formatCurrency(data.monthly_sales_target)}
                                     </p>
                                 )}
                             </div>
                         </div>
 
-                        <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <FormActions>
                             <Button type="submit" disabled={processing} loading={processing}>
                                 <IconDeviceFloppy size={18} />
-                                {processing ? t("common.buttons.saving") : "Simpan Target"}
+                                {processing ? t('common.buttons.saving') : 'Simpan Target'}
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Card>
 
                 {/* Info */}
                 <div className="bg-primary-50 dark:bg-primary-950/30 rounded-xl p-4 border border-primary-200 dark:border-primary-900">
                     <p className="text-sm text-primary-700 dark:text-primary-300">
-                        <strong>Tip:</strong> Target penjualan akan ditampilkan
-                        di Dashboard sebagai progress bar untuk memantau
-                        pencapaian bulanan Anda.
+                        <strong>Tip:</strong> Target penjualan akan ditampilkan di Dashboard sebagai
+                        progress bar untuk memantau pencapaian bulanan Anda.
                     </p>
                 </div>
             </div>

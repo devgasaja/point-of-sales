@@ -2,7 +2,8 @@ import { cn } from './cn';
 
 const variants = {
     primary: 'bg-primary-600 text-white hover:bg-primary-700 disabled:bg-primary-300',
-    secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:text-slate-500',
+    secondary:
+        'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:text-slate-500',
     ghost: 'text-slate-600 hover:bg-slate-100 disabled:text-slate-400 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:disabled:text-slate-500',
     danger: 'bg-danger-600 text-white hover:bg-danger-700 disabled:bg-danger-300',
 };
@@ -13,7 +14,13 @@ const sizes = {
     lg: 'h-11 px-5 text-sm',
 };
 
-export function buttonStyles({ variant = 'primary', size = 'md', iconOnly = false, fullWidth = false, className } = {}) {
+export function buttonStyles({
+    variant = 'primary',
+    size = 'md',
+    iconOnly = false,
+    fullWidth = false,
+    className,
+} = {}) {
     return cn(
         'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed',
         variants[variant],
@@ -37,13 +44,20 @@ export default function Button({
     children,
     disabled = false,
     type = 'button',
+    as: Component = 'button',
     ...props
 }) {
+    // `as={Link}` lets an anchor look like a button without repeating
+    // `className={buttonStyles(...)}` at the call site (71 of those existed).
+    // Anchors have no `disabled`/`type`, so both are dropped for them.
+    const isButton = Component === 'button';
+
     return (
-        <button
+        <Component
             {...props}
-            type={type}
-            disabled={disabled || loading}
+            {...(isButton
+                ? { type, disabled: disabled || loading }
+                : { 'aria-disabled': disabled || loading || undefined })}
             aria-busy={loading || undefined}
             className={buttonStyles({ variant, size, iconOnly, fullWidth, className })}
         >
@@ -54,7 +68,7 @@ export default function Button({
                 />
             )}
             {children}
-        </button>
+        </Component>
     );
 }
 

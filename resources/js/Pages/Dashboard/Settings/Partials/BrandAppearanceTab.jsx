@@ -1,13 +1,13 @@
-﻿import { useMemo } from "react";
-import { IconAdjustments, IconTypography, IconPhoto, IconPalette } from "@tabler/icons-react";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import Select from "@/Components/UI/Select";
-import Button from "@/Components/UI/Button";
-import ColorInput from "@/Components/UI/ColorInput";
-import BrandColorPicker from "@/Components/Settings/BrandColorPicker";
-import BrandImageField from "@/Components/Settings/BrandImageField";
-import { buildRamp, contrastForeground } from "@/Utils/colorPalette";
+﻿import { useMemo } from 'react';
+import { IconAdjustments, IconTypography, IconPhoto, IconPalette } from '@tabler/icons-react';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
+import Button from '@/Components/UI/Button';
+import ColorInput from '@/Components/UI/ColorInput';
+import BrandColorPicker from '@/Components/Settings/BrandColorPicker';
+import BrandImageField from '@/Components/Settings/BrandImageField';
+import { buildRamp, contrastForeground } from '@/Utils/colorPalette';
 
 /**
  * Appearance tab: brand colours, logos and typography.
@@ -15,18 +15,31 @@ import { buildRamp, contrastForeground } from "@/Utils/colorPalette";
  * Every value here is written to global settings and consumed through
  * BrandService, so no file has to be edited to rebrand the app.
  */
-export default function BrandAppearanceTab({ data, setData, errors, presets = {}, fontOptions = {}, brand }) {
+export default function BrandAppearanceTab({
+    data,
+    setData,
+    errors,
+    presets = {},
+    fontOptions = {},
+    brand,
+}) {
     const primaryRamp = useMemo(() => buildRamp(data.primary_color), [data.primary_color]);
     const accentRamp = useMemo(() => buildRamp(data.accent_color), [data.accent_color]);
     const onPrimary = useMemo(
         () => data.on_primary_color || contrastForeground(data.primary_color),
-        [data.on_primary_color, data.primary_color]
+        [data.on_primary_color, data.primary_color],
     );
 
     return (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div className="space-y-8">
-                <ColourSection data={data} setData={setData} errors={errors} presets={presets} onPrimary={onPrimary} />
+                <ColourSection
+                    data={data}
+                    setData={setData}
+                    errors={errors}
+                    presets={presets}
+                    onPrimary={onPrimary}
+                />
                 <LogoSection data={data} setData={setData} errors={errors} brand={brand} />
                 <TypographySection data={data} setData={setData} fontOptions={fontOptions} />
             </div>
@@ -50,7 +63,7 @@ export default function BrandAppearanceTab({ data, setData, errors, presets = {}
  */
 function ColourSection({ data, setData, errors, presets, onPrimary }) {
     return (
-        <section className="space-y-5">
+        <section className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
                 <IconPalette size={18} />
                 Warna Brand
@@ -60,17 +73,19 @@ function ColourSection({ data, setData, errors, presets, onPrimary }) {
                 label="Warna Primer"
                 hint="Dipakai untuk tombol, menu aktif dan tautan. 11 turunan warna dibuat otomatis."
                 value={data.primary_color}
-                onChange={(v) => setData("primary_color", v)}
+                onChange={(v) => setData('primary_color', v)}
                 presets={presets}
                 previewLabel="Tombol"
             />
-            {errors.primary_color && <p className="text-xs text-rose-600">{errors.primary_color}</p>}
+            {errors.primary_color && (
+                <p className="text-xs text-rose-600">{errors.primary_color}</p>
+            )}
 
             <BrandColorPicker
                 label="Warna Aksen"
                 hint="Dipakai untuk sorotan sekunder, badge dan grafik."
                 value={data.accent_color}
-                onChange={(v) => setData("accent_color", v)}
+                onChange={(v) => setData('accent_color', v)}
                 previewLabel="Aksen"
             />
 
@@ -81,17 +96,21 @@ function ColourSection({ data, setData, errors, presets, onPrimary }) {
                 <div className="flex items-center gap-2">
                     <ColorInput
                         value={onPrimary}
-                        onChange={(e) => setData("on_primary_color", e.target.value)}
+                        onChange={(e) => setData('on_primary_color', e.target.value)}
                         aria-label="Warna teks di atas warna primer"
                     />
                     <Input
-                        value={data.on_primary_color || ""}
-                        onChange={(e) => setData("on_primary_color", e.target.value)}
+                        value={data.on_primary_color || ''}
+                        onChange={(e) => setData('on_primary_color', e.target.value)}
                         placeholder="Otomatis"
                         className="max-w-[10rem] font-mono uppercase"
                     />
                     {data.on_primary_color && (
-                        <Button variant="ghost" size="sm" onClick={() => setData("on_primary_color", "")}>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setData('on_primary_color', '')}
+                        >
                             Otomatis
                         </Button>
                     )}
@@ -105,12 +124,12 @@ function ColourSection({ data, setData, errors, presets, onPrimary }) {
                 <div className="flex items-center gap-2">
                     <ColorInput
                         value={data.theme_color || data.primary_color}
-                        onChange={(e) => setData("theme_color", e.target.value)}
+                        onChange={(e) => setData('theme_color', e.target.value)}
                         aria-label="Warna tema browser"
                     />
                     <Input
-                        value={data.theme_color || ""}
-                        onChange={(e) => setData("theme_color", e.target.value)}
+                        value={data.theme_color || ''}
+                        onChange={(e) => setData('theme_color', e.target.value)}
                         placeholder="Ikut warna primer"
                         className="max-w-[10rem] font-mono uppercase"
                     />
@@ -131,8 +150,8 @@ function LogoSection({ data, setData, errors, brand }) {
                 Logo & Ikon
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-                Cukup unggah satu logo utama. Favicon, ikon PWA (192/512) dan apple-touch-icon dibuat otomatis
-                dari logo tersebut.
+                Cukup unggah satu logo utama. Favicon, ikon PWA (192/512) dan apple-touch-icon
+                dibuat otomatis dari logo tersebut.
             </p>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -141,8 +160,8 @@ function LogoSection({ data, setData, errors, brand }) {
                     hint="PNG/SVG transparan, minimal 512x512 px."
                     value={data.store_logo}
                     existingUrl={brand?.logo}
-                    onChange={(file) => setData("store_logo", file)}
-                    onRemove={() => setData("remove_store_logo", true)}
+                    onChange={(file) => setData('store_logo', file)}
+                    onRemove={() => setData('remove_store_logo', true)}
                     error={errors.store_logo}
                 />
                 <BrandImageField
@@ -150,8 +169,8 @@ function LogoSection({ data, setData, errors, brand }) {
                     hint="Dipakai saat tema gelap aktif."
                     value={data.logo_dark}
                     existingUrl={brand?.logo_dark}
-                    onChange={(file) => setData("logo_dark", file)}
-                    onRemove={() => setData("remove_logo_dark", true)}
+                    onChange={(file) => setData('logo_dark', file)}
+                    onRemove={() => setData('remove_logo_dark', true)}
                     error={errors.logo_dark}
                 />
                 <BrandImageField
@@ -159,8 +178,8 @@ function LogoSection({ data, setData, errors, brand }) {
                     hint="Untuk struk thermal hitam-putih."
                     value={data.logo_mono}
                     existingUrl={brand?.logo_mono}
-                    onChange={(file) => setData("logo_mono", file)}
-                    onRemove={() => setData("remove_logo_mono", true)}
+                    onChange={(file) => setData('logo_mono', file)}
+                    onRemove={() => setData('remove_logo_mono', true)}
                     error={errors.logo_mono}
                 />
                 <BrandImageField
@@ -168,8 +187,8 @@ function LogoSection({ data, setData, errors, brand }) {
                     hint="Kosongkan untuk memakai logo utama."
                     value={data.favicon}
                     existingUrl={brand?.favicon}
-                    onChange={(file) => setData("favicon", file)}
-                    onRemove={() => setData("remove_favicon", true)}
+                    onChange={(file) => setData('favicon', file)}
+                    onRemove={() => setData('remove_favicon', true)}
                     square
                     error={errors.favicon}
                 />
@@ -193,7 +212,10 @@ function TypographySection({ data, setData, fontOptions }) {
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Font judul">
-                    <Select value={data.heading_font} onChange={(e) => setData("heading_font", e.target.value)}>
+                    <Select
+                        value={data.heading_font}
+                        onChange={(e) => setData('heading_font', e.target.value)}
+                    >
                         {options.map(([value, label]) => (
                             <option key={value} value={value}>
                                 {label}
@@ -203,7 +225,10 @@ function TypographySection({ data, setData, fontOptions }) {
                 </Field>
 
                 <Field label="Font isi">
-                    <Select value={data.body_font} onChange={(e) => setData("body_font", e.target.value)}>
+                    <Select
+                        value={data.body_font}
+                        onChange={(e) => setData('body_font', e.target.value)}
+                    >
                         {options.map(([value, label]) => (
                             <option key={value} value={value}>
                                 {label}
@@ -213,7 +238,10 @@ function TypographySection({ data, setData, fontOptions }) {
                 </Field>
 
                 <Field label="Font struk">
-                    <Select value={data.receipt_font} onChange={(e) => setData("receipt_font", e.target.value)}>
+                    <Select
+                        value={data.receipt_font}
+                        onChange={(e) => setData('receipt_font', e.target.value)}
+                    >
                         {options.map(([value, label]) => (
                             <option key={value} value={value}>
                                 {label}
@@ -223,7 +251,10 @@ function TypographySection({ data, setData, fontOptions }) {
                 </Field>
 
                 <Field label="Ukuran teks dasar">
-                    <Select value={data.font_scale} onChange={(e) => setData("font_scale", e.target.value)}>
+                    <Select
+                        value={data.font_scale}
+                        onChange={(e) => setData('font_scale', e.target.value)}
+                    >
                         <option value="compact">Kompak</option>
                         <option value="normal">Normal</option>
                         <option value="large">Besar</option>
@@ -237,7 +268,16 @@ function TypographySection({ data, setData, fontOptions }) {
 /**
  * Live preview of the palette on representative UI elements.
  */
-function BrandPreview({ name, tagline, primaryRamp, accentRamp, onPrimary, headingFont, bodyFont, logoPreview }) {
+function BrandPreview({
+    name,
+    tagline,
+    primaryRamp,
+    accentRamp,
+    onPrimary,
+    headingFont,
+    bodyFont,
+    logoPreview,
+}) {
     return (
         <section className="self-start rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/40">
             <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -248,13 +288,17 @@ function BrandPreview({ name, tagline, primaryRamp, accentRamp, onPrimary, headi
             <div className="rounded-lg bg-white p-4 shadow-sm dark:bg-slate-900">
                 <div className="flex items-center gap-2.5">
                     {logoPreview ? (
-                        <img src={logoPreview} alt={name} className="h-9 w-9 rounded-lg object-contain" />
+                        <img
+                            src={logoPreview}
+                            alt={name}
+                            className="h-9 w-9 rounded-lg object-contain"
+                        />
                     ) : (
                         <span
                             className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-xs font-bold"
                             style={{ backgroundColor: primaryRamp[600], color: onPrimary }}
                         >
-                            {(name || "Toko").slice(0, 2).toUpperCase()}
+                            {(name || 'Toko').slice(0, 2).toUpperCase()}
                         </span>
                     )}
                     <div className="min-w-0">
@@ -262,13 +306,13 @@ function BrandPreview({ name, tagline, primaryRamp, accentRamp, onPrimary, headi
                             className="truncate text-sm font-bold text-slate-900 dark:text-white"
                             style={{ fontFamily: headingFont }}
                         >
-                            {name || "Nama Aplikasi"}
+                            {name || 'Nama Aplikasi'}
                         </p>
                         <p
                             className="truncate text-xs text-slate-500 dark:text-slate-400"
                             style={{ fontFamily: bodyFont }}
                         >
-                            {tagline || "Tagline aplikasi"}
+                            {tagline || 'Tagline aplikasi'}
                         </p>
                     </div>
                 </div>

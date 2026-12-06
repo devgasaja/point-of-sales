@@ -1,28 +1,25 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, useForm } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import Select from "@/Components/UI/Select";
-import Textarea from "@/Components/UI/Textarea";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import {
-    IconArrowLeft,
-    IconTruckDelivery,
-} from "@tabler/icons-react";
-import toast from "react-hot-toast";
+﻿import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, useForm } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
+import Textarea from '@/Components/UI/Textarea';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import { IconArrowLeft, IconTruckDelivery } from '@tabler/icons-react';
+import toast from 'react-hot-toast';
 
 export default function Create({ orders }) {
     const { data, setData, post, processing, errors } = useForm({
-        purchase_order_id: "",
-        notes: "",
+        purchase_order_id: '',
+        notes: '',
         items: [],
     });
 
-    const [selectedPoId, setSelectedPoId] = useState("");
+    const [selectedPoId, setSelectedPoId] = useState('');
     const selectedOrder = orders.find((o) => o.id === Number(selectedPoId));
 
     const selectPO = (poId) => {
@@ -36,17 +33,17 @@ export default function Create({ orders }) {
                 })
                 .map((item) => ({
                     purchase_order_item_id: item.id,
-                    product_title: item.product?.title || "Produk #" + item.product_id,
-                    product_sku: item.product?.sku || "-",
+                    product_title: item.product?.title || 'Produk #' + item.product_id,
+                    product_sku: item.product?.sku || '-',
                     qty_ordered: item.qty_ordered,
                     qty_received_already: item.qty_received || 0,
                     outstanding: item.qty_ordered - (item.qty_received || 0),
                     qty_received: item.qty_ordered - (item.qty_received || 0),
-                    notes: "",
+                    notes: '',
                 }));
             setData({
                 purchase_order_id: poId,
-                notes: "",
+                notes: '',
                 items: initialItems,
             });
         }
@@ -56,24 +53,24 @@ export default function Create({ orders }) {
         const items = [...data.items];
         const maxQty = items[index].outstanding;
         items[index] = { ...items[index], qty_received: Math.min(parseInt(value) || 0, maxQty) };
-        setData("items", items);
+        setData('items', items);
     };
 
     const submit = (e) => {
         e.preventDefault();
         if (!data.purchase_order_id) {
-            toast.error("Pilih purchase order terlebih dahulu.");
+            toast.error('Pilih purchase order terlebih dahulu.');
             return;
         }
         const validItems = data.items.filter((item) => item.qty_received > 0);
         if (validItems.length === 0) {
-            toast.error("Terima minimal satu item.");
+            toast.error('Terima minimal satu item.');
             return;
         }
-        setData("items", validItems);
-        post(route("goods-receivings.store"), {
-            onSuccess: () => toast.success("Penerimaan barang berhasil dicatat"),
-            onError: () => toast.error("Gagal mencatat penerimaan"),
+        setData('items', validItems);
+        post(route('goods-receivings.store'), {
+            onSuccess: () => toast.success('Penerimaan barang berhasil dicatat'),
+            onError: () => toast.error('Gagal mencatat penerimaan'),
             preserveScroll: true,
         });
     };
@@ -81,30 +78,28 @@ export default function Create({ orders }) {
     return (
         <>
             <Head title="Terima Barang" />
-            <div className="mb-6">
-                <Link
-                    href={route("goods-receivings.index")}
-                    className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
-                >
-                    <IconArrowLeft size={16} />
-                    Kembali ke daftar penerimaan
-                </Link>
-                <PageHeader title="Terima Barang" />
-            </div>
+            <Link
+                href={route('goods-receivings.index')}
+                className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
+            >
+                <IconArrowLeft size={16} />
+                Kembali ke daftar penerimaan
+            </Link>
+            <PageHeader title="Terima Barang" />
 
             <form onSubmit={submit} className="max-w-4xl">
                 <div className="space-y-4">
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Pilih Purchase Order</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Pilih Purchase Order
+                        </h2>
                         <Field label="Purchase Order" error={errors.purchase_order_id}>
-                            <Select
-                                value={selectedPoId}
-                                onChange={(e) => selectPO(e.target.value)}
-                            >
+                            <Select value={selectedPoId} onChange={(e) => selectPO(e.target.value)}>
                                 <option value="">Pilih PO yang sudah dipesan...</option>
                                 {orders.map((order) => (
                                     <option key={order.id} value={order.id}>
-                                        {order.document_number} - {order.supplier?.name || "Tanpa Supplier"}
+                                        {order.document_number} -{' '}
+                                        {order.supplier?.name || 'Tanpa Supplier'}
                                     </option>
                                 ))}
                             </Select>
@@ -116,7 +111,7 @@ export default function Create({ orders }) {
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Item Diterima
                             </h2>
-                            <Table className="mt-4">
+                            <Table density="sm" className="mt-4">
                                 <Table.Thead>
                                     <Table.Tr>
                                         <Table.Th>Produk</Table.Th>
@@ -131,12 +126,23 @@ export default function Create({ orders }) {
                                     {data.items.map((item, index) => (
                                         <Table.Tr key={item.purchase_order_item_id}>
                                             <Table.Td>
-                                                <p className="font-medium text-slate-800 dark:text-slate-200">{item.product_title}</p>
-                                                <p className="text-xs text-slate-500">{item.product_sku}</p>
+                                                <p className="font-medium text-slate-800 dark:text-slate-200">
+                                                    {item.product_title}
+                                                </p>
+                                                <p className="text-xs text-slate-500">
+                                                    {item.product_sku}
+                                                </p>
                                             </Table.Td>
                                             <Table.Td align="right">{item.qty_ordered}</Table.Td>
-                                            <Table.Td align="right" className="text-slate-500">{item.qty_received_already}</Table.Td>
-                                            <Table.Td align="right" className="font-semibold text-warning-600">{item.outstanding}</Table.Td>
+                                            <Table.Td align="right" className="text-slate-500">
+                                                {item.qty_received_already}
+                                            </Table.Td>
+                                            <Table.Td
+                                                align="right"
+                                                className="font-semibold text-warning-600"
+                                            >
+                                                {item.outstanding}
+                                            </Table.Td>
                                             <Table.Td align="right">
                                                 <Input
                                                     type="number"
@@ -144,22 +150,27 @@ export default function Create({ orders }) {
                                                     max={item.outstanding}
                                                     aria-label={`Qty diterima ${item.product_title}`}
                                                     value={item.qty_received}
-                                                    onChange={(e) => updateItem(index, e.target.value)}
-                                                    className="h-10 w-24 text-right"
+                                                    onChange={(e) =>
+                                                        updateItem(index, e.target.value)
+                                                    }
+                                                    className="w-24 text-right"
                                                 />
                                             </Table.Td>
                                             <Table.Td align="right">
                                                 <Input
                                                     type="text"
-                                                    value={item.notes || ""}
+                                                    value={item.notes || ''}
                                                     onChange={(e) => {
                                                         const items = [...data.items];
-                                                        items[index] = { ...items[index], notes: e.target.value };
-                                                        setData("items", items);
+                                                        items[index] = {
+                                                            ...items[index],
+                                                            notes: e.target.value,
+                                                        };
+                                                        setData('items', items);
                                                     }}
                                                     aria-label={`Catatan ${item.product_title}`}
                                                     placeholder="-"
-                                                    className="h-10 w-32"
+                                                    className="w-32"
                                                 />
                                             </Table.Td>
                                         </Table.Tr>
@@ -171,11 +182,13 @@ export default function Create({ orders }) {
 
                     {selectedOrder && data.items.length > 0 && (
                         <Card>
-                            <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Catatan Penerimaan</h2>
+                            <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                                Catatan Penerimaan
+                            </h2>
                             <Field label="Catatan Penerimaan">
                                 <Textarea
                                     value={data.notes}
-                                    onChange={(e) => setData("notes", e.target.value)}
+                                    onChange={(e) => setData('notes', e.target.value)}
                                     rows={3}
                                     placeholder="Catatan penerimaan barang (opsional)"
                                 />
@@ -184,20 +197,13 @@ export default function Create({ orders }) {
                     )}
 
                     <div className="flex justify-end gap-3">
-                        <Link
-                            href={route("goods-receivings.index")}
-                            className={buttonStyles({ variant: "secondary" })}
-                        >
+                        <Button as={Link} href={route('goods-receivings.index')}>
                             Batal
-                        </Link>
+                        </Button>
                         {selectedOrder && data.items.length > 0 && (
-                            <Button
-                                type="submit"
-                                loading={processing}
-                                disabled={processing}
-                            >
+                            <Button type="submit" loading={processing} disabled={processing}>
                                 <IconTruckDelivery size={18} />
-                                {processing ? "Menyimpan..." : "Konfirmasi Penerimaan"}
+                                {processing ? 'Menyimpan...' : 'Konfirmasi Penerimaan'}
                             </Button>
                         )}
                     </div>

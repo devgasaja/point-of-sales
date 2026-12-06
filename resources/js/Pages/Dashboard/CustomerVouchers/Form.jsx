@@ -1,84 +1,58 @@
-import { Head, Link, useForm } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import FormButton, { buttonStyles } from "@/Components/UI/Button";
-import Checkbox from "@/Components/UI/Checkbox";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import DateTimeInput from "@/Components/UI/DateTimeInput";
-import Select from "@/Components/UI/Select";
-import Textarea from "@/Components/UI/Textarea";
-import PageHeader from "@/Components/UI/PageHeader";
-import {
-    IconArrowLeft,
-    IconCreditCard,
-    IconDeviceFloppy,
-} from "@tabler/icons-react";
-import { useTranslation } from "react-i18next";
+﻿import { Head, Link, useForm } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button from '@/Components/UI/Button';
+import Checkbox from '@/Components/UI/Checkbox';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import DateTimeInput from '@/Components/UI/DateTimeInput';
+import Select from '@/Components/UI/Select';
+import Textarea from '@/Components/UI/Textarea';
+import PageHeader from '@/Components/UI/PageHeader';
+import { IconArrowLeft, IconCreditCard, IconDeviceFloppy } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 
-export default function Form({ mode = "create", voucher = null, customers = [] }) {
+export default function Form({ mode = 'create', voucher = null, customers = [] }) {
     const { t } = useTranslation();
-    const isEdit = mode === "edit";
+    const isEdit = mode === 'edit';
     const { data, setData, post, put, processing, errors } = useForm({
-        customer_id: voucher?.customer_id ? String(voucher.customer_id) : "",
-        code: voucher?.code ?? "",
-        name: voucher?.name ?? "",
-        discount_type: voucher?.discount_type ?? "fixed_amount",
-        discount_value: voucher?.discount_value
-            ? String(voucher.discount_value)
-            : "",
-        minimum_order: voucher?.minimum_order
-            ? String(voucher.minimum_order)
-            : "0",
+        customer_id: voucher?.customer_id ? String(voucher.customer_id) : '',
+        code: voucher?.code ?? '',
+        name: voucher?.name ?? '',
+        discount_type: voucher?.discount_type ?? 'fixed_amount',
+        discount_value: voucher?.discount_value ? String(voucher.discount_value) : '',
+        minimum_order: voucher?.minimum_order ? String(voucher.minimum_order) : '0',
         is_active: Boolean(voucher?.is_active ?? true),
-        starts_at: voucher?.starts_at
-            ? new Date(voucher.starts_at).toISOString().slice(0, 16)
-            : "",
+        starts_at: voucher?.starts_at ? new Date(voucher.starts_at).toISOString().slice(0, 16) : '',
         expires_at: voucher?.expires_at
             ? new Date(voucher.expires_at).toISOString().slice(0, 16)
-            : "",
-        notes: voucher?.notes ?? "",
+            : '',
+        notes: voucher?.notes ?? '',
     });
 
     const submit = (event) => {
         event.preventDefault();
 
         if (isEdit) {
-            put(route("customer-vouchers.update", voucher.id));
+            put(route('customer-vouchers.update', voucher.id));
             return;
         }
 
-        post(route("customer-vouchers.store"));
+        post(route('customer-vouchers.store'));
     };
 
     return (
         <>
-            <Head
-                title={
-                    isEdit ? "Edit Voucher Customer" : "Buat Voucher Customer"
-                }
-            />
+            <Head title={isEdit ? 'Edit Voucher Customer' : 'Buat Voucher Customer'} />
 
             <div className="w-full">
-                <div className="mb-6">
-                    <Link
-                        href={route("customer-vouchers.index")}
-                        className={buttonStyles({
-                            variant: "ghost",
-                            className: "mb-3 px-0",
-                        })}
-                    >
-                        <IconArrowLeft size={18} />
-                        Kembali ke voucher customer
-                    </Link>
-                    <PageHeader
-                        title={
-                            isEdit
-                                ? "Edit Voucher Customer"
-                                : "Buat Voucher Customer"
-                        }
-                        description="Distribusikan voucher promosi untuk pelanggan tertentu."
-                    />
-                </div>
+                <Button as={Link} href={route('customer-vouchers.index')}>
+                    <IconArrowLeft size={18} />
+                    Kembali ke voucher customer
+                </Button>
+                <PageHeader
+                    title={isEdit ? 'Edit Voucher Customer' : 'Buat Voucher Customer'}
+                    description="Distribusikan voucher promosi untuk pelanggan tertentu."
+                />
 
                 <form onSubmit={submit} className="space-y-4">
                     <Card>
@@ -104,17 +78,15 @@ export default function Form({ mode = "create", voucher = null, customers = [] }
                             >
                                 <Select
                                     value={data.customer_id}
-                                    onChange={(event) =>
-                                        setData("customer_id", event.target.value)
-                                    }
+                                    onChange={(event) => setData('customer_id', event.target.value)}
                                 >
                                     <option value="">Pilih pelanggan</option>
                                     {customers.map((customer) => (
                                         <option key={customer.id} value={customer.id}>
-                                            {customer.name} | {customer.no_telp || "-"} |{" "}
+                                            {customer.name} | {customer.no_telp || '-'} |{' '}
                                             {customer.is_loyalty_member
                                                 ? `${customer.loyalty_tier} / ${customer.loyalty_points} poin`
-                                                : "non-member"}
+                                                : 'non-member'}
                                         </option>
                                     ))}
                                 </Select>
@@ -125,10 +97,7 @@ export default function Form({ mode = "create", voucher = null, customers = [] }
                                     type="text"
                                     value={data.code}
                                     onChange={(event) =>
-                                        setData(
-                                            "code",
-                                            event.target.value.toUpperCase()
-                                        )
+                                        setData('code', event.target.value.toUpperCase())
                                     }
                                     placeholder="Kosongkan untuk generate otomatis"
                                 />
@@ -138,9 +107,7 @@ export default function Form({ mode = "create", voucher = null, customers = [] }
                                 <Input
                                     type="text"
                                     value={data.name}
-                                    onChange={(event) =>
-                                        setData("name", event.target.value)
-                                    }
+                                    onChange={(event) => setData('name', event.target.value)}
                                     placeholder="Contoh: Voucher Member Mei"
                                 />
                             </Field>
@@ -157,7 +124,7 @@ export default function Form({ mode = "create", voucher = null, customers = [] }
                                 <Select
                                     value={data.discount_type}
                                     onChange={(event) =>
-                                        setData("discount_type", event.target.value)
+                                        setData('discount_type', event.target.value)
                                     }
                                 >
                                     <option value="fixed_amount">Potongan Nominal</option>
@@ -172,7 +139,7 @@ export default function Form({ mode = "create", voucher = null, customers = [] }
                                     step="0.01"
                                     value={data.discount_value}
                                     onChange={(event) =>
-                                        setData("discount_value", event.target.value)
+                                        setData('discount_value', event.target.value)
                                     }
                                 />
                             </Field>
@@ -183,7 +150,7 @@ export default function Form({ mode = "create", voucher = null, customers = [] }
                                     min="0"
                                     value={data.minimum_order}
                                     onChange={(event) =>
-                                        setData("minimum_order", event.target.value)
+                                        setData('minimum_order', event.target.value)
                                     }
                                 />
                             </Field>
@@ -191,61 +158,42 @@ export default function Form({ mode = "create", voucher = null, customers = [] }
                             <Field label="Voucher aktif">
                                 <Checkbox
                                     checked={data.is_active}
-                                    onChange={(event) =>
-                                        setData("is_active", event.target.checked)
-                                    }
+                                    onChange={(event) => setData('is_active', event.target.checked)}
                                 />
                             </Field>
 
                             <Field label="Mulai Berlaku" error={errors.starts_at}>
                                 <DateTimeInput
-                                    
                                     value={data.starts_at}
-                                    onChange={(event) =>
-                                        setData("starts_at", event.target.value)
-                                    }
+                                    onChange={(event) => setData('starts_at', event.target.value)}
                                 />
                             </Field>
 
                             <Field label="Berakhir Pada" error={errors.expires_at}>
                                 <DateTimeInput
-                                    
                                     value={data.expires_at}
-                                    onChange={(event) =>
-                                        setData("expires_at", event.target.value)
-                                    }
+                                    onChange={(event) => setData('expires_at', event.target.value)}
                                 />
                             </Field>
 
-                            <Field
-                                label="Catatan"
-                                error={errors.notes}
-                                className="md:col-span-2"
-                            >
+                            <Field label="Catatan" error={errors.notes} className="md:col-span-2">
                                 <Textarea
                                     rows="4"
                                     value={data.notes}
-                                    onChange={(event) =>
-                                        setData("notes", event.target.value)
-                                    }
+                                    onChange={(event) => setData('notes', event.target.value)}
                                 />
                             </Field>
                         </div>
                     </Card>
 
                     <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
-                        <Link
-                            href={route("customer-vouchers.index")}
-                            className={buttonStyles({ variant: "secondary" })}
-                        >
-                            {t("common.buttons.cancel")}
-                        </Link>
-                        <FormButton type="submit" disabled={processing}>
+                        <Button as={Link} href={route('customer-vouchers.index')}>
+                            {t('common.buttons.cancel')}
+                        </Button>
+                        <Button type="submit" disabled={processing}>
                             <IconDeviceFloppy size={18} />
-                            {processing
-                                ? t("common.buttons.saving")
-                                : t("common.buttons.save")}
-                        </FormButton>
+                            {processing ? t('common.buttons.saving') : t('common.buttons.save')}
+                        </Button>
                     </div>
                 </form>
             </div>

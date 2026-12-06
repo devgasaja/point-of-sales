@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
-import { Head, router, useForm, usePage } from "@inertiajs/react";
-import toast from "react-hot-toast";
+import { useEffect, useMemo, useState } from 'react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
+import toast from 'react-hot-toast';
 import {
     IconAlertTriangle,
     IconDeviceFloppy,
@@ -9,19 +9,20 @@ import {
     IconSearch,
     IconToolsKitchen2,
     IconTrash,
-} from "@tabler/icons-react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import Card from "@/Components/UI/Card";
-import PageHeader from "@/Components/UI/PageHeader";
-import Button, { IconButton } from "@/Components/UI/Button";
-import Checkbox from "@/Components/UI/Checkbox";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import Modal from "@/Components/UI/Modal";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Select from "@/Components/UI/Select";
-import Table from "@/Components/UI/Table";
-import { useTranslation } from "react-i18next";
+} from '@tabler/icons-react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import Card from '@/Components/UI/Card';
+import FormActions from '@/Components/UI/FormActions';
+import PageHeader from '@/Components/UI/PageHeader';
+import Button, { IconButton } from '@/Components/UI/Button';
+import Checkbox from '@/Components/UI/Checkbox';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import Modal from '@/Components/UI/Modal';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Select from '@/Components/UI/Select';
+import Table from '@/Components/UI/Table';
+import { useTranslation } from 'react-i18next';
 
 function Checklist({ items, selected, onToggle, emptyLabel }) {
     if (items.length === 0) {
@@ -31,7 +32,10 @@ function Checklist({ items, selected, onToggle, emptyLabel }) {
     return (
         <div className="max-h-44 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 dark:border-slate-700">
             {items.map((item) => (
-                <label key={item.id} className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">
+                <label
+                    key={item.id}
+                    className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-sm hover:bg-slate-50 dark:hover:bg-slate-800"
+                >
                     <Checkbox
                         checked={selected.includes(item.id)}
                         onChange={() => onToggle(item.id)}
@@ -44,8 +48,8 @@ function Checklist({ items, selected, onToggle, emptyLabel }) {
 }
 
 const emptyForm = (outletId) => ({
-    outlet_id: outletId ?? "",
-    name: "",
+    outlet_id: outletId ?? '',
+    name: '',
     sort_order: 0,
     is_active: true,
     category_ids: [],
@@ -68,7 +72,7 @@ export default function Index({
     const [modalOpen, setModalOpen] = useState(false);
     const [editing, setEditing] = useState(null);
     const [confirmingStation, setConfirmingStation] = useState(null);
-    const [productSearch, setProductSearch] = useState("");
+    const [productSearch, setProductSearch] = useState('');
     const defaultOutletId = filters?.outlet_id ?? outlets[0]?.id ?? null;
 
     const form = useForm(emptyForm(defaultOutletId));
@@ -105,14 +109,14 @@ export default function Index({
         setEditing(null);
         form.setData(emptyForm(defaultOutletId));
         form.clearErrors();
-        setProductSearch("");
+        setProductSearch('');
         setModalOpen(true);
     };
 
     const openEdit = (station) => {
         setEditing(station);
         form.setData({
-            outlet_id: station.outlet_id ?? "",
+            outlet_id: station.outlet_id ?? '',
             name: station.name,
             sort_order: station.sort_order ?? 0,
             is_active: Boolean(station.is_active),
@@ -121,7 +125,7 @@ export default function Index({
             product_ids: station.product_ids ?? [],
         });
         form.clearErrors();
-        setProductSearch("");
+        setProductSearch('');
         setModalOpen(true);
     };
 
@@ -155,11 +159,11 @@ export default function Index({
         };
 
         if (editing) {
-            form.patch(route("kitchen.stations.update", editing.id), options);
+            form.patch(route('kitchen.stations.update', editing.id), options);
             return;
         }
 
-        form.post(route("kitchen.stations.store"), options);
+        form.post(route('kitchen.stations.store'), options);
     };
 
     const destroy = () => {
@@ -167,7 +171,7 @@ export default function Index({
             return;
         }
 
-        router.delete(route("kitchen.stations.destroy", confirmingStation.id), {
+        router.delete(route('kitchen.stations.destroy', confirmingStation.id), {
             preserveScroll: true,
             onFinish: () => setConfirmingStation(null),
         });
@@ -175,7 +179,7 @@ export default function Index({
 
     const changeOutlet = (event) => {
         router.get(
-            route("kitchen.stations.index"),
+            route('kitchen.stations.index'),
             event.target.value ? { outlet_id: event.target.value } : {},
             { preserveState: true, preserveScroll: true },
         );
@@ -183,7 +187,7 @@ export default function Index({
 
     const toggleKitchen = () => {
         router.post(
-            route("kitchen.settings"),
+            route('kitchen.settings'),
             { enabled: !kitchenEnabled },
             { preserveScroll: true },
         );
@@ -193,7 +197,7 @@ export default function Index({
         <DashboardLayout>
             <Head title="Station Dapur" />
 
-            <div className="space-y-5">
+            <div className="space-y-4">
                 <PageHeader
                     title="Station Dapur"
                     description="Petakan kategori dan produk ke station, lalu tugaskan pengguna dapur."
@@ -204,11 +208,11 @@ export default function Index({
                                 onClick={toggleKitchen}
                                 className={`font-semibold ${
                                     kitchenEnabled
-                                        ? "border-success-300 bg-success-50 text-success-800 dark:border-success-800 dark:bg-success-950/40 dark:text-success-300"
-                                        : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                        ? 'border-success-300 bg-success-50 text-success-800 dark:border-success-800 dark:bg-success-950/40 dark:text-success-300'
+                                        : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                                 }`}
                             >
-                                Kitchen display: {kitchenEnabled ? "Aktif" : "Nonaktif"}
+                                Kitchen display: {kitchenEnabled ? 'Aktif' : 'Nonaktif'}
                             </Button>
                             <Button onClick={openCreate}>
                                 <IconPlus size={16} strokeWidth={2} />
@@ -221,7 +225,7 @@ export default function Index({
                 <Card className="flex flex-wrap items-end gap-3">
                     <Field label="Outlet" className="w-64">
                         <Select
-                            value={defaultOutletId ?? ""}
+                            value={defaultOutletId ?? ''}
                             onChange={changeOutlet}
                             fullWidth={false}
                             className="block w-64"
@@ -239,16 +243,21 @@ export default function Index({
                 {unmappedCategories.length > 0 ? (
                     <div className="rounded-xl border border-warning-200 bg-warning-50 p-4 dark:border-warning-900 dark:bg-warning-950/30">
                         <div className="flex items-start gap-2">
-                            <IconAlertTriangle size={18} strokeWidth={1.8} className="mt-0.5 text-warning-700 dark:text-warning-400" />
+                            <IconAlertTriangle
+                                size={18}
+                                strokeWidth={1.8}
+                                className="mt-0.5 text-warning-700 dark:text-warning-400"
+                            />
                             <div>
                                 <p className="text-sm font-semibold text-warning-900 dark:text-warning-200">
                                     Kategori belum dipetakan di outlet ini
                                 </p>
                                 <p className="mt-1 text-sm text-warning-800 dark:text-warning-300">
-                                    {unmappedCategories.map((category) => category.name).join(", ")}
+                                    {unmappedCategories.map((category) => category.name).join(', ')}
                                 </p>
                                 <p className="mt-1 text-xs text-warning-700 dark:text-warning-400">
-                                    Produk aktif pada kategori ini tidak akan muncul di KDS sampai dipetakan.
+                                    Produk aktif pada kategori ini tidak akan muncul di KDS sampai
+                                    dipetakan.
                                 </p>
                             </div>
                         </div>
@@ -258,76 +267,96 @@ export default function Index({
                 <Table.Card>
                     <Table>
                         <Table.Thead>
-                        <Table.Tr>
-                            <Table.Th>Station</Table.Th>
-                            <Table.Th>Kategori</Table.Th>
-                            <Table.Th>Pengguna</Table.Th>
-                            <Table.Th>Override produk</Table.Th>
-                            <Table.Th>Status</Table.Th>
-                            <Table.Th className="text-right">Aksi</Table.Th>
-                        </Table.Tr>
-                    </Table.Thead>
-                    <Table.Tbody>
-                        {stations.length === 0 ? (
-                            <Table.Empty colSpan={6} message="Belum ada station untuk outlet ini." />
-                        ) : (
-                            stations.map((station) => (
-                                <Table.Tr key={station.id}>
-                                    <Table.Td>
-                                        <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
-                                            <IconToolsKitchen2 size={16} strokeWidth={1.8} className="text-primary-600" />
-                                            {station.name}
-                                        </div>
-                                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Urutan {station.sort_order}</p>
-                                    </Table.Td>
-                                    <Table.Td className="text-slate-700 dark:text-slate-300">{station.category_ids?.length ?? 0}</Table.Td>
-                                    <Table.Td className="text-slate-700 dark:text-slate-300">{station.user_ids?.length ?? 0}</Table.Td>
-                                    <Table.Td className="text-slate-700 dark:text-slate-300">{station.product_ids?.length ?? 0}</Table.Td>
-                                    <Table.Td>
-                                        <span
-                                            className={`rounded-full px-2 py-1 text-xs font-semibold ${
-                                                station.is_active
-                                                    ? "bg-success-50 text-success-700 dark:bg-success-950/30 dark:text-success-400"
-                                                    : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-                                            }`}
-                                        >
-                                            {station.is_active ? "Aktif" : "Nonaktif"}
-                                        </span>
-                                    </Table.Td>
-                                    <Table.Td>
-                                        <div className="flex justify-end gap-2">
-                                            <IconButton
-                                                label={`Ubah ${station.name}`}
-                                                variant="secondary"
-                                                onClick={() => openEdit(station)}
+                            <Table.Tr>
+                                <Table.Th>Station</Table.Th>
+                                <Table.Th>Kategori</Table.Th>
+                                <Table.Th>Pengguna</Table.Th>
+                                <Table.Th>Override produk</Table.Th>
+                                <Table.Th>Status</Table.Th>
+                                <Table.Th className="text-right">Aksi</Table.Th>
+                            </Table.Tr>
+                        </Table.Thead>
+                        <Table.Tbody>
+                            {stations.length === 0 ? (
+                                <Table.Empty
+                                    colSpan={6}
+                                    message="Belum ada station untuk outlet ini."
+                                />
+                            ) : (
+                                stations.map((station) => (
+                                    <Table.Tr key={station.id}>
+                                        <Table.Td>
+                                            <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+                                                <IconToolsKitchen2
+                                                    size={16}
+                                                    strokeWidth={1.8}
+                                                    className="text-primary-600"
+                                                />
+                                                {station.name}
+                                            </div>
+                                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                                Urutan {station.sort_order}
+                                            </p>
+                                        </Table.Td>
+                                        <Table.Td className="text-slate-700 dark:text-slate-300">
+                                            {station.category_ids?.length ?? 0}
+                                        </Table.Td>
+                                        <Table.Td className="text-slate-700 dark:text-slate-300">
+                                            {station.user_ids?.length ?? 0}
+                                        </Table.Td>
+                                        <Table.Td className="text-slate-700 dark:text-slate-300">
+                                            {station.product_ids?.length ?? 0}
+                                        </Table.Td>
+                                        <Table.Td>
+                                            <span
+                                                className={`rounded-full px-2 py-1 text-xs font-semibold ${
+                                                    station.is_active
+                                                        ? 'bg-success-50 text-success-700 dark:bg-success-950/30 dark:text-success-400'
+                                                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                                                }`}
                                             >
-                                                <IconPencil size={16} strokeWidth={1.8} />
-                                            </IconButton>
-                                            <IconButton
-                                                label={`Hapus ${station.name}`}
-                                                variant="secondary"
-                                                onClick={() => setConfirmingStation(station)}
-                                                className="border-danger-200 text-danger-600 hover:bg-danger-50"
-                                            >
-                                                <IconTrash size={16} strokeWidth={1.8} />
-                                            </IconButton>
-                                        </div>
-                                    </Table.Td>
-                                </Table.Tr>
-                            ))
-                        )}
-                    </Table.Tbody>
+                                                {station.is_active ? 'Aktif' : 'Nonaktif'}
+                                            </span>
+                                        </Table.Td>
+                                        <Table.Td>
+                                            <div className="flex justify-end gap-2">
+                                                <IconButton
+                                                    label={`Ubah ${station.name}`}
+                                                    variant="secondary"
+                                                    onClick={() => openEdit(station)}
+                                                >
+                                                    <IconPencil size={16} strokeWidth={1.8} />
+                                                </IconButton>
+                                                <IconButton
+                                                    label={`Hapus ${station.name}`}
+                                                    variant="secondary"
+                                                    onClick={() => setConfirmingStation(station)}
+                                                    className="border-danger-200 text-danger-600 hover:bg-danger-50"
+                                                >
+                                                    <IconTrash size={16} strokeWidth={1.8} />
+                                                </IconButton>
+                                            </div>
+                                        </Table.Td>
+                                    </Table.Tr>
+                                ))
+                            )}
+                        </Table.Tbody>
                     </Table>
                 </Table.Card>
             </div>
 
-            <Modal open={modalOpen} onClose={closeModal} title={editing ? "Ubah station" : "Tambah station"} size="2xl">
+            <Modal
+                open={modalOpen}
+                onClose={closeModal}
+                title={editing ? 'Ubah station' : 'Tambah station'}
+                size="2xl"
+            >
                 <form onSubmit={submit} className="space-y-4">
                     <div className="grid gap-4 md:grid-cols-2">
                         <Field label="Outlet" error={form.errors.outlet_id}>
                             <Select
-                                value={form.data.outlet_id ?? ""}
-                                onChange={(event) => form.setData("outlet_id", event.target.value)}
+                                value={form.data.outlet_id ?? ''}
+                                onChange={(event) => form.setData('outlet_id', event.target.value)}
                             >
                                 <option value="">Tanpa outlet (legacy)</option>
                                 {outlets.map((outlet) => (
@@ -342,7 +371,7 @@ export default function Index({
                             <Input
                                 type="text"
                                 value={form.data.name}
-                                onChange={(event) => form.setData("name", event.target.value)}
+                                onChange={(event) => form.setData('name', event.target.value)}
                                 placeholder="Hot Kitchen"
                             />
                         </Field>
@@ -351,14 +380,16 @@ export default function Index({
                             <Input
                                 type="number"
                                 value={form.data.sort_order}
-                                onChange={(event) => form.setData("sort_order", event.target.value)}
+                                onChange={(event) => form.setData('sort_order', event.target.value)}
                             />
                         </Field>
 
                         <label className="flex items-center gap-2 pt-7 text-sm text-slate-700">
                             <Checkbox
                                 checked={Boolean(form.data.is_active)}
-                                onChange={(event) => form.setData("is_active", event.target.checked)}
+                                onChange={(event) =>
+                                    form.setData('is_active', event.target.checked)
+                                }
                             />
                             Station aktif
                         </label>
@@ -366,28 +397,36 @@ export default function Index({
 
                     <div className="grid gap-4 md:grid-cols-2">
                         <div>
-                            <p className="mb-1 text-sm font-medium text-slate-700">Mapping kategori</p>
+                            <p className="mb-1 text-sm font-medium text-slate-700">
+                                Mapping kategori
+                            </p>
                             <Checklist
                                 items={categoryItems}
                                 selected={form.data.category_ids ?? []}
-                                onToggle={(id) => toggleArray("category_ids", id)}
+                                onToggle={(id) => toggleArray('category_ids', id)}
                                 emptyLabel="Belum ada kategori."
                             />
                             {form.errors.category_ids ? (
-                                <p className="mt-1 text-xs text-danger-600">{form.errors.category_ids}</p>
+                                <p className="mt-1 text-xs text-danger-600">
+                                    {form.errors.category_ids}
+                                </p>
                             ) : null}
                         </div>
 
                         <div>
-                            <p className="mb-1 text-sm font-medium text-slate-700">Pengguna dapur</p>
+                            <p className="mb-1 text-sm font-medium text-slate-700">
+                                Pengguna dapur
+                            </p>
                             <Checklist
                                 items={userItems}
                                 selected={form.data.user_ids ?? []}
-                                onToggle={(id) => toggleArray("user_ids", id)}
+                                onToggle={(id) => toggleArray('user_ids', id)}
                                 emptyLabel="Belum ada pengguna dengan akses dapur."
                             />
                             {form.errors.user_ids ? (
-                                <p className="mt-1 text-xs text-danger-600">{form.errors.user_ids}</p>
+                                <p className="mt-1 text-xs text-danger-600">
+                                    {form.errors.user_ids}
+                                </p>
                             ) : null}
                         </div>
                     </div>
@@ -414,26 +453,29 @@ export default function Index({
                         <Checklist
                             items={productItems}
                             selected={form.data.product_ids ?? []}
-                            onToggle={(id) => toggleArray("product_ids", id)}
+                            onToggle={(id) => toggleArray('product_ids', id)}
                             emptyLabel="Tidak ada produk yang cocok."
                         />
                         {form.errors.product_ids ? (
-                            <p className="mt-1 text-xs text-danger-600">{form.errors.product_ids}</p>
+                            <p className="mt-1 text-xs text-danger-600">
+                                {form.errors.product_ids}
+                            </p>
                         ) : null}
                         <p className="mt-1 text-xs text-slate-500">
-                            Override produk menang atas mapping kategori. Maksimal 100 produk ditampilkan; gunakan pencarian.
+                            Override produk menang atas mapping kategori. Maksimal 100 produk
+                            ditampilkan; gunakan pencarian.
                         </p>
                     </div>
 
-                    <div className="flex justify-end gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+                    <FormActions>
                         <Button variant="secondary" onClick={closeModal}>
-                            {t("common.buttons.cancel")}
+                            {t('common.buttons.cancel')}
                         </Button>
                         <Button type="submit" loading={form.processing}>
                             <IconDeviceFloppy size={16} strokeWidth={1.8} />
-                            {t("common.buttons.save")}
+                            {t('common.buttons.save')}
                         </Button>
-                    </div>
+                    </FormActions>
                 </form>
             </Modal>
 

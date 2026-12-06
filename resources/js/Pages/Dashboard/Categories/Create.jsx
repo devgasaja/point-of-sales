@@ -1,28 +1,25 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, useForm, usePage, Link } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import Textarea from "@/Components/UI/Textarea";
-import PageHeader from "@/Components/UI/PageHeader";
-import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
-import {
-    IconDeviceFloppy,
-    IconArrowLeft,
-    IconPhoto,
-} from "@tabler/icons-react";
+﻿import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, useForm, usePage, Link } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import FormActions from '@/Components/UI/FormActions';
+import Button from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import Textarea from '@/Components/UI/Textarea';
+import PageHeader from '@/Components/UI/PageHeader';
+import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
+import { IconDeviceFloppy, IconArrowLeft, IconPhoto } from '@tabler/icons-react';
 
 export default function Create() {
     const { errors } = usePage().props;
     const { t } = useTranslation();
 
     const { data, setData, post, processing } = useForm({
-        name: "",
-        description: "",
-        image: "",
+        name: '',
+        description: '',
+        image: '',
     });
 
     const [imagePreview, setImagePreview] = useState(null);
@@ -30,16 +27,16 @@ export default function Create() {
     const handleImageChange = (e) => {
         const file = e.target.files[0];
         if (file) {
-            setData("image", file);
+            setData('image', file);
             setImagePreview(URL.createObjectURL(file));
         }
     };
 
     const submit = (e) => {
         e.preventDefault();
-        post(route("categories.store"), {
-            onSuccess: () => toast.success("Kategori berhasil ditambahkan"),
-            onError: () => toast.error("Gagal menyimpan kategori"),
+        post(route('categories.store'), {
+            onSuccess: () => toast.success('Kategori berhasil ditambahkan'),
+            onError: () => toast.error('Gagal menyimpan kategori'),
         });
     };
 
@@ -47,16 +44,14 @@ export default function Create() {
         <>
             <Head title="Tambah Kategori" />
 
-            <div className="mb-6">
-                <Link
-                    href={route("categories.index")}
-                    className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600 mb-3"
-                >
-                    <IconArrowLeft size={16} />
-                    Kembali ke Kategori
-                </Link>
-                <PageHeader title="Tambah Kategori Baru" />
-            </div>
+            <Link
+                href={route('categories.index')}
+                className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600 mb-3"
+            >
+                <IconArrowLeft size={16} />
+                Kembali ke Kategori
+            </Link>
+            <PageHeader title="Tambah Kategori Baru" />
 
             <form onSubmit={submit}>
                 <div className="max-w-2xl">
@@ -75,10 +70,7 @@ export default function Create() {
                                             className="w-full h-full object-cover"
                                         />
                                     ) : (
-                                        <IconPhoto
-                                            size={32}
-                                            className="text-slate-400"
-                                        />
+                                        <IconPhoto size={32} className="text-slate-400" />
                                     )}
                                 </div>
                                 <Field label="Upload Gambar" error={errors.image}>
@@ -95,24 +87,14 @@ export default function Create() {
                                     <Input
                                         type="text"
                                         placeholder="Masukkan nama"
-                                        onChange={(e) =>
-                                            setData("name", e.target.value)
-                                        }
+                                        onChange={(e) => setData('name', e.target.value)}
                                         value={data.name}
                                     />
                                 </Field>
-                                <Field
-                                    label="Deskripsi (opsional)"
-                                    error={errors.description}
-                                >
+                                <Field label="Deskripsi (opsional)" error={errors.description}>
                                     <Textarea
                                         placeholder="Deskripsi kategori"
-                                        onChange={(e) =>
-                                            setData(
-                                                "description",
-                                                e.target.value
-                                            )
-                                        }
+                                        onChange={(e) => setData('description', e.target.value)}
                                         value={data.description}
                                         rows={4}
                                     />
@@ -120,22 +102,15 @@ export default function Create() {
                             </div>
                         </div>
 
-                        <div className="flex justify-end gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
-                            <Link
-                                href={route("categories.index")}
-                                className={buttonStyles({ variant: "secondary" })}
-                            >
-                                {t("common.buttons.cancel")}
-                            </Link>
-                            <Button
-                                type="submit"
-                                disabled={processing}
-                                loading={processing}
-                            >
-                                <IconDeviceFloppy size={18} />
-                                {processing ? t("common.buttons.saving") : t("common.buttons.save")}
+                        <FormActions className="mt-6">
+                            <Button as={Link} href={route('categories.index')}>
+                                {t('common.buttons.cancel')}
                             </Button>
-                        </div>
+                            <Button type="submit" disabled={processing} loading={processing}>
+                                <IconDeviceFloppy size={18} />
+                                {processing ? t('common.buttons.saving') : t('common.buttons.save')}
+                            </Button>
+                        </FormActions>
                     </Card>
                 </div>
             </form>

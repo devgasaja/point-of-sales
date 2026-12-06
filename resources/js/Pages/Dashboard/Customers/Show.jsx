@@ -1,9 +1,9 @@
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, useForm } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import Checkbox from "@/Components/UI/Checkbox";
-import PageHeader from "@/Components/UI/PageHeader";
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, useForm } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button, { buttonStyles } from '@/Components/UI/Button';
+import Checkbox from '@/Components/UI/Checkbox';
+import PageHeader from '@/Components/UI/PageHeader';
 import {
     IconArrowLeft,
     IconCoins,
@@ -12,9 +12,9 @@ import {
     IconGift,
     IconReceipt,
     IconTags,
-} from "@tabler/icons-react";
-import { formatCurrency, formatDate, formatDateTime } from "@/Utils/format";
-import { useTranslation } from "react-i18next";
+} from '@tabler/icons-react';
+import { formatCurrency, formatDate, formatDateTime } from '@/Utils/format';
+import { useTranslation } from 'react-i18next';
 
 export default function Show({
     customer,
@@ -39,7 +39,7 @@ export default function Show({
 
     const submitSegments = (event) => {
         event.preventDefault();
-        segmentForm.put(route("customers.segments.sync", customer.id), {
+        segmentForm.put(route('customers.segments.sync', customer.id), {
             preserveScroll: true,
         });
     };
@@ -49,65 +49,57 @@ export default function Show({
             <Head title={`Pelanggan - ${customer.name}`} />
 
             <div className="w-full">
-                <div className="mb-6">
-                    <Link
-                        href={route("customers.index")}
-                        className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
-                    >
-                        <IconArrowLeft size={16} />
-                        Kembali ke Pelanggan
-                    </Link>
+                <Link
+                    href={route('customers.index')}
+                    className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
+                >
+                    <IconArrowLeft size={16} />
+                    Kembali ke Pelanggan
+                </Link>
 
-                    <PageHeader
-                        title={customer.name}
-                        description={
-                            <>
-                                {customer.no_telp || "-"}{" "}
-                                {customer.address ? `• ${customer.address}` : ""}
-                            </>
-                        }
-                        actions={
-                            <div className="flex gap-2">
-                                <span className="inline-flex items-center gap-1 rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700 dark:bg-primary-950/40 dark:text-primary-300">
-                                    <IconCoins size={14} />
-                                    {customer.loyalty_points} poin
-                                </span>
-                                {!customer.is_loyalty_member ? (
-                                    <Link
-                                        href={route(
-                                            "customers.upgrade-member",
-                                            customer.id
-                                        )}
-                                        method="post"
-                                        as="button"
-                                        className={buttonStyles({
-                                            size: "sm",
-                                            className:
-                                                "rounded-full px-3 font-semibold",
-                                        })}
-                                    >
-                                        <IconCrown size={14} />
-                                        Jadikan Member
-                                    </Link>
-                                ) : null}
-                            </div>
-                        }
-                    >
-                        <div className="mt-2 flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                                <IconCrown size={14} />
-                                {customer.is_loyalty_member
-                                    ? customer.loyalty_tier
-                                    : "non-member"}
+                <PageHeader
+                    title={customer.name}
+                    description={
+                        <>
+                            {customer.no_telp || '-'}{' '}
+                            {customer.address ? `• ${customer.address}` : ''}
+                        </>
+                    }
+                    actions={
+                        <div className="flex gap-2">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700 dark:bg-primary-950/40 dark:text-primary-300">
+                                <IconCoins size={14} />
+                                {customer.loyalty_points} poin
                             </span>
+                            {!customer.is_loyalty_member ? (
+                                <Link
+                                    href={route('customers.upgrade-member', customer.id)}
+                                    method="post"
+                                    as="button"
+                                    className={buttonStyles({
+                                        size: 'sm',
+                                        className: 'rounded-full px-3 font-semibold',
+                                    })}
+                                >
+                                    <IconCrown size={14} />
+                                    Jadikan Member
+                                </Link>
+                            ) : null}
                         </div>
-                        {customer.member_code && (
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                                Member Code: {customer.member_code}
-                            </p>
-                        )}
-                    </PageHeader>
-                </div>
+                    }
+                >
+                    <div className="mt-2 flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                            <IconCrown size={14} />
+                            {customer.is_loyalty_member ? customer.loyalty_tier : 'non-member'}
+                        </span>
+                    </div>
+                    {customer.member_code && (
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                            Member Code: {customer.member_code}
+                        </p>
+                    )}
+                </PageHeader>
 
                 <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                     <div className="space-y-4">
@@ -139,7 +131,7 @@ export default function Show({
                                     <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
                                         {customer.loyalty_member_since
                                             ? formatDate(customer.loyalty_member_since)
-                                            : "-"}
+                                            : '-'}
                                     </p>
                                 </div>
                                 <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
@@ -147,9 +139,7 @@ export default function Show({
                                         Kunjungan Terakhir
                                     </p>
                                     <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
-                                        {stats?.last_visit
-                                            ? formatDate(stats.last_visit)
-                                            : "-"}
+                                        {stats?.last_visit ? formatDate(stats.last_visit) : '-'}
                                     </p>
                                 </div>
                             </div>
@@ -168,9 +158,9 @@ export default function Show({
                                         <span
                                             key={segment.id}
                                             className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
-                                                segment.source === "manual"
-                                                    ? "bg-primary-100 text-primary-700 dark:bg-primary-950/40 dark:text-primary-300"
-                                                    : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                                segment.source === 'manual'
+                                                    ? 'bg-primary-100 text-primary-700 dark:bg-primary-950/40 dark:text-primary-300'
+                                                    : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
                                             }`}
                                         >
                                             {segment.name}
@@ -213,8 +203,8 @@ export default function Show({
                                                 </p>
                                                 <p className="text-xs text-slate-500 dark:text-slate-400">
                                                     {formatDateTime(transaction.date, {
-                                                        dateStyle: "medium",
-                                                        timeStyle: "short",
+                                                        dateStyle: 'medium',
+                                                        timeStyle: 'short',
                                                     })}
                                                 </p>
                                             </div>
@@ -264,17 +254,17 @@ export default function Show({
                                                     <p
                                                         className={`text-sm font-bold ${
                                                             history.points_delta >= 0
-                                                                ? "text-emerald-600 dark:text-emerald-300"
-                                                                : "text-rose-600 dark:text-rose-300"
+                                                                ? 'text-emerald-600 dark:text-emerald-300'
+                                                                : 'text-rose-600 dark:text-rose-300'
                                                         }`}
                                                     >
-                                                        {history.points_delta >= 0 ? "+" : ""}
+                                                        {history.points_delta >= 0 ? '+' : ''}
                                                         {history.points_delta} poin
                                                     </p>
                                                     <p className="text-xs text-slate-500 dark:text-slate-400">
                                                         {formatDateTime(history.created_at, {
-                                                            dateStyle: "medium",
-                                                            timeStyle: "short",
+                                                            dateStyle: 'medium',
+                                                            timeStyle: 'short',
                                                         })}
                                                     </p>
                                                 </div>
@@ -309,7 +299,7 @@ export default function Show({
                                     <p className="mt-1 font-semibold text-slate-900 dark:text-white">
                                         {customer.is_loyalty_member
                                             ? customer.loyalty_tier
-                                            : "Belum menjadi member"}
+                                            : 'Belum menjadi member'}
                                     </p>
                                 </div>
                                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
@@ -326,9 +316,7 @@ export default function Show({
                                     </p>
                                     <p className="mt-1 font-semibold text-slate-900 dark:text-white">
                                         {formatCurrency(
-                                            customer.total_spent ||
-                                                stats?.total_spent ||
-                                                0
+                                            customer.total_spent || stats?.total_spent || 0,
                                         )}
                                     </p>
                                 </div>
@@ -352,24 +340,19 @@ export default function Show({
                                             >
                                                 <Checkbox
                                                     checked={segmentForm.data.segment_ids.includes(
-                                                        segment.value
+                                                        segment.value,
                                                     )}
                                                     onChange={(event) => {
                                                         const nextIds = event.target.checked
                                                             ? [
-                                                                  ...segmentForm.data
-                                                                      .segment_ids,
+                                                                  ...segmentForm.data.segment_ids,
                                                                   segment.value,
                                                               ]
                                                             : segmentForm.data.segment_ids.filter(
                                                                   (value) =>
-                                                                      value !==
-                                                                      segment.value
+                                                                      value !== segment.value,
                                                               );
-                                                        segmentForm.setData(
-                                                            "segment_ids",
-                                                            nextIds
-                                                        );
+                                                        segmentForm.setData('segment_ids', nextIds);
                                                     }}
                                                     className="mt-0.5 rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                                                 />
@@ -397,8 +380,8 @@ export default function Show({
                                         className="rounded-xl"
                                     >
                                         {segmentForm.processing
-                                            ? t("common.buttons.saving")
-                                            : "Simpan Segment"}
+                                            ? t('common.buttons.saving')
+                                            : 'Simpan Segment'}
                                     </Button>
                                 </form>
                             ) : (
@@ -463,7 +446,7 @@ export default function Show({
                                                     </p>
                                                 </div>
                                                 <span className="text-xs font-medium text-primary-600 dark:text-primary-300">
-                                                    {voucher.discount_type === "percentage"
+                                                    {voucher.discount_type === 'percentage'
                                                         ? `${voucher.discount_value}%`
                                                         : formatCurrency(voucher.discount_value)}
                                                 </span>

@@ -33,4 +33,33 @@ describe('Button', () => {
 
         expect(screen.getByRole('button', { name: 'Tutup' })).toBeInTheDocument();
     });
+
+    it('renders as a link when given an as prop', () => {
+        // The Cancel action used to be <Link className={buttonStyles(...)}>,
+        // repeated 71 times. `as={Link}` keeps the look without the duplication,
+        // and must not leak button-only attributes onto the anchor.
+        render(
+            <Button as="a" href="/kategori">
+                Batal
+            </Button>,
+        );
+
+        const link = screen.getByRole('link', { name: 'Batal' });
+        expect(link).toHaveAttribute('href', '/kategori');
+        expect(link).not.toHaveAttribute('type');
+        expect(link).toHaveClass('inline-flex');
+    });
+
+    it('keeps a disabled link out of the tab order', () => {
+        render(
+            <Button as="a" href="/kategori" disabled>
+                Batal
+            </Button>,
+        );
+
+        expect(screen.getByRole('link', { name: 'Batal' })).toHaveAttribute(
+            'aria-disabled',
+            'true',
+        );
+    });
 });

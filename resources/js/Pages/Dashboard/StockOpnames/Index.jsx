@@ -38,7 +38,6 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
             <Head title="Stock Opname" />
 
             <PageHeader
-                className="mb-6"
                 title="Stock Opname"
                 description="Kelola sesi audit stok fisik dan finalisasi adjustment stok."
                 actions={
@@ -91,14 +90,12 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                     <DateInput
                         value={filters.date_from || ''}
                         onChange={(event) => handleFilterChange('date_from', event.target.value)}
-
                     />
                 </Field>
                 <Field label="Sampai Tanggal">
                     <DateInput
                         value={filters.date_to || ''}
                         onChange={(event) => handleFilterChange('date_to', event.target.value)}
-
                     />
                 </Field>
             </Card>

@@ -1,16 +1,20 @@
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, router } from "@inertiajs/react";
-import Pagination from "@/Components/App/Pagination";
-import Card from "@/Components/UI/Card";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import Select from "@/Components/UI/Select";
-import Field from "@/Components/UI/Field";
-import { IconBellRinging, IconBrandWhatsapp } from "@tabler/icons-react";
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, router } from '@inertiajs/react';
+import Pagination from '@/Components/App/Pagination';
+import Card from '@/Components/UI/Card';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import Select from '@/Components/UI/Select';
+import Field from '@/Components/UI/Field';
+import { IconBellRinging, IconBrandWhatsapp } from '@tabler/icons-react';
 
 export default function Index({ campaigns, filters }) {
     const handleFilterChange = (key, value) => {
-        router.get(route("crm-reminders.index"), { ...filters, [key]: value }, { preserveState: true, replace: true });
+        router.get(
+            route('crm-reminders.index'),
+            { ...filters, [key]: value },
+            { preserveState: true, replace: true },
+        );
     };
 
     return (
@@ -18,7 +22,6 @@ export default function Index({ campaigns, filters }) {
             <Head title="CRM Reminders" />
             <div className="w-full">
                 <PageHeader
-                    className="mb-6"
                     title="CRM Reminders"
                     description="Queue reminder internal untuk piutang, repeat order, invoice share, dan promo broadcast."
                 />
@@ -27,8 +30,8 @@ export default function Index({ campaigns, filters }) {
                     <div className="flex flex-col gap-3 md:flex-row md:items-end">
                         <Field label="Tipe" className="w-full md:w-48">
                             <Select
-                                value={filters.type || ""}
-                                onChange={(event) => handleFilterChange("type", event.target.value)}
+                                value={filters.type || ''}
+                                onChange={(event) => handleFilterChange('type', event.target.value)}
                             >
                                 <option value="">Semua Tipe</option>
                                 <option value="promo_broadcast">Promo Broadcast</option>
@@ -39,8 +42,10 @@ export default function Index({ campaigns, filters }) {
                         </Field>
                         <Field label="Status" className="w-full md:w-48">
                             <Select
-                                value={filters.status || ""}
-                                onChange={(event) => handleFilterChange("status", event.target.value)}
+                                value={filters.status || ''}
+                                onChange={(event) =>
+                                    handleFilterChange('status', event.target.value)
+                                }
                             >
                                 <option value="">Semua Status</option>
                                 <option value="draft">Draft</option>
@@ -67,10 +72,15 @@ export default function Index({ campaigns, filters }) {
                                 campaigns.data.map((campaign) => (
                                     <Table.Tr key={campaign.id}>
                                         <Table.Td>
-                                            <Link href={route("crm-campaigns.show", campaign.id)} className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100">
+                                            <Link
+                                                href={route('crm-campaigns.show', campaign.id)}
+                                                className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100"
+                                            >
                                                 {campaign.name}
                                             </Link>
-                                            <p className="text-xs text-slate-500 dark:text-slate-400">{campaign.type}</p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                {campaign.type}
+                                            </p>
                                         </Table.Td>
                                         <Table.Td>{campaign.status}</Table.Td>
                                         <Table.Td>{campaign.logs?.length || 0} target</Table.Td>
@@ -86,16 +96,19 @@ export default function Index({ campaigns, filters }) {
                                                             className="inline-flex items-center gap-2 rounded-lg bg-green-50 px-3 py-2 text-xs font-semibold text-green-700 hover:bg-green-100 dark:bg-green-900/30 dark:text-green-300"
                                                         >
                                                             <IconBrandWhatsapp size={14} />
-                                                            {log.customer?.name || "WhatsApp"}
+                                                            {log.customer?.name || 'WhatsApp'}
                                                         </a>
-                                                    ) : null
+                                                    ) : null,
                                                 )}
                                             </div>
                                         </Table.Td>
                                     </Table.Tr>
                                 ))
                             ) : (
-                                <Table.Empty colSpan={4} message="Belum ada reminder atau campaign queue.">
+                                <Table.Empty
+                                    colSpan={4}
+                                    message="Belum ada reminder atau campaign queue."
+                                >
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconBellRinging size={28} className="text-slate-400" />
                                     </div>

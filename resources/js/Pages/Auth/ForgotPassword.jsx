@@ -1,31 +1,27 @@
-import { useTranslation } from "react-i18next";
-import { Head, Link, useForm } from "@inertiajs/react";
-import { BrandLogo } from "@/Components/Brand/Logo";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import PageHeader from "@/Components/UI/PageHeader";
-import {
-    IconMail,
-    IconLoader2,
-    IconArrowLeft,
-} from "@tabler/icons-react";
-import AuthBotGuardFields from "@/Components/AuthBotGuardFields";
+import { useTranslation } from 'react-i18next';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { BrandLogo } from '@/Components/Brand/Logo';
+import Button, { buttonStyles } from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import PageHeader from '@/Components/UI/PageHeader';
+import { IconMail, IconLoader2, IconArrowLeft } from '@tabler/icons-react';
+import AuthBotGuardFields from '@/Components/AuthBotGuardFields';
 
 export default function ForgotPassword({ status, botGuard }) {
     const { t } = useTranslation();
-    const honeypotField = botGuard?.honeypot_field || "company_website";
-    const tokenField = botGuard?.token_field || "bot_guard_token";
+    const honeypotField = botGuard?.honeypot_field || 'company_website';
+    const tokenField = botGuard?.token_field || 'bot_guard_token';
     const { data, setData, post, processing, errors } = useForm({
-        email: "",
-        [honeypotField]: "",
-        [tokenField]: botGuard?.token || "",
+        email: '',
+        [honeypotField]: '',
+        [tokenField]: botGuard?.token || '',
     });
 
     const submit = (e) => {
         e.preventDefault();
 
-        post(route("password.email"));
+        post(route('password.email'));
     };
 
     return (
@@ -36,10 +32,7 @@ export default function ForgotPassword({ status, botGuard }) {
                 <div className="flex-1 flex items-center justify-center p-8">
                     <div className="w-full max-w-md">
                         <div className="mb-8">
-                            <Link
-                                href="/"
-                                className="inline-flex items-center mb-6"
-                            >
+                            <Link href="/" className="inline-flex items-center mb-6">
                                 <BrandLogo height={48} />
                             </Link>
                             <PageHeader
@@ -54,12 +47,8 @@ export default function ForgotPassword({ status, botGuard }) {
                             </div>
                         )}
 
-                        <form onSubmit={submit} className="space-y-5">
-                            <AuthBotGuardFields
-                                botGuard={botGuard}
-                                data={data}
-                                setData={setData}
-                            />
+                        <form onSubmit={submit} className="space-y-4">
+                            <AuthBotGuardFields botGuard={botGuard} data={data} setData={setData} />
                             {errors.human && (
                                 <div className="rounded-xl bg-danger-50 px-4 py-3 text-sm text-danger-600 dark:bg-danger-950/40 dark:text-danger-300">
                                     {errors.human}
@@ -74,7 +63,7 @@ export default function ForgotPassword({ status, botGuard }) {
                                         id="email"
                                         type="email"
                                         value={data.email}
-                                        onChange={(e) => setData("email", e.target.value)}
+                                        onChange={(e) => setData('email', e.target.value)}
                                         className="h-12 rounded-xl pl-12 pr-4 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
                                         placeholder="nama@email.com"
                                     />
@@ -83,11 +72,11 @@ export default function ForgotPassword({ status, botGuard }) {
 
                             <div className="flex gap-3">
                                 <Link
-                                    href={route("login")}
-                                    className={`${buttonStyles({ variant: "secondary" })} h-12 flex-1`}
+                                    href={route('login')}
+                                    className={`${buttonStyles({ variant: 'secondary' })} h-12 flex-1`}
                                 >
                                     <IconArrowLeft size={18} />
-                                    {t("common.buttons.back")}
+                                    {t('common.buttons.back')}
                                 </Link>
                                 <Button
                                     type="submit"
@@ -100,7 +89,7 @@ export default function ForgotPassword({ status, botGuard }) {
                                             Mengirim...
                                         </>
                                     ) : (
-                                        "Kirim Link Reset"
+                                        'Kirim Link Reset'
                                     )}
                                 </Button>
                             </div>
@@ -115,7 +104,8 @@ export default function ForgotPassword({ status, botGuard }) {
                         </div>
                         <h2 className="text-3xl font-bold mb-4">Pemulihan Akun Aman</h2>
                         <p className="text-lg opacity-90">
-                            Link reset password membantu memulihkan akses akun tanpa membuka jalur bypass ke dashboard.
+                            Link reset password membantu memulihkan akses akun tanpa membuka jalur
+                            bypass ke dashboard.
                         </p>
                     </div>
                 </div>

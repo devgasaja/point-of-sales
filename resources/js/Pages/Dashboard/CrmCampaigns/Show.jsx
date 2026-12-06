@@ -1,59 +1,74 @@
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, router } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
-import Table from "@/Components/UI/Table";
-import PageHeader from "@/Components/UI/PageHeader";
-import { IconArrowLeft, IconBrandWhatsapp, IconChecks, IconPlayerPlay, IconPlayerStop } from "@tabler/icons-react";
-import toast from "react-hot-toast";
-import { formatDateTime } from "@/Utils/format";
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, router } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button, { IconButton, buttonStyles } from '@/Components/UI/Button';
+import Table from '@/Components/UI/Table';
+import PageHeader from '@/Components/UI/PageHeader';
+import {
+    IconArrowLeft,
+    IconBrandWhatsapp,
+    IconChecks,
+    IconPlayerPlay,
+    IconPlayerStop,
+} from '@tabler/icons-react';
+import toast from 'react-hot-toast';
+import { formatDateTime } from '@/Utils/format';
 
 export default function Show({ campaign }) {
     const processCampaign = () => {
-        router.post(route("crm-campaigns.process", campaign.id), {}, {
-            preserveScroll: true,
-            onSuccess: () => toast.success("Campaign berhasil diproses"),
-            onError: () => toast.error("Gagal memproses campaign"),
-        });
+        router.post(
+            route('crm-campaigns.process', campaign.id),
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => toast.success('Campaign berhasil diproses'),
+                onError: () => toast.error('Gagal memproses campaign'),
+            },
+        );
     };
 
     const cancelCampaign = () => {
-        router.post(route("crm-campaigns.cancel", campaign.id), {}, {
-            preserveScroll: true,
-            onSuccess: () => toast.success("Campaign dibatalkan"),
-            onError: () => toast.error("Gagal membatalkan campaign"),
-        });
+        router.post(
+            route('crm-campaigns.cancel', campaign.id),
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => toast.success('Campaign dibatalkan'),
+                onError: () => toast.error('Gagal membatalkan campaign'),
+            },
+        );
     };
 
     return (
         <>
             <Head title={campaign.name} />
-            <div className="mb-6">
-                <Link href={route("crm-campaigns.index")} className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600">
-                    <IconArrowLeft size={16} />
-                    Kembali ke CRM campaigns
-                </Link>
-                <PageHeader
-                    title={campaign.name}
-                    description={`${campaign.type} • status ${campaign.status} • diproses ${formatDateTime(campaign.processed_at, { dateStyle: "medium", timeStyle: "short" })}`}
-                    actions={
-                        <div className="flex gap-2">
-                            {campaign.status === "draft" && (
-                                <Button onClick={processCampaign}>
-                                    <IconPlayerPlay size={16} />
-                                    Proses Audience
-                                </Button>
-                            )}
-                            {campaign.status !== "cancelled" && campaign.status !== "processed" && (
-                                <Button variant="danger" onClick={cancelCampaign}>
-                                    <IconPlayerStop size={16} />
-                                    Batalkan
-                                </Button>
-                            )}
-                        </div>
-                    }
-                />
-            </div>
+            <Link
+                href={route('crm-campaigns.index')}
+                className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
+            >
+                <IconArrowLeft size={16} />
+                Kembali ke CRM campaigns
+            </Link>
+            <PageHeader
+                title={campaign.name}
+                description={`${campaign.type} • status ${campaign.status} • diproses ${formatDateTime(campaign.processed_at, { dateStyle: 'medium', timeStyle: 'short' })}`}
+                actions={
+                    <div className="flex gap-2">
+                        {campaign.status === 'draft' && (
+                            <Button onClick={processCampaign}>
+                                <IconPlayerPlay size={16} />
+                                Proses Audience
+                            </Button>
+                        )}
+                        {campaign.status !== 'cancelled' && campaign.status !== 'processed' && (
+                            <Button variant="danger" onClick={cancelCampaign}>
+                                <IconPlayerStop size={16} />
+                                Batalkan
+                            </Button>
+                        )}
+                    </div>
+                }
+            />
 
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                 <div className="space-y-4">
@@ -64,7 +79,9 @@ export default function Show({ campaign }) {
                                     <Table.Th>Customer</Table.Th>
                                     <Table.Th>Status</Table.Th>
                                     <Table.Th>Payload</Table.Th>
-                                    <Table.Th align="center" className="w-36">Aksi</Table.Th>
+                                    <Table.Th align="center" className="w-36">
+                                        Aksi
+                                    </Table.Th>
                                 </Table.Tr>
                             </Table.Thead>
                             <Table.Tbody>
@@ -72,14 +89,28 @@ export default function Show({ campaign }) {
                                     campaign.logs.map((log) => (
                                         <Table.Tr key={log.id}>
                                             <Table.Td>
-                                                <Link href={log.customer ? route("customers.show", log.customer.id) : "#"} className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100">
-                                                    {log.customer?.name || "Tanpa customer"}
+                                                <Link
+                                                    href={
+                                                        log.customer
+                                                            ? route(
+                                                                  'customers.show',
+                                                                  log.customer.id,
+                                                              )
+                                                            : '#'
+                                                    }
+                                                    className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100"
+                                                >
+                                                    {log.customer?.name || 'Tanpa customer'}
                                                 </Link>
-                                                <p className="text-xs text-slate-500 dark:text-slate-400">{log.customer?.no_telp || "-"}</p>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                    {log.customer?.no_telp || '-'}
+                                                </p>
                                             </Table.Td>
                                             <Table.Td>{log.status}</Table.Td>
                                             <Table.Td>
-                                                <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-300">{log.payload?.message || "-"}</p>
+                                                <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-300">
+                                                    {log.payload?.message || '-'}
+                                                </p>
                                             </Table.Td>
                                             <Table.Td align="center">
                                                 <div className="flex items-center justify-center gap-2">
@@ -90,21 +121,28 @@ export default function Show({ campaign }) {
                                                             rel="noopener noreferrer"
                                                             aria-label="Buka WhatsApp"
                                                             className={buttonStyles({
-                                                                size: "sm",
+                                                                size: 'sm',
                                                                 iconOnly: true,
-                                                                variant: "secondary",
+                                                                variant: 'secondary',
                                                                 className:
-                                                                    "border-success-200 bg-success-50 text-success-600 hover:bg-success-100",
+                                                                    'border-success-200 bg-success-50 text-success-600 hover:bg-success-100',
                                                             })}
                                                         >
                                                             <IconBrandWhatsapp size={16} />
                                                         </a>
                                                     )}
-                                                    {log.status !== "sent" && (
+                                                    {log.status !== 'sent' && (
                                                         <IconButton
                                                             label="Tandai terkirim"
                                                             variant="secondary"
-                                                            onClick={() => router.post(route("crm-campaign-logs.mark-sent", log.id))}
+                                                            onClick={() =>
+                                                                router.post(
+                                                                    route(
+                                                                        'crm-campaign-logs.mark-sent',
+                                                                        log.id,
+                                                                    ),
+                                                                )
+                                                            }
                                                             className="border-primary-200 bg-primary-50 text-primary-600 hover:bg-primary-100"
                                                         >
                                                             <IconChecks size={16} />
@@ -115,7 +153,10 @@ export default function Show({ campaign }) {
                                         </Table.Tr>
                                     ))
                                 ) : (
-                                    <Table.Empty colSpan={4} message="Belum ada delivery log untuk campaign ini." />
+                                    <Table.Empty
+                                        colSpan={4}
+                                        message="Belum ada delivery log untuk campaign ini."
+                                    />
                                 )}
                             </Table.Tbody>
                         </Table>
@@ -124,7 +165,9 @@ export default function Show({ campaign }) {
 
                 <div className="space-y-4">
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Audience Snapshot</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Audience Snapshot
+                        </h2>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <pre className="overflow-x-auto whitespace-pre-wrap text-xs text-slate-600 dark:text-slate-300">
                                 {JSON.stringify(campaign.audience_snapshot || [], null, 2)}
@@ -133,9 +176,11 @@ export default function Show({ campaign }) {
                     </Card>
 
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Template Pesan</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Template Pesan
+                        </h2>
                         <p className="whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">
-                            {campaign.message_template || "-"}
+                            {campaign.message_template || '-'}
                         </p>
                     </Card>
                 </div>

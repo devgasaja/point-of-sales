@@ -37,7 +37,6 @@ export default function Index({ auditLogs, filters, users = [], modules = [], ev
             <Head title="Audit Log" />
 
             <PageHeader
-                className="mb-6"
                 title="Audit Log"
                 description="Histori aktivitas sensitif untuk investigasi operasional dan administratif."
             />
@@ -112,7 +111,6 @@ export default function Index({ auditLogs, filters, users = [], modules = [], ev
                                 date_from: event.target.value,
                             })
                         }
-
                     />
                 </Field>
 
@@ -125,7 +123,6 @@ export default function Index({ auditLogs, filters, users = [], modules = [], ev
                                 date_to: event.target.value,
                             })
                         }
-
                     />
                 </Field>
 

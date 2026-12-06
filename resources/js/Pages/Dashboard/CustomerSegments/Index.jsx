@@ -1,29 +1,33 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, router } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import { IconButton, buttonStyles } from "@/Components/UI/Button";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Field from "@/Components/UI/Field";
-import SearchInput from "@/Components/UI/SearchInput";
-import PageHeader from "@/Components/UI/PageHeader";
-import Pagination from "@/Components/App/Pagination";
-import Table from "@/Components/UI/Table";
-import Select from "@/Components/UI/Select";
-import { IconCirclePlus, IconPencil, IconTrash, IconUsersGroup } from "@tabler/icons-react";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, router } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import { IconButton, buttonStyles } from '@/Components/UI/Button';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Field from '@/Components/UI/Field';
+import SearchInput from '@/Components/UI/SearchInput';
+import PageHeader from '@/Components/UI/PageHeader';
+import Pagination from '@/Components/App/Pagination';
+import Table from '@/Components/UI/Table';
+import Select from '@/Components/UI/Select';
+import { IconCirclePlus, IconPencil, IconTrash, IconUsersGroup } from '@tabler/icons-react';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
 
 export default function Index({ segments, filters }) {
     const { can } = useAuthorization();
     const [confirming, setConfirming] = useState(null);
     const handleFilterChange = (key, value) => {
-        router.get(route("customer-segments.index"), { ...filters, [key]: value }, { preserveState: true, replace: true });
+        router.get(
+            route('customer-segments.index'),
+            { ...filters, [key]: value },
+            { preserveState: true, replace: true },
+        );
     };
 
     const handleDelete = () => {
-        router.delete(route("customer-segments.destroy", confirming.id));
-        toast.success("Data berhasil dihapus!");
+        router.delete(route('customer-segments.destroy', confirming.id));
+        toast.success('Data berhasil dihapus!');
         setConfirming(null);
     };
 
@@ -33,15 +37,14 @@ export default function Index({ segments, filters }) {
 
             <div className="w-full">
                 <PageHeader
-                    className="mb-6"
                     title="Customer Segments"
                     description="Kelola tag manual dan auto segment untuk CRM dan automation."
                     actions={
-                        can("customer-segments-create") && (
+                        can('customer-segments-create') && (
                             <Link
-                                href={route("customer-segments.create")}
+                                href={route('customer-segments.create')}
                                 className={buttonStyles({
-                                    className: "shadow-lg shadow-primary-500/30",
+                                    className: 'shadow-lg shadow-primary-500/30',
                                 })}
                             >
                                 <IconCirclePlus size={18} />
@@ -55,16 +58,18 @@ export default function Index({ segments, filters }) {
                     <div className="flex flex-col gap-3 md:flex-row md:items-end">
                         <div className="w-full md:max-w-md">
                             <SearchInput
-                                value={filters.search || ""}
-                                onChange={(event) => handleFilterChange("search", event.target.value)}
+                                value={filters.search || ''}
+                                onChange={(event) =>
+                                    handleFilterChange('search', event.target.value)
+                                }
                                 label="Cari segment"
                                 placeholder="Cari nama segment..."
                             />
                         </div>
                         <Field label="Tipe" className="w-full md:w-48">
                             <Select
-                                value={filters.type || ""}
-                                onChange={(event) => handleFilterChange("type", event.target.value)}
+                                value={filters.type || ''}
+                                onChange={(event) => handleFilterChange('type', event.target.value)}
                             >
                                 <option value="">Semua Tipe</option>
                                 <option value="manual">Manual</option>
@@ -91,7 +96,7 @@ export default function Index({ segments, filters }) {
                                     <Table.Tr key={segment.id}>
                                         <Table.Td>
                                             <Link
-                                                href={route("customer-segments.show", segment.id)}
+                                                href={route('customer-segments.show', segment.id)}
                                                 className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100"
                                             >
                                                 {segment.name}
@@ -107,21 +112,26 @@ export default function Index({ segments, filters }) {
                                         </Table.Td>
                                         <Table.Td>{segment.memberships_count}</Table.Td>
                                         <Table.Td>
-                                            <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${segment.is_active ? "bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"}`}>
-                                                {segment.is_active ? "Aktif" : "Nonaktif"}
+                                            <span
+                                                className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${segment.is_active ? 'bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}
+                                            >
+                                                {segment.is_active ? 'Aktif' : 'Nonaktif'}
                                             </span>
                                         </Table.Td>
                                         <Table.Td className="text-center">
                                             <div className="flex items-center justify-center gap-2">
-                                                {can("customer-segments-update") && (
+                                                {can('customer-segments-update') && (
                                                     <Link
-                                                        href={route("customer-segments.edit", segment.id)}
+                                                        href={route(
+                                                            'customer-segments.edit',
+                                                            segment.id,
+                                                        )}
                                                         className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
                                                     >
                                                         <IconPencil size={16} />
                                                     </Link>
                                                 )}
-                                                {can("customer-segments-delete") && (
+                                                {can('customer-segments-delete') && (
                                                     <IconButton
                                                         label={`Hapus ${segment.name}`}
                                                         variant="secondary"

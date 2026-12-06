@@ -1,50 +1,45 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, useForm } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import SearchInput from "@/Components/UI/SearchInput";
-import Select from "@/Components/UI/Select";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import { formatCurrency } from "@/Utils/format";
-import {
-    IconArrowLeft,
-    IconPackage,
-    IconPlus,
-    IconTrash,
-} from "@tabler/icons-react";
-import toast from "react-hot-toast";
+﻿import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, useForm } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button, { IconButton, buttonStyles } from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import SearchInput from '@/Components/UI/SearchInput';
+import Select from '@/Components/UI/Select';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import { formatCurrency } from '@/Utils/format';
+import { IconArrowLeft, IconPackage, IconPlus, IconTrash } from '@tabler/icons-react';
+import toast from 'react-hot-toast';
 
 export default function Create({ suppliers, products, warehouses = [] }) {
     const { data, setData, post, processing, errors } = useForm({
-        supplier_id: "",
-        warehouse_id: "",
-        document_number: "",
-        notes: "",
+        supplier_id: '',
+        warehouse_id: '',
+        document_number: '',
+        notes: '',
         items: [],
     });
 
-    const [searchProduct, setSearchProduct] = useState("");
+    const [searchProduct, setSearchProduct] = useState('');
     const filteredProducts = products.filter(
         (p) =>
             p.title.toLowerCase().includes(searchProduct.toLowerCase()) ||
-            (p.sku && p.sku.toLowerCase().includes(searchProduct.toLowerCase()))
+            (p.sku && p.sku.toLowerCase().includes(searchProduct.toLowerCase())),
     );
 
     const addItem = (product) => {
         if (data.items.some((i) => i.product_id === product.id)) {
-            toast.error("Produk sudah ada di daftar.");
+            toast.error('Produk sudah ada di daftar.');
             return;
         }
-        setData("items", [
+        setData('items', [
             ...data.items,
             {
                 product_id: product.id,
                 product_title: product.title,
-                product_sku: product.sku || "-",
+                product_sku: product.sku || '-',
                 qty_ordered: 1,
                 unit_price: Number(product.buy_price) || 0,
             },
@@ -53,25 +48,28 @@ export default function Create({ suppliers, products, warehouses = [] }) {
 
     const removeItem = (index) => {
         setData(
-            "items",
-            data.items.filter((_, i) => i !== index)
+            'items',
+            data.items.filter((_, i) => i !== index),
         );
     };
 
     const updateItem = (index, key, value) => {
         const items = [...data.items];
-        items[index] = { ...items[index], [key]: key === "qty_ordered" ? parseInt(value) || 0 : Number(value) || 0 };
-        setData("items", items);
+        items[index] = {
+            ...items[index],
+            [key]: key === 'qty_ordered' ? parseInt(value) || 0 : Number(value) || 0,
+        };
+        setData('items', items);
     };
 
     const submit = (e) => {
         e.preventDefault();
         if (data.items.length === 0) {
-            toast.error("Tambahkan minimal satu item.");
+            toast.error('Tambahkan minimal satu item.');
             return;
         }
-        post(route("purchase-orders.store"), {
-            onError: () => toast.error("Gagal membuat purchase order"),
+        post(route('purchase-orders.store'), {
+            onError: () => toast.error('Gagal membuat purchase order'),
         });
     };
 
@@ -80,41 +78,45 @@ export default function Create({ suppliers, products, warehouses = [] }) {
     return (
         <>
             <Head title="Buat Purchase Order" />
-            <div className="mb-6">
-                <Link
-                    href={route("purchase-orders.index")}
-                    className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
-                >
-                    <IconArrowLeft size={16} />
-                    Kembali ke daftar PO
-                </Link>
-                <PageHeader title="Buat Purchase Order" />
-            </div>
+            <Link
+                href={route('purchase-orders.index')}
+                className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
+            >
+                <IconArrowLeft size={16} />
+                Kembali ke daftar PO
+            </Link>
+            <PageHeader title="Buat Purchase Order" />
 
             <form onSubmit={submit} className="max-w-5xl">
                 <div className="space-y-4">
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Informasi PO</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Informasi PO
+                        </h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                             <Field label="Supplier">
                                 <Select
                                     value={data.supplier_id}
-                                    onChange={(e) => setData("supplier_id", e.target.value)}
+                                    onChange={(e) => setData('supplier_id', e.target.value)}
                                 >
                                     <option value="">Pilih Supplier</option>
                                     {suppliers.map((s) => (
-                                        <option key={s.id} value={s.id}>{s.name}</option>
+                                        <option key={s.id} value={s.id}>
+                                            {s.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
                             <Field label="Tujuan Gudang">
                                 <Select
                                     value={data.warehouse_id}
-                                    onChange={(e) => setData("warehouse_id", e.target.value)}
+                                    onChange={(e) => setData('warehouse_id', e.target.value)}
                                 >
                                     <option value="">Pilih Gudang</option>
                                     {warehouses.map((w) => (
-                                        <option key={w.id} value={w.id}>{w.code} — {w.name}</option>
+                                        <option key={w.id} value={w.id}>
+                                            {w.code} â€” {w.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
@@ -122,25 +124,25 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                 <Input
                                     type="text"
                                     value={data.document_number}
-                                    onChange={(e) => setData("document_number", e.target.value)}
+                                    onChange={(e) => setData('document_number', e.target.value)}
                                     placeholder="Kosongkan untuk auto-generate"
-
                                 />
                             </Field>
                             <Field label="Catatan" error={errors.notes}>
                                 <Input
                                     type="text"
                                     value={data.notes}
-                                    onChange={(e) => setData("notes", e.target.value)}
+                                    onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="Catatan PO"
-
                                 />
                             </Field>
                         </div>
                     </Card>
 
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Item Pembelian</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Item Pembelian
+                        </h2>
                         <div className="mb-4 flex gap-3">
                             <Field label="Cari Produk" className="flex-1">
                                 <SearchInput
@@ -163,8 +165,12 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                         className="!h-auto justify-between rounded-lg border border-slate-100 bg-slate-50 px-4 py-3 text-left hover:border-primary-200 hover:bg-primary-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-primary-700 dark:hover:bg-primary-950/20"
                                     >
                                         <div>
-                                            <p className="font-medium text-slate-800 dark:text-slate-200">{product.title}</p>
-                                            <p className="text-xs text-slate-500">{product.sku || "-"} &bull; Stok: {product.stock}</p>
+                                            <p className="font-medium text-slate-800 dark:text-slate-200">
+                                                {product.title}
+                                            </p>
+                                            <p className="text-xs text-slate-500">
+                                                {product.sku || '-'} &bull; Stok: {product.stock}
+                                            </p>
                                         </div>
                                         <span className="text-xs text-slate-500 dark:text-slate-400">
                                             {formatCurrency(product.buy_price)}
@@ -174,7 +180,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                             </div>
                         )}
                         {data.items.length > 0 ? (
-                            <Table className="mt-4">
+                            <Table density="sm" className="mt-4">
                                 <Table.Thead>
                                     <Table.Tr>
                                         <Table.Th>Produk</Table.Th>
@@ -188,8 +194,12 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     {data.items.map((item, index) => (
                                         <Table.Tr key={index}>
                                             <Table.Td>
-                                                <p className="font-medium text-slate-800 dark:text-slate-200">{item.product_title}</p>
-                                                <p className="text-xs text-slate-500">{item.product_sku}</p>
+                                                <p className="font-medium text-slate-800 dark:text-slate-200">
+                                                    {item.product_title}
+                                                </p>
+                                                <p className="text-xs text-slate-500">
+                                                    {item.product_sku}
+                                                </p>
                                             </Table.Td>
                                             <Table.Td align="right">
                                                 <Input
@@ -197,8 +207,14 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                                     min="1"
                                                     aria-label={`Qty ${item.product_title}`}
                                                     value={item.qty_ordered}
-                                                    onChange={(e) => updateItem(index, "qty_ordered", e.target.value)}
-                                                    className="h-10 w-20 text-right"
+                                                    onChange={(e) =>
+                                                        updateItem(
+                                                            index,
+                                                            'qty_ordered',
+                                                            e.target.value,
+                                                        )
+                                                    }
+                                                    className="w-20 text-right"
                                                 />
                                             </Table.Td>
                                             <Table.Td align="right">
@@ -208,11 +224,20 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                                     step="100"
                                                     aria-label={`Harga ${item.product_title}`}
                                                     value={item.unit_price}
-                                                    onChange={(e) => updateItem(index, "unit_price", e.target.value)}
-                                                    className="h-10 w-28 text-right"
+                                                    onChange={(e) =>
+                                                        updateItem(
+                                                            index,
+                                                            'unit_price',
+                                                            e.target.value,
+                                                        )
+                                                    }
+                                                    className="w-28 text-right"
                                                 />
                                             </Table.Td>
-                                            <Table.Td align="right" className="font-medium text-slate-800 dark:text-slate-200">
+                                            <Table.Td
+                                                align="right"
+                                                className="font-medium text-slate-800 dark:text-slate-200"
+                                            >
                                                 {formatCurrency(item.qty_ordered * item.unit_price)}
                                             </Table.Td>
                                             <Table.Td align="center">
@@ -230,37 +255,43 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                         </Table.Tr>
                                     ))}
                                     <Table.Tr>
-                                        <Table.Td colSpan={3} align="right" className="font-bold text-slate-800 dark:text-slate-200">Total</Table.Td>
-                                        <Table.Td align="right" className="font-bold text-primary-600 dark:text-primary-400">{formatCurrency(total)}</Table.Td>
+                                        <Table.Td
+                                            colSpan={3}
+                                            align="right"
+                                            className="font-bold text-slate-800 dark:text-slate-200"
+                                        >
+                                            Total
+                                        </Table.Td>
+                                        <Table.Td
+                                            align="right"
+                                            className="font-bold text-primary-600 dark:text-primary-400"
+                                        >
+                                            {formatCurrency(total)}
+                                        </Table.Td>
                                         <Table.Td />
                                     </Table.Tr>
                                 </Table.Tbody>
                             </Table>
                         ) : (
                             <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center dark:border-slate-700">
-                                <IconPackage size={40} className="mx-auto text-slate-300 dark:text-slate-600" />
-                                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Cari produk di atas untuk ditambahkan ke PO.</p>
+                                <IconPackage
+                                    size={40}
+                                    className="mx-auto text-slate-300 dark:text-slate-600"
+                                />
+                                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                                    Cari produk di atas untuk ditambahkan ke PO.
+                                </p>
                             </div>
                         )}
                     </Card>
 
                     <div className="flex justify-end gap-3">
-                        <Link
-                            href={route("purchase-orders.index")}
-                            className={buttonStyles({
-                                variant: "secondary",
-                                className: "rounded-xl px-6",
-                            })}
-                        >
+                        <Button as={Link} href={route('purchase-orders.index')}>
                             Batal
-                        </Link>
-                        <Button
-                            type="submit"
-                            loading={processing}
-                            disabled={processing}
-                        >
+                        </Button>
+                        <Button type="submit" loading={processing} disabled={processing}>
                             <IconPlus size={18} />
-                            {processing ? "Menyimpan..." : "Simpan PO"}
+                            {processing ? 'Menyimpan...' : 'Simpan PO'}
                         </Button>
                     </div>
                 </div>

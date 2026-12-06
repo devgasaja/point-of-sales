@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import { Head, Link, useForm } from "@inertiajs/react";
-import AuthBotGuardFields from "@/Components/AuthBotGuardFields";
-import { BrandLogo } from "@/Components/Brand/Logo";
-import { useBrand } from "@/Context/BrandContext";
-import Button, { IconButton } from "@/Components/UI/Button";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import PageHeader from "@/Components/UI/PageHeader";
+import { useEffect, useState } from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import AuthBotGuardFields from '@/Components/AuthBotGuardFields';
+import { BrandLogo } from '@/Components/Brand/Logo';
+import { useBrand } from '@/Context/BrandContext';
+import Button, { IconButton } from '@/Components/UI/Button';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import PageHeader from '@/Components/UI/PageHeader';
 import {
     IconUser,
     IconMail,
@@ -15,30 +15,30 @@ import {
     IconEyeOff,
     IconLoader2,
     IconCheck,
-} from "@tabler/icons-react";
+} from '@tabler/icons-react';
 
 export default function Register({ botGuard }) {
     const brand = useBrand();
-    const honeypotField = botGuard?.honeypot_field || "company_website";
-    const tokenField = botGuard?.token_field || "bot_guard_token";
+    const honeypotField = botGuard?.honeypot_field || 'company_website';
+    const tokenField = botGuard?.token_field || 'bot_guard_token';
     const { data, setData, post, processing, errors, reset } = useForm({
-        name: "",
-        email: "",
-        password: "",
-        password_confirmation: "",
-        [honeypotField]: "",
-        [tokenField]: botGuard?.token || "",
+        name: '',
+        email: '',
+        password: '',
+        password_confirmation: '',
+        [honeypotField]: '',
+        [tokenField]: botGuard?.token || '',
     });
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     useEffect(() => {
-        return () => reset("password", "password_confirmation");
+        return () => reset('password', 'password_confirmation');
     }, [reset]);
 
     const submit = (e) => {
         e.preventDefault();
-        post(route("register"));
+        post(route('register'));
     };
 
     return (
@@ -50,30 +50,23 @@ export default function Register({ botGuard }) {
                 <div className="hidden lg:flex flex-1 bg-gradient-to-br from-primary-500 to-primary-700 items-center justify-center p-12">
                     <div className="max-w-md text-center text-white">
                         <BrandLogo height={80} tone="white" className="mx-auto mb-8" />
-                        <h2 className="text-3xl font-bold mb-4">
-                            Bergabung Bersama Kami
-                        </h2>
+                        <h2 className="text-3xl font-bold mb-4">Bergabung Bersama Kami</h2>
                         <p className="text-lg opacity-90">
                             Mulai kelola bisnis Anda dengan {brand.name}
                             yang modern, cepat, dan mudah digunakan.
                         </p>
                         <div className="mt-8 space-y-3">
-                            {[
-                                "Gratis untuk memulai",
-                                "Setup dalam 5 menit",
-                                "Dukungan penuh",
-                            ].map((feature, i) => (
-                                <div
-                                    key={i}
-                                    className="flex items-center justify-center gap-2 text-sm font-medium"
-                                >
-                                    <IconCheck
-                                        size={18}
-                                        className="text-white/80"
-                                    />
-                                    {feature}
-                                </div>
-                            ))}
+                            {['Gratis untuk memulai', 'Setup dalam 5 menit', 'Dukungan penuh'].map(
+                                (feature, i) => (
+                                    <div
+                                        key={i}
+                                        className="flex items-center justify-center gap-2 text-sm font-medium"
+                                    >
+                                        <IconCheck size={18} className="text-white/80" />
+                                        {feature}
+                                    </div>
+                                ),
+                            )}
                         </div>
                     </div>
                 </div>
@@ -83,10 +76,7 @@ export default function Register({ botGuard }) {
                     <div className="w-full max-w-md">
                         {/* Logo */}
                         <div className="mb-8">
-                            <Link
-                                href="/"
-                                className="inline-flex items-center mb-6"
-                            >
+                            <Link href="/" className="inline-flex items-center mb-6">
                                 <BrandLogo height={48} />
                             </Link>
                             <PageHeader
@@ -96,12 +86,8 @@ export default function Register({ botGuard }) {
                         </div>
 
                         {/* Form */}
-                        <form onSubmit={submit} className="space-y-5">
-                            <AuthBotGuardFields
-                                botGuard={botGuard}
-                                data={data}
-                                setData={setData}
-                            />
+                        <form onSubmit={submit} className="space-y-4">
+                            <AuthBotGuardFields botGuard={botGuard} data={data} setData={setData} />
                             {errors.human && (
                                 <div className="rounded-xl bg-danger-50 px-4 py-3 text-sm text-danger-600 dark:bg-danger-950/40 dark:text-danger-300">
                                     {errors.human}
@@ -117,9 +103,7 @@ export default function Register({ botGuard }) {
                                         id="name"
                                         type="text"
                                         value={data.name}
-                                        onChange={(e) =>
-                                            setData("name", e.target.value)
-                                        }
+                                        onChange={(e) => setData('name', e.target.value)}
                                         placeholder="Nama Anda"
                                         className="h-12 rounded-xl pl-12 pr-4 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
                                     />
@@ -136,9 +120,7 @@ export default function Register({ botGuard }) {
                                         id="email"
                                         type="email"
                                         value={data.email}
-                                        onChange={(e) =>
-                                            setData("email", e.target.value)
-                                        }
+                                        onChange={(e) => setData('email', e.target.value)}
                                         placeholder="nama@email.com"
                                         className="h-12 rounded-xl pl-12 pr-4 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
                                     />
@@ -153,13 +135,9 @@ export default function Register({ botGuard }) {
                                 <Field label="Password" error={errors.password}>
                                     <Input
                                         id="password"
-                                        type={
-                                            showPassword ? "text" : "password"
-                                        }
+                                        type={showPassword ? 'text' : 'password'}
                                         value={data.password}
-                                        onChange={(e) =>
-                                            setData("password", e.target.value)
-                                        }
+                                        onChange={(e) => setData('password', e.target.value)}
                                         placeholder="Minimal 8 karakter"
                                         className="h-12 rounded-xl pl-12 pr-12 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
                                     />
@@ -168,10 +146,10 @@ export default function Register({ botGuard }) {
                                     type="button"
                                     variant="ghost"
                                     size="sm"
-                                    label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
-                                    onClick={() =>
-                                        setShowPassword(!showPassword)
+                                    label={
+                                        showPassword ? 'Sembunyikan password' : 'Tampilkan password'
                                     }
+                                    onClick={() => setShowPassword(!showPassword)}
                                     className="absolute right-3 top-[3.125rem] -translate-y-1/2 text-slate-400 hover:text-slate-600"
                                 >
                                     {showPassword ? (
@@ -193,17 +171,10 @@ export default function Register({ botGuard }) {
                                 >
                                     <Input
                                         id="password_confirmation"
-                                        type={
-                                            showConfirmPassword
-                                                ? "text"
-                                                : "password"
-                                        }
+                                        type={showConfirmPassword ? 'text' : 'password'}
                                         value={data.password_confirmation}
                                         onChange={(e) =>
-                                            setData(
-                                                "password_confirmation",
-                                                e.target.value
-                                            )
+                                            setData('password_confirmation', e.target.value)
                                         }
                                         placeholder="Ulangi password"
                                         className="h-12 rounded-xl pl-12 pr-12 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
@@ -213,12 +184,12 @@ export default function Register({ botGuard }) {
                                     type="button"
                                     variant="ghost"
                                     size="sm"
-                                    label={showConfirmPassword ? "Sembunyikan password" : "Tampilkan password"}
-                                    onClick={() =>
-                                        setShowConfirmPassword(
-                                            !showConfirmPassword
-                                        )
+                                    label={
+                                        showConfirmPassword
+                                            ? 'Sembunyikan password'
+                                            : 'Tampilkan password'
                                     }
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                                     className="absolute right-3 top-[3.125rem] -translate-y-1/2 text-slate-400 hover:text-slate-600"
                                 >
                                     {showConfirmPassword ? (
@@ -238,20 +209,17 @@ export default function Register({ botGuard }) {
                             >
                                 {processing ? (
                                     <>
-                                        <IconLoader2
-                                            size={20}
-                                            className="animate-spin"
-                                        />
+                                        <IconLoader2 size={20} className="animate-spin" />
                                         Memproses...
                                     </>
                                 ) : (
-                                    "Daftar Sekarang"
+                                    'Daftar Sekarang'
                                 )}
                             </Button>
 
                             {/* Login Link */}
                             <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-                                Sudah punya akun?{" "}
+                                Sudah punya akun?{' '}
                                 <Link
                                     href="/login"
                                     className="text-primary-500 hover:text-primary-600 font-semibold"

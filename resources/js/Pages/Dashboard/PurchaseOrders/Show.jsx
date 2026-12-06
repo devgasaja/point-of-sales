@@ -1,111 +1,128 @@
-import { useState } from "react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { Head, Link, router } from "@inertiajs/react";
-import Card from "@/Components/UI/Card";
-import Button, { buttonStyles } from "@/Components/UI/Button";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Table from "@/Components/UI/Table";
-import PageHeader from "@/Components/UI/PageHeader";
-import Badge from "@/Components/UI/Badge";
-import { useAuthorization } from "@/Utils/authorization";
-import { formatCurrency, formatDateTime } from "@/Utils/format";
-import { purchaseOrderStatus, statusMeta } from "@/Utils/status";
+import { useState } from 'react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import { Head, Link, router } from '@inertiajs/react';
+import Card from '@/Components/UI/Card';
+import Button, { buttonStyles } from '@/Components/UI/Button';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Table from '@/Components/UI/Table';
+import PageHeader from '@/Components/UI/PageHeader';
+import Badge from '@/Components/UI/Badge';
+import { useAuthorization } from '@/Utils/authorization';
+import { formatCurrency, formatDateTime } from '@/Utils/format';
+import { purchaseOrderStatus, statusMeta } from '@/Utils/status';
 import {
     IconArrowLeft,
     IconCheck,
     IconCircleX,
     IconPackage,
     IconTruckDelivery,
-} from "@tabler/icons-react";
-import toast from "react-hot-toast";
+} from '@tabler/icons-react';
+import toast from 'react-hot-toast';
 
 export default function Show({ order }) {
     const { can } = useAuthorization();
     const [confirmingCancel, setConfirmingCancel] = useState(false);
-    const canEdit = can("purchase-orders-update");
-    const canCreateReceiving = can("goods-receivings-create");
+    const canEdit = can('purchase-orders-update');
+    const canCreateReceiving = can('goods-receivings-create');
     const orderStatus = statusMeta(purchaseOrderStatus, order.status);
 
     const placeOrder = () => {
-        router.post(route("purchase-orders.place", order.id), {}, {
-            preserveScroll: true,
-            onSuccess: () => toast.success("PO berhasil dipesan"),
-            onError: () => toast.error("Gagal memesan PO"),
-        });
+        router.post(
+            route('purchase-orders.place', order.id),
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => toast.success('PO berhasil dipesan'),
+                onError: () => toast.error('Gagal memesan PO'),
+            },
+        );
     };
 
     const cancelOrder = () => {
-        router.post(route("purchase-orders.cancel", order.id), {}, {
-            preserveScroll: true,
-            onSuccess: () => toast.success("PO dibatalkan"),
-            onError: () => toast.error("Gagal membatalkan PO"),
-        });
+        router.post(
+            route('purchase-orders.cancel', order.id),
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => toast.success('PO dibatalkan'),
+                onError: () => toast.error('Gagal membatalkan PO'),
+            },
+        );
     };
 
-    const canPlace = order.status === "draft" && canEdit;
-    const canCancel = ["draft", "ordered", "partial_received"].includes(order.status) && canEdit;
+    const canPlace = order.status === 'draft' && canEdit;
+    const canCancel = ['draft', 'ordered', 'partial_received'].includes(order.status) && canEdit;
 
     return (
         <>
             <Head title={order.document_number} />
-            <div className="mb-6">
-                <Link
-                    href={route("purchase-orders.index")}
-                    className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
-                >
-                    <IconArrowLeft size={16} />
-                    Kembali ke daftar PO
-                </Link>
-                <PageHeader
-                    title={
-                        <span className="inline-flex items-center gap-2">
-                            {order.document_number}
-                            <Badge tone={orderStatus.tone}>{orderStatus.label}</Badge>
-                        </span>
-                    }
-                    description={
-                        <>
-                            Supplier: {order.supplier?.name || "-"} &bull; Dibuat oleh {order.creator?.name || "-"} &bull; {formatDateTime(order.created_at, { dateStyle: "medium", timeStyle: "short" })}
-                        </>
-                    }
-                    actions={
-                        <>
-                            {canPlace && (
-                                <Button
-                                    type="button"
-                                    onClick={placeOrder}
-                                >
-                                    <IconCheck size={18} />
-                                    Pesan ke Supplier
-                                </Button>
-                            )}
-                            {canCancel && (
-                                <Button
-                                    type="button"
-                                    variant="danger"
-                                    onClick={() => setConfirmingCancel(true)}
-                                >
-                                    <IconCircleX size={18} />
-                                    Batalkan PO
-                                </Button>
-                            )}
-                            {canCreateReceiving && ["ordered", "partial_received"].includes(order.status) && (
+            <Link
+                href={route('purchase-orders.index')}
+                className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
+            >
+                <IconArrowLeft size={16} />
+                Kembali ke daftar PO
+            </Link>
+            <PageHeader
+                title={
+                    <span className="inline-flex items-center gap-2">
+                        {order.document_number}
+                        <Badge tone={orderStatus.tone}>{orderStatus.label}</Badge>
+                    </span>
+                }
+                description={
+                    <>
+                        Supplier: {order.supplier?.name || '-'} &bull; Dibuat oleh{' '}
+                        {order.creator?.name || '-'} &bull;{' '}
+                        {formatDateTime(order.created_at, {
+                            dateStyle: 'medium',
+                            timeStyle: 'short',
+                        })}
+                    </>
+                }
+                actions={
+                    <>
+                        {canPlace && (
+                            <Button type="button" onClick={placeOrder}>
+                                <IconCheck size={18} />
+                                Pesan ke Supplier
+                            </Button>
+                        )}
+                        {canCancel && (
+                            <Button
+                                type="button"
+                                variant="danger"
+                                onClick={() => setConfirmingCancel(true)}
+                            >
+                                <IconCircleX size={18} />
+                                Batalkan PO
+                            </Button>
+                        )}
+                        {canCreateReceiving &&
+                            ['ordered', 'partial_received'].includes(order.status) && (
                                 <Link
-                                    href={route("goods-receivings.create", { purchase_order_id: order.id })}
+                                    href={route('goods-receivings.create', {
+                                        purchase_order_id: order.id,
+                                    })}
                                     className={buttonStyles()}
                                 >
                                     <IconTruckDelivery size={18} />
                                     Terima Barang
                                 </Link>
                             )}
-                        </>
-                    }
-                >
-                    {order.ordered_at && (
-                        <p className="text-sm text-slate-500">Dipesan: {formatDateTime(order.ordered_at, { dateStyle: "medium", timeStyle: "short" })}</p>
-                    )}
-                </PageHeader>
-            </div>
+                    </>
+                }
+            >
+                {order.ordered_at && (
+                    <p className="text-sm text-slate-500">
+                        Dipesan:{' '}
+                        {formatDateTime(order.ordered_at, {
+                            dateStyle: 'medium',
+                            timeStyle: 'short',
+                        })}
+                    </p>
+                )}
+            </PageHeader>
 
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                 <div className="space-y-4">
@@ -129,26 +146,42 @@ export default function Show({ order }) {
                                             <Table.Tr key={item.id}>
                                                 <Table.Td>
                                                     <p className="font-medium text-slate-800 dark:text-slate-200">
-                                                        {item.product?.title || "Produk #" + item.product_id}
+                                                        {item.product?.title ||
+                                                            'Produk #' + item.product_id}
                                                     </p>
-                                                    <p className="text-xs text-slate-500">{item.product?.sku || "-"}</p>
+                                                    <p className="text-xs text-slate-500">
+                                                        {item.product?.sku || '-'}
+                                                    </p>
                                                 </Table.Td>
                                                 <Table.Td>{item.qty_ordered}</Table.Td>
                                                 <Table.Td>{item.qty_received}</Table.Td>
                                                 <Table.Td>
-                                                    <span className={`font-semibold ${remaining > 0 ? "text-warning-600" : "text-success-600"}`}>
+                                                    <span
+                                                        className={`font-semibold ${remaining > 0 ? 'text-warning-600' : 'text-success-600'}`}
+                                                    >
                                                         {remaining}
                                                     </span>
                                                 </Table.Td>
-                                                <Table.Td>{formatCurrency(item.unit_price)}</Table.Td>
-                                                <Table.Td className="font-semibold">{formatCurrency(item.qty_ordered * item.unit_price)}</Table.Td>
+                                                <Table.Td>
+                                                    {formatCurrency(item.unit_price)}
+                                                </Table.Td>
+                                                <Table.Td className="font-semibold">
+                                                    {formatCurrency(
+                                                        item.qty_ordered * item.unit_price,
+                                                    )}
+                                                </Table.Td>
                                             </Table.Tr>
                                         );
                                     })
                                 ) : (
-                                    <Table.Empty colSpan={6} message={
-                                        <div className="text-slate-500 dark:text-slate-400">Tidak ada item pada PO ini.</div>
-                                    }>
+                                    <Table.Empty
+                                        colSpan={6}
+                                        message={
+                                            <div className="text-slate-500 dark:text-slate-400">
+                                                Tidak ada item pada PO ini.
+                                            </div>
+                                        }
+                                    >
                                         <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                             <IconPackage size={28} className="text-slate-400" />
                                         </div>
@@ -172,12 +205,19 @@ export default function Show({ order }) {
                                 <Table.Tbody>
                                     {order.goods_receivings.map((gr) => (
                                         <Table.Tr key={gr.id}>
-                                            <Table.Td className="font-medium">{gr.document_number}</Table.Td>
-                                            <Table.Td>{formatDateTime(gr.received_at, { dateStyle: "medium", timeStyle: "short" })}</Table.Td>
+                                            <Table.Td className="font-medium">
+                                                {gr.document_number}
+                                            </Table.Td>
+                                            <Table.Td>
+                                                {formatDateTime(gr.received_at, {
+                                                    dateStyle: 'medium',
+                                                    timeStyle: 'short',
+                                                })}
+                                            </Table.Td>
                                             <Table.Td>{gr.items?.length || 0}</Table.Td>
                                             <Table.Td>
                                                 <Link
-                                                    href={route("goods-receivings.show", gr.id)}
+                                                    href={route('goods-receivings.show', gr.id)}
                                                     className="text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400"
                                                 >
                                                     Detail
@@ -194,29 +234,41 @@ export default function Show({ order }) {
                 <div className="space-y-4">
                     {order.notes && (
                         <Card>
-                            <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Catatan</h2>
-                            <p className="text-sm text-slate-600 dark:text-slate-400">{order.notes}</p>
+                            <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
+                                Catatan
+                            </h2>
+                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                                {order.notes}
+                            </p>
                         </Card>
                     )}
 
                     {order.payable && (
                         <Card>
-                            <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Hutang Supplier</h2>
+                            <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
+                                Hutang Supplier
+                            </h2>
                             <div className="space-y-2 text-sm">
                                 <div className="flex justify-between">
                                     <span className="text-slate-500">Dokumen</span>
-                                    <span className="font-medium text-slate-800 dark:text-slate-200">{order.payable.document_number}</span>
+                                    <span className="font-medium text-slate-800 dark:text-slate-200">
+                                        {order.payable.document_number}
+                                    </span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-slate-500">Total</span>
-                                    <span className="font-medium text-slate-800 dark:text-slate-200">{formatCurrency(order.payable.total)}</span>
+                                    <span className="font-medium text-slate-800 dark:text-slate-200">
+                                        {formatCurrency(order.payable.total)}
+                                    </span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-slate-500">Dibayar</span>
-                                    <span className="font-medium text-slate-800 dark:text-slate-200">{formatCurrency(order.payable.paid)}</span>
+                                    <span className="font-medium text-slate-800 dark:text-slate-200">
+                                        {formatCurrency(order.payable.paid)}
+                                    </span>
                                 </div>
                                 <Link
-                                    href={route("payables.show", order.payable.id)}
+                                    href={route('payables.show', order.payable.id)}
                                     className="mt-3 inline-flex text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400"
                                 >
                                     Lihat Detail Hutang &rarr;
@@ -226,13 +278,19 @@ export default function Show({ order }) {
                     )}
 
                     <Card>
-                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Informasi</h2>
+                        <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                            Informasi
+                        </h2>
                         <div className="space-y-3 text-sm text-slate-500 dark:text-slate-400">
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
-                                <p className="font-medium text-slate-700 dark:text-slate-200">Alur PO</p>
+                                <p className="font-medium text-slate-700 dark:text-slate-200">
+                                    Alur PO
+                                </p>
                                 <ul className="mt-2 space-y-2">
                                     <li>1. Buat PO dengan status Draft.</li>
-                                    <li>2. Pesan ke supplier untuk mengubah status menjadi Ordered.</li>
+                                    <li>
+                                        2. Pesan ke supplier untuk mengubah status menjadi Ordered.
+                                    </li>
                                     <li>3. Terima barang melalui menu Terima Barang.</li>
                                     <li>4. Hutang supplier akan otomatis tercatat.</li>
                                 </ul>

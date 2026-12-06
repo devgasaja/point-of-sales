@@ -1,22 +1,23 @@
-import { useState } from "react";
-import { Head, Link, useForm } from "@inertiajs/react";
-import FormButton, { buttonStyles } from "@/Components/UI/Button";
-import Card from "@/Components/UI/Card";
-import Checkbox from "@/Components/UI/Checkbox";
-import Field from "@/Components/UI/Field";
-import DateTimeInput from "@/Components/UI/DateTimeInput";
-import Textarea from "@/Components/UI/Textarea";
-import PageHeader from "@/Components/UI/PageHeader";
-import BasicSection from "@/Components/PricingRules/BasicSection";
-import QtyBreakSection from "@/Components/PricingRules/QtyBreakSection";
-import BundleSection from "@/Components/PricingRules/BundleSection";
-import BuyGetSection from "@/Components/PricingRules/BuyGetSection";
-import PreviewSection from "@/Components/PricingRules/PreviewSection";
-import { IconArrowLeft, IconDeviceFloppy } from "@tabler/icons-react";
-import { useTranslation } from "react-i18next";
+﻿import { useState } from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import Button from '@/Components/UI/Button';
+import Card from '@/Components/UI/Card';
+import FormActions from '@/Components/UI/FormActions';
+import Checkbox from '@/Components/UI/Checkbox';
+import Field from '@/Components/UI/Field';
+import DateTimeInput from '@/Components/UI/DateTimeInput';
+import Textarea from '@/Components/UI/Textarea';
+import PageHeader from '@/Components/UI/PageHeader';
+import BasicSection from '@/Components/PricingRules/BasicSection';
+import QtyBreakSection from '@/Components/PricingRules/QtyBreakSection';
+import BundleSection from '@/Components/PricingRules/BundleSection';
+import BuyGetSection from '@/Components/PricingRules/BuyGetSection';
+import PreviewSection from '@/Components/PricingRules/PreviewSection';
+import { IconArrowLeft, IconDeviceFloppy } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Form({
-    mode = "create",
+    mode = 'create',
     rule = null,
     products = [],
     categories = [],
@@ -24,30 +25,26 @@ export default function Form({
     kindOptions = [],
 }) {
     const { t } = useTranslation();
-    const isEdit = mode === "edit";
+    const isEdit = mode === 'edit';
     const { data, setData, post, put, processing, errors } = useForm({
-        name: rule?.name ?? "",
-        kind: rule?.kind ?? "standard_discount",
+        name: rule?.name ?? '',
+        kind: rule?.kind ?? 'standard_discount',
         is_active: Boolean(rule?.is_active ?? true),
         priority: String(rule?.priority ?? 100),
-        target_type: rule?.target_type ?? "all",
-        product_id: rule?.product_id ? String(rule.product_id) : "",
-        category_id: rule?.category_id ? String(rule.category_id) : "",
-        customer_scope: rule?.customer_scope ?? "all",
+        target_type: rule?.target_type ?? 'all',
+        product_id: rule?.product_id ? String(rule.product_id) : '',
+        category_id: rule?.category_id ? String(rule.category_id) : '',
+        customer_scope: rule?.customer_scope ?? 'all',
         eligible_loyalty_tiers: rule?.eligible_loyalty_tiers ?? [],
-        discount_type: rule?.discount_type ?? "percentage",
+        discount_type: rule?.discount_type ?? 'percentage',
         discount_value:
             rule?.discount_value !== undefined && rule?.discount_value !== null
                 ? String(rule.discount_value)
-                : "",
+                : '',
         preview_quantity_multiplier: String(rule?.preview_quantity_multiplier ?? 1),
-        starts_at: rule?.starts_at
-            ? new Date(rule.starts_at).toISOString().slice(0, 16)
-            : "",
-        ends_at: rule?.ends_at
-            ? new Date(rule.ends_at).toISOString().slice(0, 16)
-            : "",
-        notes: rule?.notes ?? "",
+        starts_at: rule?.starts_at ? new Date(rule.starts_at).toISOString().slice(0, 16) : '',
+        ends_at: rule?.ends_at ? new Date(rule.ends_at).toISOString().slice(0, 16) : '',
+        notes: rule?.notes ?? '',
         qty_breaks: rule?.qty_breaks?.length
             ? rule.qty_breaks.map((item) => ({
                   min_qty: String(item.min_qty),
@@ -55,7 +52,7 @@ export default function Form({
                   discount_value: String(item.discount_value),
                   sort_order: String(item.sort_order ?? 0),
               }))
-            : [{ min_qty: "3", discount_type: "fixed_price", discount_value: "", sort_order: "0" }],
+            : [{ min_qty: '3', discount_type: 'fixed_price', discount_value: '', sort_order: '0' }],
         bundle_items: rule?.bundle_items?.length
             ? rule.bundle_items.map((item) => ({
                   product_id: String(item.product_id),
@@ -63,8 +60,8 @@ export default function Form({
                   sort_order: String(item.sort_order ?? 0),
               }))
             : [
-                  { product_id: "", quantity: "1", sort_order: "0" },
-                  { product_id: "", quantity: "1", sort_order: "1" },
+                  { product_id: '', quantity: '1', sort_order: '0' },
+                  { product_id: '', quantity: '1', sort_order: '1' },
               ],
         buy_get_items: rule?.buy_get_items?.length
             ? rule.buy_get_items.map((item) => ({
@@ -74,8 +71,8 @@ export default function Form({
                   sort_order: String(item.sort_order ?? 0),
               }))
             : [
-                  { product_id: "", role: "buy", quantity: "1", sort_order: "0" },
-                  { product_id: "", role: "get", quantity: "1", sort_order: "1" },
+                  { product_id: '', role: 'buy', quantity: '1', sort_order: '0' },
+                  { product_id: '', role: 'get', quantity: '1', sort_order: '1' },
               ],
     });
     const [previewState, setPreviewState] = useState({
@@ -87,11 +84,11 @@ export default function Form({
         event.preventDefault();
 
         if (isEdit) {
-            put(route("pricing-rules.update", rule.id));
+            put(route('pricing-rules.update', rule.id));
             return;
         }
 
-        post(route("pricing-rules.store"));
+        post(route('pricing-rules.store'));
     };
 
     const updateArrayRow = (key, index, field, value) => {
@@ -107,7 +104,7 @@ export default function Form({
     const removeRow = (key, index) => {
         setData(
             key,
-            data[key].filter((_, currentIndex) => currentIndex !== index)
+            data[key].filter((_, currentIndex) => currentIndex !== index),
         );
     };
 
@@ -115,7 +112,7 @@ export default function Form({
         setPreviewState({ loading: true, data: null });
 
         try {
-            const response = await post(route("pricing-rules.preview"), data);
+            const response = await post(route('pricing-rules.preview'), data);
             setPreviewState({ loading: false, data: response.data?.data ?? null });
         } catch {
             setPreviewState({ loading: false, data: null });
@@ -126,25 +123,17 @@ export default function Form({
 
     return (
         <>
-            <Head title={isEdit ? "Edit Promo Harga" : "Buat Promo Harga"} />
+            <Head title={isEdit ? 'Edit Promo Harga' : 'Buat Promo Harga'} />
 
             <div className="w-full">
-                <div className="mb-6">
-                    <Link
-                        href={route("pricing-rules.index")}
-                        className={buttonStyles({
-                            variant: "ghost",
-                            className: "mb-3 px-0",
-                        })}
-                    >
-                        <IconArrowLeft size={18} />
-                        Kembali ke promo harga
-                    </Link>
-                    <PageHeader
-                        title={isEdit ? "Edit Promo Harga" : "Buat Promo Harga"}
-                        description="Kelola promo standar, grosir, bundle, dan buy x get y dalam satu engine."
-                    />
-                </div>
+                <Button as={Link} href={route('pricing-rules.index')}>
+                    <IconArrowLeft size={18} />
+                    Kembali ke promo harga
+                </Button>
+                <PageHeader
+                    title={isEdit ? 'Edit Promo Harga' : 'Buat Promo Harga'}
+                    description="Kelola promo standar, grosir, bundle, dan buy x get y dalam satu engine."
+                />
 
                 <form onSubmit={submit} className="space-y-4">
                     <BasicSection
@@ -191,34 +180,26 @@ export default function Form({
                             <Field label="Mulai">
                                 <DateTimeInput
                                     value={data.starts_at}
-                                    onChange={(event) =>
-                                        setData("starts_at", event.target.value)
-                                    }
+                                    onChange={(event) => setData('starts_at', event.target.value)}
                                 />
                             </Field>
                             <Field label="Berakhir">
                                 <DateTimeInput
                                     value={data.ends_at}
-                                    onChange={(event) =>
-                                        setData("ends_at", event.target.value)
-                                    }
+                                    onChange={(event) => setData('ends_at', event.target.value)}
                                 />
                             </Field>
                             <Field label="Catatan" className="md:col-span-2">
                                 <Textarea
                                     rows="3"
                                     value={data.notes}
-                                    onChange={(event) =>
-                                        setData("notes", event.target.value)
-                                    }
+                                    onChange={(event) => setData('notes', event.target.value)}
                                 />
                             </Field>
                             <Field label="Aktifkan rule ini">
                                 <Checkbox
                                     checked={data.is_active}
-                                    onChange={(event) =>
-                                        setData("is_active", event.target.checked)
-                                    }
+                                    onChange={(event) => setData('is_active', event.target.checked)}
                                 />
                             </Field>
                         </div>
@@ -230,20 +211,15 @@ export default function Form({
                         onPreview={runPreview}
                     />
 
-                    <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
-                        <Link
-                            href={route("pricing-rules.index")}
-                            className={buttonStyles({ variant: "secondary" })}
-                        >
-                            {t("common.buttons.cancel")}
-                        </Link>
-                        <FormButton type="submit" disabled={processing}>
+                    <FormActions>
+                        <Button as={Link} href={route('pricing-rules.index')}>
+                            {t('common.buttons.cancel')}
+                        </Button>
+                        <Button type="submit" disabled={processing}>
                             <IconDeviceFloppy size={18} />
-                            {processing
-                                ? t("common.buttons.saving")
-                                : "Simpan Rule"}
-                        </FormButton>
-                    </div>
+                            {processing ? t('common.buttons.saving') : 'Simpan Rule'}
+                        </Button>
+                    </FormActions>
                 </form>
             </div>
         </>
