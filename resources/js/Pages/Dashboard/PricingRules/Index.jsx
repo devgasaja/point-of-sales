@@ -1,38 +1,34 @@
-import { useState } from "react";
-import { Head, Link, router } from "@inertiajs/react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import { IconButton, buttonStyles } from "@/Components/UI/Button";
-import ConfirmDialog from "@/Components/UI/ConfirmDialog";
-import Field from "@/Components/UI/Field";
-import SearchInput from "@/Components/UI/SearchInput";
-import PageHeader from "@/Components/UI/PageHeader";
-import Table from "@/Components/UI/Table";
-import Pagination from "@/Components/App/Pagination";
-import Select from "@/Components/UI/Select";
-import {
-    IconChartInfographic,
-    IconCirclePlus,
-    IconPencil,
-    IconTrash,
-} from "@tabler/icons-react";
-import { useAuthorization } from "@/Utils/authorization";
-import toast from "react-hot-toast";
-import { formatCurrency } from "@/Utils/format";
+import { useState } from 'react';
+import { Head, Link, router } from '@inertiajs/react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import Card from '@/Components/UI/Card';
+import { IconButton, buttonStyles } from '@/Components/UI/Button';
+import ConfirmDialog from '@/Components/UI/ConfirmDialog';
+import Field from '@/Components/UI/Field';
+import SearchInput from '@/Components/UI/SearchInput';
+import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
+import Pagination from '@/Components/App/Pagination';
+import Select from '@/Components/UI/Select';
+import { IconChartInfographic, IconCirclePlus, IconPencil, IconTrash } from '@tabler/icons-react';
+import { useAuthorization } from '@/Utils/authorization';
+import toast from 'react-hot-toast';
+import { formatCurrency, formatDateTime } from '@/Utils/format';
 
 const discountLabel = (rule) => {
-    if (rule.kind === "bundle_price") {
+    if (rule.kind === 'bundle_price') {
         return `Bundle ${formatCurrency(rule.discount_value)}`;
     }
 
-    if (rule.kind === "buy_x_get_y") {
+    if (rule.kind === 'buy_x_get_y') {
         return `${rule.buy_get_items_count || 0} item rule`;
     }
 
-    if (rule.discount_type === "percentage") {
+    if (rule.discount_type === 'percentage') {
         return `${Number(rule.discount_value)}%`;
     }
 
-    if (rule.discount_type === "fixed_price") {
+    if (rule.discount_type === 'fixed_price') {
         return `Harga ${formatCurrency(rule.discount_value)}`;
     }
 
@@ -40,26 +36,26 @@ const discountLabel = (rule) => {
 };
 
 const targetLabel = (rule) => {
-    if (rule.target_type === "product") return rule.product?.title || "Produk";
-    if (rule.target_type === "category") {
-        return rule.category?.name || "Kategori";
+    if (rule.target_type === 'product') return rule.product?.title || 'Produk';
+    if (rule.target_type === 'category') {
+        return rule.category?.name || 'Kategori';
     }
 
-    return "Semua Produk";
+    return 'Semua Produk';
 };
 
 const customerScopeLabel = (scope) => {
-    if (scope === "walk_in") return "Umum";
-    if (scope === "registered") return "Pelanggan";
-    if (scope === "member") return "Member";
-    return "Semua";
+    if (scope === 'walk_in') return 'Umum';
+    if (scope === 'registered') return 'Pelanggan';
+    if (scope === 'member') return 'Member';
+    return 'Semua';
 };
 
 const kindLabel = (kind) => {
-    if (kind === "qty_break") return "Grosir";
-    if (kind === "bundle_price") return "Bundle";
-    if (kind === "buy_x_get_y") return "BXGY";
-    return "Standar";
+    if (kind === 'qty_break') return 'Grosir';
+    if (kind === 'bundle_price') return 'Bundle';
+    if (kind === 'buy_x_get_y') return 'BXGY';
+    return 'Standar';
 };
 
 export default function Index({ rules, filters, summary = {}, recentAudits = [] }) {
@@ -69,15 +65,15 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
 
     const handleFilterChange = (key, value) => {
         router.get(
-            route("pricing-rules.index"),
+            route('pricing-rules.index'),
             { ...filters, [key]: value },
-            { preserveState: true, replace: true }
+            { preserveState: true, replace: true },
         );
     };
 
     const handleDelete = () => {
-        router.delete(route("pricing-rules.destroy", confirming.id));
-        toast.success("Data berhasil dihapus!");
+        router.delete(route('pricing-rules.destroy', confirming.id));
+        toast.success('Data berhasil dihapus!');
         setConfirming(null);
     };
 
@@ -91,11 +87,11 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                     title="Promo Harga"
                     description="Atur diskon dan harga otomatis untuk POS."
                     actions={
-                        can("pricing-rules-create") && (
+                        can('pricing-rules-create') && (
                             <Link
-                                href={route("pricing-rules.create")}
+                                href={route('pricing-rules.create')}
                                 className={buttonStyles({
-                                    className: "shadow-lg shadow-primary-500/30",
+                                    className: 'shadow-lg shadow-primary-500/30',
                                 })}
                             >
                                 <IconCirclePlus size={18} />
@@ -107,32 +103,29 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
 
                 <div className="mb-4 grid gap-3 md:grid-cols-4">
                     {[
-                        { label: "Aktif", value: summary.active || 0 },
-                        { label: "Terjadwal", value: summary.scheduled || 0 },
-                        { label: "Expired", value: summary.expired || 0 },
-                        { label: "Inactive", value: summary.inactive || 0 },
+                        { label: 'Aktif', value: summary.active || 0 },
+                        { label: 'Terjadwal', value: summary.scheduled || 0 },
+                        { label: 'Expired', value: summary.expired || 0 },
+                        { label: 'Inactive', value: summary.inactive || 0 },
                     ].map((item) => (
-                        <div
-                            key={item.label}
-                            className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-                        >
+                        <Card key={item.label}>
                             <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
                                 {item.label}
                             </p>
                             <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
                                 {item.value}
                             </p>
-                        </div>
+                        </Card>
                     ))}
                 </div>
 
-                <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
-                        <div className="md:col-span-2">
+                <Card className="mb-4">
+                    <div className="grid grid-cols-1 gap-3 lg:grid-cols-5">
+                        <div className="lg:col-span-2">
                             <SearchInput
-                                value={filters.search || ""}
+                                value={filters.search || ''}
                                 onChange={(event) =>
-                                    handleFilterChange("search", event.target.value)
+                                    handleFilterChange('search', event.target.value)
                                 }
                                 label="Cari rule"
                                 placeholder="Cari nama rule..."
@@ -140,11 +133,10 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                         </div>
                         <Field label="Status">
                             <Select
-                                value={filters.status || ""}
+                                value={filters.status || ''}
                                 onChange={(event) =>
-                                    handleFilterChange("status", event.target.value)
+                                    handleFilterChange('status', event.target.value)
                                 }
-                                className="h-11"
                             >
                                 <option value="">Semua Status</option>
                                 <option value="active">Aktif</option>
@@ -153,11 +145,10 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                         </Field>
                         <Field label="Target">
                             <Select
-                                value={filters.target_type || ""}
+                                value={filters.target_type || ''}
                                 onChange={(event) =>
-                                    handleFilterChange("target_type", event.target.value)
+                                    handleFilterChange('target_type', event.target.value)
                                 }
-                                className="h-11"
                             >
                                 <option value="">Semua Target</option>
                                 <option value="all">Semua Produk</option>
@@ -167,11 +158,8 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                         </Field>
                         <Field label="Jenis">
                             <Select
-                                value={filters.kind || ""}
-                                onChange={(event) =>
-                                    handleFilterChange("kind", event.target.value)
-                                }
-                                className="h-11"
+                                value={filters.kind || ''}
+                                onChange={(event) => handleFilterChange('kind', event.target.value)}
                             >
                                 <option value="">Semua Jenis</option>
                                 <option value="standard_discount">Standar</option>
@@ -181,7 +169,7 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                             </Select>
                         </Field>
                     </div>
-                </div>
+                </Card>
 
                 <Table.Card title="Daftar Rule Pricing">
                     <Table>
@@ -215,8 +203,8 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                                     </p>
                                                     <p className="text-xs text-slate-500 dark:text-slate-400">
                                                         {rule.starts_at
-                                                            ? new Date(rule.starts_at).toLocaleString("id-ID")
-                                                            : "Tanpa jadwal mulai"}
+                                                            ? formatDateTime(rule.starts_at)
+                                                            : 'Tanpa jadwal mulai'}
                                                     </p>
                                                 </div>
                                             </div>
@@ -235,11 +223,11 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                         <Table.Td>
                                             <span
                                                 className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
-                                                    rule.status_label === "active"
-                                                        ? "bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400"
-                                                        : rule.status_label === "scheduled"
-                                                          ? "bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
-                                                          : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                                    rule.status_label === 'active'
+                                                        ? 'bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400'
+                                                        : rule.status_label === 'scheduled'
+                                                          ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300'
+                                                          : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                                                 }`}
                                             >
                                                 {rule.status_label}
@@ -247,15 +235,15 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                         </Table.Td>
                                         <Table.Td className="text-center">
                                             <div className="flex items-center justify-center gap-2">
-                                                {can("pricing-rules-update") && (
+                                                {can('pricing-rules-update') && (
                                                     <Link
-                                                        href={route("pricing-rules.edit", rule.id)}
+                                                        href={route('pricing-rules.edit', rule.id)}
                                                         className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
                                                     >
                                                         <IconPencil size={16} />
                                                     </Link>
                                                 )}
-                                                {can("pricing-rules-delete") && (
+                                                {can('pricing-rules-delete') && (
                                                     <IconButton
                                                         label={`Hapus ${rule.name}`}
                                                         variant="secondary"
@@ -270,10 +258,7 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                     </Table.Tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={8}
-                                    message="Belum ada rule promo harga."
-                                >
+                                <Table.Empty colSpan={8} message="Belum ada rule promo harga.">
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconChartInfographic
                                             size={28}
@@ -289,7 +274,7 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                 {rules.last_page > 1 && <Pagination links={rules.links} />}
 
                 {recentAudits.length > 0 && (
-                    <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <Card className="mt-6">
                         <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                             Aktivitas Promo Terbaru
                         </h2>
@@ -308,12 +293,12 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                         </p>
                                     </div>
                                     <span className="text-xs text-slate-500 dark:text-slate-400">
-                                        {new Date(audit.created_at).toLocaleString("id-ID")}
+                                        {formatDateTime(audit.created_at)}
                                     </span>
                                 </div>
                             ))}
                         </div>
-                    </div>
+                    </Card>
                 )}
             </div>
 

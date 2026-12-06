@@ -10,7 +10,7 @@ import { IconBuildingStore } from "@tabler/icons-react";
  */
 export default function BrandIdentityTab({ data, setData, errors }) {
     return (
-        <div className="space-y-6">
+        <div className="space-y-4">
             <section className="space-y-4">
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
                     <IconBuildingStore size={18} />

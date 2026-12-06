@@ -45,7 +45,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                 </p>
             </header>
 
-            <form onSubmit={updatePassword} className="mt-6 space-y-6">
+            <form onSubmit={updatePassword} className="mt-6 space-y-4">
                 <Field label="Current Password" error={errors.current_password}>
                     <Input
                         ref={currentPasswordInput}

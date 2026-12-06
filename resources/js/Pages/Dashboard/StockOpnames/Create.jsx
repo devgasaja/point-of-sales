@@ -1,6 +1,7 @@
 
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, useForm, usePage } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Select from "@/Components/UI/Select";
@@ -40,13 +41,12 @@ export default function Create({ warehouses = [] }) {
             </div>
 
             <form onSubmit={submit} className="max-w-3xl">
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <Card>
                     <div className="mb-4">
                         <Field label="Gudang / Cabang">
                             <Select
                                 value={data.warehouse_id}
                                 onChange={(e) => setData("warehouse_id", e.target.value)}
-                                className="h-11"
                             >
                                 {warehouses.map((w) => (
                                     <option key={w.id} value={w.id}>
@@ -76,7 +76,7 @@ export default function Create({ warehouses = [] }) {
                             {processing ? "Menyimpan..." : "Buat Sesi"}
                         </Button>
                     </div>
-                </div>
+                </Card>
             </form>
         </>
     );

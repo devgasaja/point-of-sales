@@ -113,7 +113,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
         <>
             <Head title="Riwayat Transaksi" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Riwayat Transaksi"
                     description={`${transactions?.total || 0} transaksi tercatat`}

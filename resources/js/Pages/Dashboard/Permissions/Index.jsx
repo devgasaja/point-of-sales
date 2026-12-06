@@ -2,6 +2,7 @@ import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, router, usePage } from "@inertiajs/react";
 import { IconDatabaseOff, IconShield } from "@tabler/icons-react";
+import Card from "@/Components/UI/Card";
 import SearchInput from "@/Components/UI/SearchInput";
 import PageHeader from "@/Components/UI/PageHeader";
 import Pagination from "@/Components/App/Pagination";
@@ -41,10 +42,7 @@ export default function Index() {
             {permissions.data.length > 0 ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                     {permissions.data.map((permission, i) => (
-                        <div
-                            key={permission.id || i}
-                            className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:shadow-md hover:border-primary-300 dark:hover:border-primary-700 transition-all"
-                        >
+                        <Card key={permission.id || i} className="hover:shadow-md hover:border-primary-300 dark:hover:border-primary-700 transition-all">
                             <div className="flex items-center gap-2">
                                 <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
                                     <IconShield
@@ -56,11 +54,11 @@ export default function Index() {
                                     {permission.name}
                                 </span>
                             </div>
-                        </div>
+                        </Card>
                     ))}
                 </div>
             ) : (
-                <div className="flex flex-col items-center justify-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <Card className="flex flex-col items-center justify-center py-16">
                     <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
                         <IconDatabaseOff
                             size={32}
@@ -74,7 +72,7 @@ export default function Index() {
                     <p className="text-sm text-slate-500 dark:text-slate-400">
                         Hak akses tidak ditemukan.
                     </p>
-                </div>
+                </Card>
             )}
 
             {permissions.last_page !== 1 && (

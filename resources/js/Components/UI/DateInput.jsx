@@ -128,7 +128,7 @@ export default function DateInput({
                 aria-required={required || undefined}
                 onClick={() => setOpen((current) => !current)}
                 className={cn(
-                    'flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 disabled:bg-slate-50 disabled:text-slate-500 dark:bg-slate-800 dark:focus:border-primary-400 dark:disabled:bg-slate-900 dark:disabled:text-slate-500',
+                    'flex h-11 w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-0 text-left text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 disabled:bg-slate-50 disabled:text-slate-500 dark:bg-slate-800 dark:focus:border-primary-400 dark:disabled:bg-slate-900 dark:disabled:text-slate-500',
                     selectedDate ? 'text-slate-900 dark:text-slate-100' : 'text-slate-400',
                     invalid ? 'border-danger-400 dark:border-danger-400' : 'border-slate-300 dark:border-slate-600',
                     className,

@@ -1,6 +1,7 @@
 
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Table from "@/Components/UI/Table";
 import PageHeader from "@/Components/UI/PageHeader";
 import { formatCurrency, formatDateTime } from "@/Utils/format";
@@ -84,14 +85,14 @@ export default function Show({ receiving }) {
                     </Table>
                 </Table.Card>
 
-                <div className="space-y-6">
+                <div className="space-y-4">
                     {receiving.notes && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card>
                             <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Catatan</h2>
                             <p className="text-sm text-slate-600 dark:text-slate-400">{receiving.notes}</p>
-                        </div>
+                        </Card>
                     )}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Informasi</h2>
                         <div className="space-y-2 text-sm">
                             <div className="flex justify-between">
@@ -116,7 +117,7 @@ export default function Show({ receiving }) {
                                 <span className="font-medium text-slate-800 dark:text-slate-200">{receiving.receiver?.name || "-"}</span>
                             </div>
                         </div>
-                    </div>
+                    </Card>
                 </div>
             </div>
         </>

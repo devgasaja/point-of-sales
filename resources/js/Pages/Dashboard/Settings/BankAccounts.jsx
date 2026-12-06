@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 import { useAuthorization } from "@/Utils/authorization";
+import Card from "@/Components/UI/Card";
 import { IconButton, buttonStyles } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import PageHeader from "@/Components/UI/PageHeader";
@@ -45,8 +46,8 @@ export default function BankAccounts({ bankAccounts = [] }) {
                 description="Kelola rekening bank untuk pembayaran transfer"
             />
 
-            <div className="max-w-3xl space-y-6">
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="max-w-3xl space-y-4">
+                <Card className="overflow-hidden">
                     <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                         <h3 className="font-semibold text-slate-800 dark:text-white">
                             Daftar Rekening ({bankAccounts.length})
@@ -137,7 +138,7 @@ export default function BankAccounts({ bankAccounts = [] }) {
                             </p>
                         </div>
                     )}
-                </div>
+                </Card>
 
                 <ConfirmDialog
                     open={Boolean(confirming)}

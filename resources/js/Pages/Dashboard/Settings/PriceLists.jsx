@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Head, Link, router, usePage } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Field from "@/Components/UI/Field";
@@ -53,7 +54,7 @@ export default function PriceLists({ priceLists }) {
     return (
         <>
             <Head title="Price List" />
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Price List"
                     description="Harga khusus per kelompok pelanggan"
@@ -65,20 +66,20 @@ export default function PriceLists({ priceLists }) {
                 />
 
                 {showForm && (
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                    <Card>
                         <h3 className="font-semibold mb-4">{editing ? "Edit Price List" : "Price List Baru"}</h3>
                         <form onSubmit={handleSubmit} className="space-y-4 max-w-lg">
                             <div className="grid grid-cols-2 gap-4">
                                 <Field label="Nama" required>
-                                    <Input value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="h-11" required />
+                                    <Input value={form.name} onChange={e => setForm({...form, name: e.target.value})}required />
                                 </Field>
                                 <Field label="Slug" required>
-                                    <Input value={form.slug} onChange={e => setForm({...form, slug: e.target.value})} className="h-11" required disabled={!!editing} />
+                                    <Input value={form.slug} onChange={e => setForm({...form, slug: e.target.value})}required disabled={!!editing} />
                                 </Field>
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <Field label="Kelompok">
-                                    <Select value={form.customer_scope} onChange={e => setForm({...form, customer_scope: e.target.value})} className="h-11">
+                                    <Select value={form.customer_scope} onChange={e => setForm({...form, customer_scope: e.target.value})}>
                                         <option value="all">Semua Pelanggan</option>
                                         <option value="walk_in">Walk-in</option>
                                         <option value="registered">Terdaftar</option>
@@ -86,7 +87,7 @@ export default function PriceLists({ priceLists }) {
                                     </Select>
                                 </Field>
                                 <Field label="Prioritas">
-                                    <Input type="number" value={form.priority} onChange={e => setForm({...form, priority: parseInt(e.target.value) || 0})} className="h-11" />
+                                    <Input type="number" value={form.priority} onChange={e => setForm({...form, priority: parseInt(e.target.value) || 0})}/>
                                 </Field>
                             </div>
                             <Field label="Catatan">
@@ -97,10 +98,10 @@ export default function PriceLists({ priceLists }) {
                                 <Button variant="secondary" onClick={resetForm}>{t("common.buttons.cancel")}</Button>
                             </div>
                         </form>
-                    </div>
+                    </Card>
                 )}
 
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <Card className="overflow-hidden">
                     {priceLists.length > 0 ? (
                         <div className="divide-y">
                             {priceLists.map(pl => (
@@ -139,7 +140,7 @@ export default function PriceLists({ priceLists }) {
                     ) : (
                         <div className="p-8 text-center text-slate-400">Belum ada price list.</div>
                     )}
-                </div>
+                </Card>
 
                 <ConfirmDialog
                     open={Boolean(confirming)}

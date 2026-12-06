@@ -211,12 +211,6 @@ class SettingController extends Controller
             'legal_privacy_url',
             'locale',
             'timezone',
-            'currency_code',
-            'currency_symbol',
-            'currency_position',
-            'currency_decimals',
-            'currency_thousands_sep',
-            'currency_decimal_sep',
             'date_format',
             'theme_color',
         ];

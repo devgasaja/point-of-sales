@@ -28,21 +28,42 @@ describe('Table', () => {
         expect(screen.getByText('Daftar Hutang')).toBeInTheDocument();
         expect(screen.getByText('Hutang supplier')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Filter' })).toBeInTheDocument();
-        expect(screen.getByText('Daftar Hutang').closest('div.rounded-2xl')).toHaveClass(
+        expect(screen.getByText('Daftar Hutang').closest('div.rounded-xl')).toHaveClass(
             'border',
             'shadow-sm',
             'overflow-hidden',
         );
         expect(screen.getByText('Daftar Hutang').closest('div.border-b')).toHaveClass(
-            'px-5',
-            'py-4',
+            'px-4',
+            'py-3',
         );
         expect(screen.getByRole('table').parentElement).toHaveClass('overflow-x-auto');
         expect(screen.getByRole('table').parentElement).not.toHaveClass('border');
-        expect(screen.getByRole('columnheader', { name: 'Dokumen' })).toHaveClass('h-12', 'text-left');
+        expect(screen.getByRole('columnheader', { name: 'Dokumen' })).toHaveClass('h-11', 'text-left');
         expect(screen.getByRole('columnheader', { name: 'Total' })).toHaveClass('text-right');
-        expect(screen.getByRole('cell', { name: '10.000' })).toHaveClass('py-3.5', 'text-right');
+        expect(screen.getByRole('cell', { name: '10.000' })).toHaveClass('py-3', 'text-right');
     });
+
+    it('compacts every cell when density is sm', () => {
+        render(
+            <Table density="sm">
+                <Table.Thead>
+                    <Table.Tr>
+                        <Table.Th>Nama</Table.Th>
+                    </Table.Tr>
+                </Table.Thead>
+                <Table.Tbody>
+                    <Table.Tr>
+                        <Table.Td>Kopi</Table.Td>
+                    </Table.Tr>
+                </Table.Tbody>
+            </Table>,
+        );
+
+        expect(screen.getByRole('columnheader', { name: 'Nama' })).toHaveClass('h-9');
+        expect(screen.getByRole('cell', { name: 'Kopi' })).toHaveClass('py-2');
+    });
+
 
     it('renders an empty row with the message', () => {
         render(

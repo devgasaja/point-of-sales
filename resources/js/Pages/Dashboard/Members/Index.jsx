@@ -1,5 +1,6 @@
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import Pagination from "@/Components/App/Pagination";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Table from "@/Components/UI/Table";
 import Select from "@/Components/UI/Select";
@@ -73,7 +74,7 @@ export default function Index({ members, filters, tierOptions, summary }) {
                     }
                 />
 
-                <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <Card className="mb-4">
                     <div className="flex flex-col gap-3 md:flex-row md:items-end">
                         <div className="w-full md:max-w-md">
                             <SearchInput
@@ -83,7 +84,6 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                 }
                                 label="Cari member"
                                 placeholder="Cari nama member atau nomor anggota..."
-                                inputClassName="h-11"
                             />
                         </div>
 
@@ -93,7 +93,6 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                 onChange={(event) =>
                                     handleFilterChange("tier", event.target.value)
                                 }
-                                className="h-11"
                             >
                                 <option value="">Semua Tier</option>
                                 {tierOptions.map((tier) => (
@@ -110,7 +109,6 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                 onChange={(event) =>
                                     handleFilterChange("status", event.target.value)
                                 }
-                                className="h-11"
                             >
                                 <option value="active">Member Aktif</option>
                                 <option value="inactive">Member Nonaktif</option>
@@ -118,14 +116,11 @@ export default function Index({ members, filters, tierOptions, summary }) {
                             </Select>
                         </Field>
                     </div>
-                </div>
+                </Card>
 
                 <div className="mb-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     {summaryCards.map((card) => (
-                        <div
-                            key={card.label}
-                            className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-                        >
+                        <Card key={card.label}>
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 {card.label}
                             </p>
@@ -135,7 +130,7 @@ export default function Index({ members, filters, tierOptions, summary }) {
                             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                                 {card.helper}
                             </p>
-                        </div>
+                        </Card>
                     ))}
                 </div>
 
@@ -221,7 +216,7 @@ export default function Index({ members, filters, tierOptions, summary }) {
                 </Table.Card>
 
                 {summary?.top_member ? (
-                    <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <Card className="mt-4">
                         <div className="flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-950/40 dark:text-primary-300">
                                 <IconCrown size={20} />
@@ -235,7 +230,7 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </Card>
                 ) : null}
 
                 {members.last_page > 1 ? <Pagination links={members.links} /> : null}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -91,15 +92,14 @@ export default function Create({ suppliers, products, warehouses = [] }) {
             </div>
 
             <form onSubmit={submit} className="max-w-5xl">
-                <div className="space-y-6">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="space-y-4">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Informasi PO</h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                             <Field label="Supplier">
                                 <Select
                                     value={data.supplier_id}
                                     onChange={(e) => setData("supplier_id", e.target.value)}
-                                    className="h-11"
                                 >
                                     <option value="">Pilih Supplier</option>
                                     {suppliers.map((s) => (
@@ -111,7 +111,6 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                 <Select
                                     value={data.warehouse_id}
                                     onChange={(e) => setData("warehouse_id", e.target.value)}
-                                    className="h-11"
                                 >
                                     <option value="">Pilih Gudang</option>
                                     {warehouses.map((w) => (
@@ -125,7 +124,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     value={data.document_number}
                                     onChange={(e) => setData("document_number", e.target.value)}
                                     placeholder="Kosongkan untuk auto-generate"
-                                    className="h-11"
+
                                 />
                             </Field>
                             <Field label="Catatan" error={errors.notes}>
@@ -134,13 +133,13 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     value={data.notes}
                                     onChange={(e) => setData("notes", e.target.value)}
                                     placeholder="Catatan PO"
-                                    className="h-11"
+
                                 />
                             </Field>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Item Pembelian</h2>
                         <div className="mb-4 flex gap-3">
                             <Field label="Cari Produk" className="flex-1">
@@ -149,7 +148,6 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     onChange={(e) => setSearchProduct(e.target.value)}
                                     placeholder="Cari produk untuk ditambahkan..."
                                     className="flex-1"
-                                    inputClassName="h-11"
                                 />
                             </Field>
                         </div>
@@ -244,7 +242,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Cari produk di atas untuk ditambahkan ke PO.</p>
                             </div>
                         )}
-                    </div>
+                    </Card>
 
                     <div className="flex justify-end gap-3">
                         <Link

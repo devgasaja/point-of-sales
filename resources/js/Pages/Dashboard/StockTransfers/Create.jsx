@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -68,15 +69,14 @@ export default function Create({ warehouses, products }) {
             </div>
 
             <form onSubmit={submit} className="max-w-5xl">
-                <div className="space-y-6">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="space-y-4">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Informasi Transfer</h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                             <Field label="Gudang Asal" error={errors.source_warehouse_id}>
                                 <Select
                                     value={data.source_warehouse_id}
                                     onChange={(e) => setData({ ...data, source_warehouse_id: e.target.value })}
-                                    className="h-11"
                                 >
                                     <option value="">Pilih Gudang</option>
                                     {warehouses.map((w) => (<option key={w.id} value={w.id}>{w.code} — {w.name}</option>))}
@@ -86,7 +86,6 @@ export default function Create({ warehouses, products }) {
                                 <Select
                                     value={data.destination_warehouse_id}
                                     onChange={(e) => setData({ ...data, destination_warehouse_id: e.target.value })}
-                                    className="h-11"
                                 >
                                     <option value="">Pilih Gudang</option>
                                     {warehousesExcept(data.source_warehouse_id).map((w) => (<option key={w.id} value={w.id}>{w.code} — {w.name}</option>))}
@@ -98,7 +97,7 @@ export default function Create({ warehouses, products }) {
                                     value={data.document_number}
                                     onChange={(e) => setData("document_number", e.target.value)}
                                     placeholder="Kosongkan auto-generate"
-                                    className="h-11"
+
                                 />
                             </Field>
                             <Field label="Catatan">
@@ -107,13 +106,13 @@ export default function Create({ warehouses, products }) {
                                     value={data.notes}
                                     onChange={(e) => setData("notes", e.target.value)}
                                     placeholder="Opsional"
-                                    className="h-11"
+
                                 />
                             </Field>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Item Transfer</h2>
                         <div className="mb-4">
                             <Field label="Cari Produk">
@@ -121,7 +120,6 @@ export default function Create({ warehouses, products }) {
                                     value={searchProduct}
                                     onChange={(e) => setSearchProduct(e.target.value)}
                                     placeholder="Cari produk untuk ditambahkan..."
-                                    inputClassName="h-11"
                                 />
                             </Field>
                         </div>
@@ -185,7 +183,7 @@ export default function Create({ warehouses, products }) {
                                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Cari produk di atas untuk ditambahkan ke transfer.</p>
                             </div>
                         )}
-                    </div>
+                    </Card>
 
                     <div className="flex justify-end gap-3">
                         <Link href={route("stock-transfers.index")} className={buttonStyles({ variant: "secondary" })}>Batal</Link>

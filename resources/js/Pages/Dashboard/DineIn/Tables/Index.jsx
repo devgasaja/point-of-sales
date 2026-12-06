@@ -259,7 +259,7 @@ export default function Index({
                             ? "Coba ubah filter area atau status."
                             : "Tambahkan meja dine-in pertama Anda."
                     }
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                    card
                     action={
                         canCreate &&
                         !filterArea &&
@@ -380,7 +380,7 @@ export default function Index({
                     icon={IconDatabaseOff}
                     title="Belum Ada Meja"
                     description="Tambahkan meja dine-in pertama Anda."
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                    card
                     action={
                         canCreate && (
                             <Button onClick={openCreate}>

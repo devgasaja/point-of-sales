@@ -265,7 +265,7 @@ export default function Dashboard({
         <>
             <Head title="Dashboard" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 {/* Header */}
                 <div data-tour="dashboard-header">
                     <PageHeader

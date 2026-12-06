@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, useForm, usePage } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -120,8 +121,8 @@ export default function Create({ suppliers, goodsReceivings, products }) {
             </div>
 
             <form onSubmit={submit} className="max-w-5xl">
-                <div className="space-y-6">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="space-y-4">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Informasi Retur</h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                             <Field label="Supplier" error={errors.supplier_id}>
@@ -131,7 +132,6 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                         setData({ supplier_id: e.target.value, goods_receiving_id: "", payable_id: "", items: [] });
                                         setSelectedGrId("");
                                     }}
-                                    className="h-11"
                                 >
                                     <option value="">Pilih Supplier</option>
                                     {suppliers.map((s) => (
@@ -147,7 +147,6 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                         setData("goods_receiving_id", e.target.value);
                                     }}
                                     disabled={!data.supplier_id}
-                                    className="h-11"
                                 >
                                     <option value="">Tidak terkait GR</option>
                                     {goodsReceivings.map((gr) => (
@@ -163,13 +162,13 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                     value={data.notes}
                                     onChange={(e) => setData("notes", e.target.value)}
                                     placeholder="Catatan retur"
-                                    className="h-11"
+
                                 />
                             </Field>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Item Retur</h2>
 
                         {selectedGr && (
@@ -212,7 +211,6 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                     onChange={(e) => setSearchProduct(e.target.value)}
                                     placeholder="Cari produk untuk ditambahkan..."
                                     className="flex-1"
-                                    inputClassName="h-11"
                                 />
                             </Field>
                         </div>
@@ -318,7 +316,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                 </p>
                             </div>
                         )}
-                    </div>
+                    </Card>
 
                     <div className="flex justify-end gap-3">
                         <Link

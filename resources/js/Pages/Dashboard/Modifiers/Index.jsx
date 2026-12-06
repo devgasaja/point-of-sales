@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, router, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton } from "@/Components/UI/Button";
 import Checkbox from "@/Components/UI/Checkbox";
 import Field from "@/Components/UI/Field";
@@ -19,10 +20,12 @@ import {
 } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import { formatCurrency } from "@/Utils/format";
 
 const formatDelta = (value) => {
-    const amount = new Intl.NumberFormat("id-ID").format(Math.abs(value));
-    return `${value >= 0 ? "+" : "-"}Rp${amount}`;
+    const sign = value >= 0 ? "+" : "-";
+
+    return `${sign}${formatCurrency(Math.abs(value))}`;
 };
 
 export default function Index({ groups }) {
@@ -189,10 +192,7 @@ export default function Index({ groups }) {
             {groups.length > 0 ? (
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                     {groups.map((group) => (
-                        <div
-                            key={group.id}
-                            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5"
-                        >
+                        <Card key={group.id}>
                             <div className="flex items-start justify-between gap-3">
                                 <div>
                                     <div className="flex items-center gap-2">
@@ -306,11 +306,11 @@ export default function Index({ groups }) {
                                     Tambah Opsi
                                 </Button>
                             )}
-                        </div>
+                        </Card>
                     ))}
                 </div>
             ) : (
-                <div className="flex flex-col items-center justify-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <Card className="flex flex-col items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
@@ -326,7 +326,7 @@ export default function Index({ groups }) {
                             Tambah Grup
                         </Button>
                     )}
-                </div>
+                </Card>
             )}
 
             <Modal

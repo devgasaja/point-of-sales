@@ -3,6 +3,7 @@ import { Menu, Transition } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 import { IconCheck, IconLanguage, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "@/Context/ThemeSwitcherContext";
+import Button, { IconButton } from "@/Components/UI/Button";
 
 const LANGUAGES = [
     { code: "id", label: "Indonesia", short: "ID" },
@@ -32,10 +33,10 @@ export function ThemeToggle() {
     const label = darkMode ? t("nav.themeToLight") : t("nav.themeToDark");
 
     return (
-        <button
-            type="button"
+        <IconButton
+            label={label}
+            variant="ghost"
             onClick={themeSwitcher}
-            aria-label={label}
             title={label}
             className={BUTTON_CLASS}
         >
@@ -44,7 +45,7 @@ export function ThemeToggle() {
             ) : (
                 <IconMoon size={20} strokeWidth={1.5} />
             )}
-        </button>
+        </IconButton>
     );
 }
 
@@ -80,14 +81,14 @@ export function LanguageMenu() {
                     {LANGUAGES.map((lang) => (
                         <Menu.Item key={lang.code} as={Fragment}>
                             {({ active }) => (
-                                <button
-                                    type="button"
+                                <Menu.Item
+                                    as={Button}
                                     onClick={() => applyLanguage(i18n, lang.code)}
-                                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 text-sm rounded-lg transition-colors ${
-                                        active ? "bg-slate-100 dark:bg-slate-700" : ""
-                                    } ${
+                                    variant="ghost"
+                                    fullWidth
+                                    className={`h-auto justify-between gap-3 px-3 py-2 text-sm font-normal ${
                                         current.code === lang.code
-                                            ? "text-primary-600 dark:text-primary-400 font-semibold"
+                                            ? "font-semibold text-primary-600 dark:text-primary-400"
                                             : "text-slate-700 dark:text-slate-200"
                                     }`}
                                 >
@@ -95,7 +96,7 @@ export function LanguageMenu() {
                                     {current.code === lang.code && (
                                         <IconCheck size={14} strokeWidth={2} />
                                     )}
-                                </button>
+                                </Menu.Item>
                             )}
                         </Menu.Item>
                     ))}

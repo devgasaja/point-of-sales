@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Head, Link, useForm, usePage } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -184,7 +185,7 @@ export default function Form({ mode = "create", member = null }) {
                     />
                 </div>
 
-                <form onSubmit={submit} className="space-y-6">
+                <form onSubmit={submit} className="space-y-4">
                     <div className="rounded-2xl border border-primary-100 bg-primary-50/70 p-4 dark:border-primary-900/40 dark:bg-primary-950/20">
                         <div className="flex items-start gap-3">
                             <div className="mt-0.5 rounded-xl bg-white/80 p-2 text-primary-600 dark:bg-slate-900/70 dark:text-primary-300">
@@ -201,7 +202,7 @@ export default function Form({ mode = "create", member = null }) {
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="mb-4 flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-950/40 dark:text-primary-300">
                                 <IconCrown size={22} />
@@ -292,9 +293,9 @@ export default function Form({ mode = "create", member = null }) {
                                 </Field>
                             </div>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                             Wilayah & Alamat
                         </h2>
@@ -385,7 +386,7 @@ export default function Form({ mode = "create", member = null }) {
                                 />
                             </Field>
                         </div>
-                    </div>
+                    </Card>
 
                     <div className="flex justify-end gap-3 border-t border-slate-100 pt-6 dark:border-slate-800">
                         <Link

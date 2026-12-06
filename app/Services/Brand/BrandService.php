@@ -43,12 +43,6 @@ class BrandService
         'legal_privacy_url' => '',
         'locale' => 'id',
         'timezone' => 'Asia/Jakarta',
-        'currency_code' => 'IDR',
-        'currency_symbol' => 'Rp',
-        'currency_position' => 'prefix',
-        'currency_decimals' => '0',
-        'currency_thousands_sep' => '.',
-        'currency_decimal_sep' => ',',
         'date_format' => 'd/m/Y',
         'theme_color' => '',
     ];
@@ -211,14 +205,6 @@ class BrandService
             'regional' => [
                 'locale' => $this->get('locale'),
                 'timezone' => $this->get('timezone'),
-                'currency' => [
-                    'code' => $this->get('currency_code'),
-                    'symbol' => $this->get('currency_symbol'),
-                    'position' => $this->get('currency_position'),
-                    'decimals' => (int) $this->get('currency_decimals', '0'),
-                    'thousands_sep' => $this->get('currency_thousands_sep'),
-                    'decimal_sep' => $this->get('currency_decimal_sep'),
-                ],
                 'date_format' => $this->get('date_format'),
             ],
         ];

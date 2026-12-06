@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Head, Link, router, useForm } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import Checkbox from "@/Components/UI/Checkbox";
 import Field from "@/Components/UI/Field";
@@ -183,7 +184,7 @@ export default function SalesReturnForm({
         <>
             <Head title={title} />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <div>
                     <Link
                         href={
@@ -249,7 +250,7 @@ export default function SalesReturnForm({
                     onSubmit={submit}
                     className="grid gap-6 xl:grid-cols-[1.7fr_1fr]"
                 >
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="mb-4 flex items-center justify-between">
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                                 Item Retur
@@ -359,10 +360,10 @@ export default function SalesReturnForm({
                                 {form.errors.items}
                             </p>
                         )}
-                    </div>
+                    </Card>
 
-                    <div className="space-y-6">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <div className="space-y-4">
+                        <Card>
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Penyelesaian Retur
                             </h2>
@@ -380,7 +381,6 @@ export default function SalesReturnForm({
                                                     event.target.value
                                                 )
                                             }
-                                            className="h-11"
                                         >
                                             <option value="refund_cash">
                                                 Refund Tunai
@@ -424,9 +424,9 @@ export default function SalesReturnForm({
                                     </Field>
                                 </div>
                             </div>
-                        </div>
+                        </Card>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card>
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Preview Dampak
                             </h2>
@@ -501,7 +501,7 @@ export default function SalesReturnForm({
                                     )}
                                 </div>
                             )}
-                        </div>
+                        </Card>
                     </div>
                 </form>
             </div>
@@ -511,14 +511,14 @@ export default function SalesReturnForm({
 
 function InfoCard({ label, value }) {
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <Card>
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 {label}
             </p>
             <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
                 {value}
             </p>
-        </div>
+        </Card>
     );
 }
 

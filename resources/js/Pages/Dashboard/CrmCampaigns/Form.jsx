@@ -1,4 +1,5 @@
 import { Head, Link, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import FormButton, { buttonStyles } from "@/Components/UI/Button";
 import Checkbox from "@/Components/UI/Checkbox";
 import Field from "@/Components/UI/Field";
@@ -64,8 +65,8 @@ export default function Form({ mode = "create", campaign = null, audienceOptions
                     />
                 </div>
 
-                <form onSubmit={submit} className="space-y-6">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <form onSubmit={submit} className="space-y-4">
+                    <Card>
                         <div className="mb-4 flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-950/40 dark:text-primary-300">
                                 <IconBroadcast size={22} />
@@ -109,9 +110,9 @@ export default function Form({ mode = "create", campaign = null, audienceOptions
                                 />
                             </Field>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Audience Builder</h2>
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="md:col-span-2">
@@ -178,9 +179,9 @@ export default function Form({ mode = "create", campaign = null, audienceOptions
                                 </Select>
                             </Field>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <Field label="Template Pesan" error={errors.message_template}>
                             <Textarea
                                 rows="5"
@@ -188,7 +189,7 @@ export default function Form({ mode = "create", campaign = null, audienceOptions
                                 onChange={(event) => setData("message_template", event.target.value)}
                             />
                         </Field>
-                    </div>
+                    </Card>
 
                     <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
                         <Link

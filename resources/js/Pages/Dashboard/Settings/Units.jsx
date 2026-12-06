@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 import { useAuthorization } from "@/Utils/authorization";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Field from "@/Components/UI/Field";
@@ -81,8 +82,8 @@ export default function Units({ units = [] }) {
                 description="Master satuan produk (pcs, box, karton, dll) untuk penjualan multi-satuan"
             />
 
-            <div className="max-w-4xl space-y-6">
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="max-w-4xl space-y-4">
+                <Card className="overflow-hidden">
                     <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                         <h3 className="font-semibold text-slate-800 dark:text-white">
                             Daftar Satuan ({units.length})
@@ -151,10 +152,10 @@ export default function Units({ units = [] }) {
                             <p className="text-slate-500 dark:text-slate-400">Belum ada satuan</p>
                         </div>
                     )}
-                </div>
+                </Card>
 
                 {showForm && (
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+                    <Card className="space-y-4">
                         <h3 className="font-semibold text-slate-800 dark:text-white">
                             {editing ? "Edit Satuan" : "Tambah Satuan Baru"}
                         </h3>
@@ -191,7 +192,7 @@ export default function Units({ units = [] }) {
                                 </Button>
                             </div>
                         </form>
-                    </div>
+                    </Card>
                 )}
 
                 <ConfirmDialog

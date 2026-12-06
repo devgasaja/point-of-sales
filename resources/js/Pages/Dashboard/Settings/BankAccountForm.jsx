@@ -4,6 +4,7 @@ import { Head, useForm, Link, usePage } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
 import toast from "react-hot-toast";
+import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -48,7 +49,7 @@ export default function BankAccountForm({ bankAccount = null }) {
     return (
         <>
             <Head title={isEdit ? "Edit Rekening Bank" : "Tambah Rekening Bank"} />
-            <div className="max-w-3xl space-y-6">
+            <div className="max-w-3xl space-y-4">
                 <PageHeader
                     title={isEdit ? "Edit Rekening Bank" : "Tambah Rekening Bank"}
                     description="Masukkan detail rekening bank untuk pembayaran transfer."
@@ -63,10 +64,7 @@ export default function BankAccountForm({ bankAccount = null }) {
                     }
                 />
 
-                <form
-                    onSubmit={handleSubmit}
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4"
-                >
+                <Card><form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Field label="Nama Bank" error={errors.bank_name}>
                             <Input
@@ -103,7 +101,7 @@ export default function BankAccountForm({ bankAccount = null }) {
                                     setData("logo", e.target.files?.[0] || null)
                                 }
                                 disabled={!canUpdatePaymentSettings}
-                                className="h-11"
+
                             />
                         </Field>
                         <div className="flex items-end pb-2">
@@ -132,7 +130,7 @@ export default function BankAccountForm({ bankAccount = null }) {
                             {t("common.buttons.cancel")}
                         </Link>
                     </div>
-                </form>
+                </form></Card>
             </div>
         </>
     );

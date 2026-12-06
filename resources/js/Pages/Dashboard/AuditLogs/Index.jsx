@@ -1,37 +1,32 @@
-import { useMemo } from "react";
-import { Head, Link, router } from "@inertiajs/react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import PageHeader from "@/Components/UI/PageHeader";
-import Field from "@/Components/UI/Field";
-import DateInput from "@/Components/UI/DateInput";
-import SearchInput from "@/Components/UI/SearchInput";
-import Table from "@/Components/UI/Table";
-import Pagination from "@/Components/App/Pagination";
-import Select from "@/Components/UI/Select";
-import { IconEye } from "@tabler/icons-react";
-import { formatDateTime } from "@/Utils/format";
+import { useMemo } from 'react';
+import { Head, Link, router } from '@inertiajs/react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import Card from '@/Components/UI/Card';
+import PageHeader from '@/Components/UI/PageHeader';
+import Field from '@/Components/UI/Field';
+import DateInput from '@/Components/UI/DateInput';
+import SearchInput from '@/Components/UI/SearchInput';
+import Table from '@/Components/UI/Table';
+import Pagination from '@/Components/App/Pagination';
+import Select from '@/Components/UI/Select';
+import { IconEye } from '@tabler/icons-react';
+import { formatDateTime } from '@/Utils/format';
 
-export default function Index({
-    auditLogs,
-    filters,
-    users = [],
-    modules = [],
-    events = [],
-}) {
+export default function Index({ auditLogs, filters, users = [], modules = [], events = [] }) {
     const currentFilters = useMemo(
         () => ({
-            user_id: filters?.user_id || "",
-            module: filters?.module || "",
-            event: filters?.event || "",
-            date_from: filters?.date_from || "",
-            date_to: filters?.date_to || "",
-            search: filters?.search || "",
+            user_id: filters?.user_id || '',
+            module: filters?.module || '',
+            event: filters?.event || '',
+            date_from: filters?.date_from || '',
+            date_to: filters?.date_to || '',
+            search: filters?.search || '',
         }),
-        [filters]
+        [filters],
     );
 
     const updateFilters = (nextFilters) => {
-        router.get(route("audit-logs.index"), nextFilters, {
+        router.get(route('audit-logs.index'), nextFilters, {
             preserveState: true,
             replace: true,
         });
@@ -47,7 +42,10 @@ export default function Index({
                 description="Histori aktivitas sensitif untuk investigasi operasional dan administratif."
             />
 
-            <div className="mb-4 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 md:grid-cols-3">
+            <Card
+                className="mb-4"
+                bodyClassName="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-6"
+            >
                 <Field label="Aktor">
                     <Select
                         value={currentFilters.user_id}
@@ -57,7 +55,6 @@ export default function Index({
                                 user_id: event.target.value,
                             })
                         }
-                        className="h-11"
                     >
                         <option value="">Semua Aktor</option>
                         {users.map((user) => (
@@ -77,7 +74,6 @@ export default function Index({
                                 module: event.target.value,
                             })
                         }
-                        className="h-11"
                     >
                         <option value="">Semua Modul</option>
                         {modules.map((module) => (
@@ -97,7 +93,6 @@ export default function Index({
                                 event: event.target.value,
                             })
                         }
-                        className="h-11"
                     >
                         <option value="">Semua Event</option>
                         {events.map((eventName) => (
@@ -117,7 +112,7 @@ export default function Index({
                                 date_from: event.target.value,
                             })
                         }
-                        className="h-11"
+
                     />
                 </Field>
 
@@ -130,7 +125,7 @@ export default function Index({
                                 date_to: event.target.value,
                             })
                         }
-                        className="h-11"
+
                     />
                 </Field>
 
@@ -143,12 +138,10 @@ export default function Index({
                                 search: event.target.value,
                             })
                         }
-                        label="Cari audit log"
                         placeholder="Cari target atau deskripsi"
-                        className="h-11"
                     />
                 </Field>
-            </div>
+            </Card>
 
             <Table.Card title="Histori Audit">
                 <Table>
@@ -170,14 +163,19 @@ export default function Index({
                                     key={log.id}
                                     className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                                 >
-                                    <Table.Td>{formatDateTime(log.created_at, { dateStyle: "medium", timeStyle: "short" })}</Table.Td>
+                                    <Table.Td>
+                                        {formatDateTime(log.created_at, {
+                                            dateStyle: 'medium',
+                                            timeStyle: 'short',
+                                        })}
+                                    </Table.Td>
                                     <Table.Td>
                                         <div>
                                             <p className="font-medium text-slate-800 dark:text-slate-200">
-                                                {log.user?.name || "System"}
+                                                {log.user?.name || 'System'}
                                             </p>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                {log.user?.email || "-"}
+                                                {log.user?.email || '-'}
                                             </p>
                                         </div>
                                     </Table.Td>
@@ -187,11 +185,11 @@ export default function Index({
                                             {log.event}
                                         </span>
                                     </Table.Td>
-                                    <Table.Td>{log.target_label || "-"}</Table.Td>
+                                    <Table.Td>{log.target_label || '-'}</Table.Td>
                                     <Table.Td>{log.description}</Table.Td>
                                     <Table.Td className="text-center">
                                         <Link
-                                            href={route("audit-logs.show", log.id)}
+                                            href={route('audit-logs.show', log.id)}
                                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                                         >
                                             <IconEye size={14} />
@@ -201,10 +199,7 @@ export default function Index({
                                 </Table.Tr>
                             ))
                         ) : (
-                            <Table.Empty
-                                colSpan={7}
-                                message="Belum ada data audit log."
-                            />
+                            <Table.Empty colSpan={7} message="Belum ada data audit log." />
                         )}
                     </Table.Tbody>
                 </Table>

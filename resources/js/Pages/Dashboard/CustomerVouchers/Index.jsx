@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, router } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import { IconButton, buttonStyles } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Field from "@/Components/UI/Field";
@@ -19,7 +20,7 @@ import {
 import { useAuthorization } from "@/Utils/authorization";
 import toast from "react-hot-toast";
 import Badge from "@/Components/UI/Badge";
-import { formatCurrency } from "@/Utils/format";
+import { formatCurrency, formatDateTime } from "@/Utils/format";
 import { voucherStatus } from "@/Utils/status";
 
 export default function Index({ vouchers, filters = {} }) {
@@ -65,7 +66,7 @@ export default function Index({ vouchers, filters = {} }) {
                     }
                 />
 
-                <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <Card className="mb-4">
                     <div className="flex flex-col gap-3 md:flex-row md:items-end">
                         <div className="w-full md:max-w-md">
                             <SearchInput
@@ -75,7 +76,6 @@ export default function Index({ vouchers, filters = {} }) {
                                 }
                                 label="Cari voucher"
                                 placeholder="Cari kode, voucher, pelanggan..."
-                                inputClassName="h-11"
                             />
                         </div>
                         <Field label="Status" className="w-full md:w-48">
@@ -84,7 +84,6 @@ export default function Index({ vouchers, filters = {} }) {
                                 onChange={(event) =>
                                     handleFilterChange("status", event.target.value)
                                 }
-                                className="h-11"
                             >
                                 <option value="">Semua Status</option>
                                 <option value="active">Aktif</option>
@@ -95,7 +94,7 @@ export default function Index({ vouchers, filters = {} }) {
                             </Select>
                         </Field>
                     </div>
-                </div>
+                </Card>
 
                 <Table.Card title="Daftar Voucher">
                     <Table>
@@ -159,7 +158,7 @@ export default function Index({ vouchers, filters = {} }) {
                                         <Table.Td>
                                             <span className="text-sm text-slate-600 dark:text-slate-400">
                                                 {voucher.expires_at
-                                                    ? new Date(voucher.expires_at).toLocaleString("id-ID")
+                                                    ? formatDateTime(voucher.expires_at)
                                                     : "-"}
                                             </span>
                                         </Table.Td>

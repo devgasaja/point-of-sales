@@ -5,12 +5,33 @@ import {
     formatDateTime,
     formatNumber,
     formatTime,
+    getFormatContext,
+    setFormatContext,
 } from "./format";
 
 describe("format utilities", () => {
     it("formats currency as rupiah without decimals", () => {
-        expect(formatCurrency(150000)).toContain("150.000");
-        expect(formatCurrency(null)).toContain("0");
+        expect(formatCurrency(150000)).toBe("Rp 150.000");
+        expect(formatCurrency(null)).toBe("Rp 0");
+        expect(formatCurrency(-2500)).toBe("-Rp 2.500");
+    });
+
+    it("ignores currency overrides because IDR is fixed", () => {
+        // Even if a stale/legacy payload still carries currency settings, the
+        // formatter must keep rendering Rupiah.
+        setFormatContext({
+            currency: { code: "USD", symbol: "$", position: "prefix", decimals: 2 },
+        });
+
+        expect(formatCurrency(1234.5)).toBe("Rp 1.235");
+        expect(getFormatContext().currency).toBeUndefined();
+
+        // Locale still applies to numbers.
+        setFormatContext({ locale: "en" });
+        expect(formatNumber(1234567)).toBe("1,234,567");
+
+        setFormatContext({ locale: "id" });
+        expect(formatNumber(1234567)).toBe("1.234.567");
     });
 
     it("formats numbers with Indonesian separators", () => {

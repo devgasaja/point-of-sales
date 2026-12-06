@@ -3,6 +3,7 @@ import UpdatePasswordForm from './Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm';
 import { Head } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import Card from "@/Components/UI/Card";
 import PageHeader from '@/Components/UI/PageHeader';
 
 export default function Edit() {
@@ -10,20 +11,20 @@ export default function Edit() {
         <>
             <Head title="Profile" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader title="Profile" />
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <Card className="shadow-sm sm:p-8">
                     <UpdateProfileInformationForm className="max-w-xl" />
-                </div>
+                </Card>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <Card className="shadow-sm sm:p-8">
                     <UpdatePasswordForm className="max-w-xl" />
-                </div>
+                </Card>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <Card className="shadow-sm sm:p-8">
                     <DeleteUserForm className="max-w-xl" />
-                </div>
+                </Card>
             </div>
         </>
     );

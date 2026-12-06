@@ -38,7 +38,7 @@ export default function InsightsFilters({
                             onChange={(event) =>
                                 handleChange("start_date", event.target.value)
                             }
-                            className="h-11"
+
                         />
                     </Field>
                     <Field label="Tanggal Akhir">
@@ -47,7 +47,7 @@ export default function InsightsFilters({
                             onChange={(event) =>
                                 handleChange("end_date", event.target.value)
                             }
-                            className="h-11"
+
                         />
                     </Field>
                     <Combobox

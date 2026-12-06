@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Head, useForm, usePage } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -96,9 +97,9 @@ export default function Payment({
                 description="Konfigurasi metode pembayaran dan gateway"
             />
 
-            <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
+            <form onSubmit={handleSubmit} className="max-w-3xl space-y-4">
                 {/* Default Gateway */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+                <Card>
                     <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 flex items-center gap-2">
                         <IconCash size={18} />
                         Gateway Default
@@ -119,7 +120,6 @@ export default function Payment({
                                 setData("default_gateway", e.target.value)
                             }
                             disabled={!canUpdatePaymentSettings}
-                            className="h-11"
                         >
                             {supportedGateways.map((gw) => (
                                 <option
@@ -134,10 +134,10 @@ export default function Payment({
                             ))}
                         </Select>
                     </Field>
-                </div>
+                </Card>
 
                 {/* Bank Transfer */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+                <Card>
                     <div className="flex items-center justify-between mb-4">
                         <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                             🏦 Transfer Bank
@@ -169,10 +169,10 @@ export default function Payment({
                     >
                         Kelola Rekening Bank →
                     </a>
-                </div>
+                </Card>
 
                 {/* Midtrans */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+                <Card>
                     <div className="flex items-center justify-between mb-4">
                         <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                             <IconBrandStripe size={18} />
@@ -255,10 +255,10 @@ export default function Payment({
                             label="Mode Produksi"
                         />
                     </div>
-                </div>
+                </Card>
 
                 {/* Xendit */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+                <Card>
                     <div className="flex items-center justify-between mb-4">
                         <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                             <IconCreditCard size={18} />
@@ -360,7 +360,7 @@ export default function Payment({
                             label="Mode Produksi"
                         />
                     </div>
-                </div>
+                </Card>
 
                 {/* Webhook URLs Info */}
                 <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-6">

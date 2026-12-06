@@ -1,5 +1,6 @@
 import { Head, Link } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Table from "@/Components/UI/Table";
 import { formatDateTime } from "@/Utils/format";
@@ -61,7 +62,7 @@ export default function Show({ auditLog }) {
         <>
             <Head title={`Audit Log ${auditLog.id}`} />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Detail Audit Log"
                     description={`Event ${auditLog.event} pada modul ${auditLog.module}.`}
@@ -77,15 +78,15 @@ export default function Show({ auditLog }) {
                 />
 
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             Waktu
                         </p>
                         <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
                             {formatDateTime(auditLog.created_at, { dateStyle: "medium", timeStyle: "short" })}
                         </p>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    </Card>
+                    <Card>
                         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             <IconUser size={14} />
                             Aktor
@@ -96,8 +97,8 @@ export default function Show({ auditLog }) {
                         <p className="text-xs text-slate-500 dark:text-slate-400">
                             {auditLog.user?.email || "-"}
                         </p>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    </Card>
+                    <Card>
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             Target
                         </p>
@@ -107,8 +108,8 @@ export default function Show({ auditLog }) {
                         <p className="text-xs text-slate-500 dark:text-slate-400">
                             {auditLog.auditable_type || "-"}#{auditLog.auditable_id || "-"}
                         </p>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    </Card>
+                    <Card>
                         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             <IconDeviceDesktopAnalytics size={14} />
                             Client
@@ -119,17 +120,17 @@ export default function Show({ auditLog }) {
                         <p className="line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
                             {auditLog.user_agent || "-"}
                         </p>
-                    </div>
+                    </Card>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <Card>
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">
                         Deskripsi
                     </p>
                     <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                         {auditLog.description}
                     </p>
-                </div>
+                </Card>
 
                 <div className="grid gap-6 xl:grid-cols-2">
                     <div className="space-y-3">

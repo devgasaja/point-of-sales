@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Head, Link, router, usePage } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
@@ -64,7 +65,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
         <>
             <Head title={`Shift #${cashierShift.id}`} />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <div>
                     <Link
                         href={route("cashier-shifts.index")}
@@ -115,7 +116,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                 </div>
 
                 <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                             Ringkasan Shift
                         </h2>
@@ -168,10 +169,10 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">{cashierShift.close_notes || "Tidak ada catatan penutupan."}</p>
                             </div>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="space-y-6">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <div className="space-y-4">
+                        <Card>
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                                 Cash Closing
                             </h2>
@@ -193,10 +194,10 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                     </span>
                                 </div>
                             </div>
-                        </div>
+                        </Card>
 
                         {canCloseShift && (
-                            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                            <Card>
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                                     Tutup Shift
                                 </h2>
@@ -236,7 +237,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                         <span>Finalisasi Closing</span>
                                     </Button>
                                 </form>
-                            </div>
+                            </Card>
                         )}
                     </div>
                 </div>

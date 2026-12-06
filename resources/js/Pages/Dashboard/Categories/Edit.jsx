@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, useForm, usePage, Link } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -61,7 +62,7 @@ export default function Edit({ category }) {
 
             <form onSubmit={submit}>
                 <div className="max-w-2xl">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+                    <Card>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-2">
@@ -139,7 +140,7 @@ export default function Edit({ category }) {
                                     : t("common.buttons.saveChanges")}
                             </Button>
                         </div>
-                    </div>
+                    </Card>
                 </div>
             </form>
         </>

@@ -11,6 +11,7 @@ import {
     IconTrash,
 } from "@tabler/icons-react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Button, { IconButton } from "@/Components/UI/Button";
 import Checkbox from "@/Components/UI/Checkbox";
@@ -217,7 +218,7 @@ export default function Index({
                     }
                 />
 
-                <div className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <Card className="flex flex-wrap items-end gap-3">
                     <Field label="Outlet" className="w-64">
                         <Select
                             value={defaultOutletId ?? ""}
@@ -233,7 +234,7 @@ export default function Index({
                             ))}
                         </Select>
                     </Field>
-                </div>
+                </Card>
 
                 {unmappedCategories.length > 0 ? (
                     <div className="rounded-xl border border-warning-200 bg-warning-50 p-4 dark:border-warning-900 dark:bg-warning-950/30">

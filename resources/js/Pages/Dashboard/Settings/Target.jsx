@@ -1,6 +1,7 @@
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { useTranslation } from "react-i18next";
 import { Head, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -28,7 +29,7 @@ export default function Target({ settings }) {
         <>
             <Head title="Target Penjualan" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 {/* Header */}
                 <PageHeader
                     title="Target Penjualan"
@@ -36,8 +37,8 @@ export default function Target({ settings }) {
                 />
 
                 {/* Form Card */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
-                    <form onSubmit={submit} className="space-y-6">
+                <Card>
+                    <form onSubmit={submit} className="space-y-4">
                         <div className="flex items-start gap-4">
                             <div className="p-3 rounded-xl bg-primary-100 dark:bg-primary-900/30">
                                 <IconTarget
@@ -81,7 +82,7 @@ export default function Target({ settings }) {
                             </Button>
                         </div>
                     </form>
-                </div>
+                </Card>
 
                 {/* Info */}
                 <div className="bg-primary-50 dark:bg-primary-950/30 rounded-xl p-4 border border-primary-200 dark:border-primary-900">

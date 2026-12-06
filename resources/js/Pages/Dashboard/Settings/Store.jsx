@@ -1,6 +1,7 @@
 ﻿import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, useForm, router } from "@inertiajs/react";
 import { useState } from "react";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import PageHeader from "@/Components/UI/PageHeader";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
@@ -32,7 +33,7 @@ const TABS = [
  * White-label settings page.
  *
  * Everything a deployment needs to rebrand itself lives here: colours,
- * logos, fonts, copy, currency and legal links. Saving writes global
+ * logos, fonts, copy and legal links. Saving writes global
  * settings, so guest pages and the dashboard update together.
  */
 export default function Store({ settings = {}, brand = null, fontOptions = {}, presets = {} }) {
@@ -77,12 +78,6 @@ export default function Store({ settings = {}, brand = null, fontOptions = {}, p
         // Regional
         locale: settings.locale || "id",
         timezone: settings.timezone || "Asia/Jakarta",
-        currency_code: settings.currency_code || "IDR",
-        currency_symbol: settings.currency_symbol || "Rp",
-        currency_position: settings.currency_position || "prefix",
-        currency_decimals: Number(settings.currency_decimals ?? 0),
-        currency_thousands_sep: settings.currency_thousands_sep ?? ".",
-        currency_decimal_sep: settings.currency_decimal_sep ?? ",",
 
         // Legal & support
         legal_company_name: settings.legal_company_name || "",
@@ -118,31 +113,30 @@ export default function Store({ settings = {}, brand = null, fontOptions = {}, p
         <>
             <Head title="Pengaturan Toko" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Pengaturan Toko & Brand"
                     description="Ubah identitas, warna, logo, teks, dan mata uang aplikasi. Semua perubahan langsung berlaku tanpa mengedit file."
                 />
 
-                <form
-                    onSubmit={submit}
-                    className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
-                >
+                <Card><form onSubmit={submit}>
                     <div className="flex gap-1 overflow-x-auto border-b border-slate-200 px-4 pt-4 dark:border-slate-800">
                         {TABS.map(({ key, label, icon: Icon }) => (
-                            <button
+                            <Button
                                 key={key}
                                 type="button"
+                                variant="ghost"
                                 onClick={() => setTab(key)}
-                                className={`flex shrink-0 items-center gap-1.5 rounded-t-lg px-3.5 py-2.5 text-sm font-medium transition ${
+                                aria-current={tab === key ? "page" : undefined}
+                                className={`h-auto shrink-0 gap-1.5 rounded-t-lg rounded-b-none border-b-2 px-3.5 py-2.5 ${
                                     tab === key
-                                        ? "border-b-2 border-primary-600 text-primary-600 dark:text-primary-400"
-                                        : "border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                                        ? "border-primary-600 text-primary-600 hover:bg-transparent dark:text-primary-400 dark:hover:bg-transparent"
+                                        : "border-transparent"
                                 }`}
                             >
                                 <Icon size={16} />
                                 {label}
-                            </button>
+                            </Button>
                         ))}
                     </div>
 
@@ -180,7 +174,7 @@ export default function Store({ settings = {}, brand = null, fontOptions = {}, p
                             {processing ? "Menyimpan..." : "Simpan Pengaturan"}
                         </Button>
                     </div>
-                </form>
+                </form></Card>
             </div>
 
             <ConfirmDialog

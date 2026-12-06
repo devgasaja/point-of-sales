@@ -4,8 +4,8 @@ import { Children, Fragment, isValidElement, useMemo, useState } from 'react';
 import { cn } from './cn';
 
 const sizes = {
-    sm: 'px-2 py-1',
-    md: 'px-3 py-2',
+    sm: 'h-9 px-2 py-0',
+    md: 'h-11 px-3 py-0',
 };
 
 function collectOptions(children, options = []) {

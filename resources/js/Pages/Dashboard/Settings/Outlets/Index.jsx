@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Head, router, usePage } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Field from "@/Components/UI/Field";
@@ -73,8 +74,8 @@ export default function Outlets({ outlets = [] }) {
                     )
                 }
             />
-            <div className="max-w-4xl space-y-6">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <div className="max-w-4xl space-y-4">
+                <Card className="overflow-hidden">
                     {outlets.length ? outlets.map((outlet) => (
                         <div key={outlet.id} className={`flex items-center gap-4 border-b border-slate-200 p-4 last:border-b-0 dark:border-slate-800 ${!outlet.is_active ? "opacity-60" : ""}`}>
                             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-500 dark:bg-primary-950/40">
@@ -107,9 +108,9 @@ export default function Outlets({ outlets = [] }) {
                             </div>
                         </div>
                     )) : <p className="p-8 text-center text-sm text-slate-500">Belum ada outlet.</p>}
-                </div>
+                </Card>
                 {showForm && (
-                    <form onSubmit={submit} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+                    <Card><form onSubmit={submit} className="space-y-4">
                         <h2 className="font-semibold text-slate-800 dark:text-white">{editing ? "Edit Outlet" : "Buat Outlet Baru"}</h2>
                         <div className="grid gap-4 sm:grid-cols-2">
                             <Field label="Nama Outlet" error={errors.name}>
@@ -144,7 +145,7 @@ export default function Outlets({ outlets = [] }) {
                             <Button variant="ghost" onClick={() => { setShowForm(false); setEditing(null); }}>{t("common.buttons.cancel")}</Button>
                             <Button type="submit">{editing ? t("common.buttons.saveChanges") : "Buat Outlet"}</Button>
                         </div>
-                    </form>
+                    </form></Card>
                 )}
 
                 <ConfirmDialog

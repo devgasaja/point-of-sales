@@ -564,7 +564,7 @@ export default function Index({ products }) {
                         icon={IconDatabaseOff}
                         title="Belum Ada Produk"
                         description="Tambahkan produk pertama Anda untuk memulai."
-                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                        card
                         action={
                             canCreateProducts && (
                                 <Link

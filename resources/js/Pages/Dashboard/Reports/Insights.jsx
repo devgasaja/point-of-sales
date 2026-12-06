@@ -106,7 +106,7 @@ export default function Insights({
         <>
             <Head title="Advanced Sales Insights" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <div data-tour="reports-header">
                     <PageHeader
                         title="Advanced Sales Insights"

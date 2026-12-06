@@ -48,12 +48,6 @@ class UpdateStoreProfileRequest extends FormRequest
             'legal_privacy_url' => 'nullable|string|max:255',
             'locale' => 'nullable|in:id,en',
             'timezone' => 'nullable|in:Asia/Jakarta,Asia/Makassar,Asia/Jayapura,UTC',
-            'currency_code' => 'nullable|in:IDR,USD',
-            'currency_symbol' => 'nullable|string|max:8',
-            'currency_position' => 'nullable|in:prefix,suffix',
-            'currency_decimals' => 'nullable|integer|min:0|max:3',
-            'currency_thousands_sep' => 'nullable|string|max:3',
-            'currency_decimal_sep' => 'nullable|string|max:3',
             'date_format' => 'nullable|in:d/m/Y,d-m-Y,Y-m-d,d M Y',
 
             // Image slots

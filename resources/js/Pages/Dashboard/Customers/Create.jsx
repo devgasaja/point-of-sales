@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, useForm, usePage, Link } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Checkbox from "@/Components/UI/Checkbox";
 import Field from "@/Components/UI/Field";
@@ -116,7 +117,7 @@ export default function Create() {
 
             <form onSubmit={submit}>
                 <div className="max-w-3xl">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+                    <Card className="space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <Field label="Nama Pelanggan" error={errors.name}>
                                 <Input
@@ -268,7 +269,7 @@ export default function Create() {
                                 rows={3}
                             />
                         </Field>
-                    </div>
+                    </Card>
 
                     <div className="flex justify-end gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
                         <Link

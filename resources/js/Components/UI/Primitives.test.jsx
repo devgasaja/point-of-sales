@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import Callout from './Callout';
 import Card from './Card';
 import Combobox from './Combobox';
 import Drawer from './Drawer';
@@ -8,6 +9,7 @@ import PageHeader from './PageHeader';
 import PromptDialog from './PromptDialog';
 import Repeater from './Repeater';
 import SearchInput from './SearchInput';
+import SectionTitle from './SectionTitle';
 import StatCard from './StatCard';
 import Switch from './Switch';
 import Table from './Table';
@@ -132,5 +134,34 @@ describe('UI foundation', () => {
         expect(screen.getByText('Rp 10.000')).toBeInTheDocument();
         expect(screen.getByText('Belum ada produk')).toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Ringkasan' })).toBeInTheDocument();
+    });
+
+    it('applies compact density to cards by default', () => {
+        const { container } = render(
+            <Card title="Ringkasan">
+                <p>Isi</p>
+            </Card>,
+        );
+
+        expect(container.querySelector('.rounded-xl')).toHaveClass('shadow-sm');
+        expect(screen.getByText('Isi').parentElement).toHaveClass('px-4', 'py-4');
+    });
+
+    it('renders a callout with an accessible role per tone', () => {
+        render(
+            <>
+                <Callout tone="info" title="Info">Isi info</Callout>
+                <Callout tone="danger" title="Gagal">Isi galat</Callout>
+            </>,
+        );
+
+        expect(screen.getByRole('status')).toHaveTextContent('Isi info');
+        expect(screen.getByRole('alert')).toHaveTextContent('Isi galat');
+    });
+
+    it('renders a section title as a heading', () => {
+        render(<SectionTitle>Data Pelanggan</SectionTitle>);
+
+        expect(screen.getByRole('heading', { name: 'Data Pelanggan' })).toBeInTheDocument();
     });
 });

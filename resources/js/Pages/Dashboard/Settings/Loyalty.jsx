@@ -1,6 +1,7 @@
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { useTranslation } from "react-i18next";
 import { Head, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Fieldset from "@/Components/UI/Fieldset";
@@ -37,16 +38,13 @@ export default function Loyalty({ settings }) {
         <>
             <Head title="Pengaturan Loyalty" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Loyalty Settings"
                     description="Atur earn rate, redeem value, dan threshold tier member."
                 />
 
-                <form
-                    onSubmit={submit}
-                    className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
-                >
+                <Card><form onSubmit={submit} className="space-y-4">
                     <div className="grid gap-6 lg:grid-cols-2">
                         <section className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
                             <div className="mb-4 flex items-center gap-3">
@@ -100,7 +98,7 @@ export default function Loyalty({ settings }) {
                                                 event.target.value
                                             )
                                         }
-                                        className="h-11"
+
                                     />
                                 </Field>
 
@@ -118,7 +116,7 @@ export default function Loyalty({ settings }) {
                                                 event.target.value
                                             )
                                         }
-                                        className="h-11"
+
                                     />
                                 </Field>
                             </div>
@@ -155,7 +153,7 @@ export default function Loyalty({ settings }) {
                                                         [tier.key]: event.target.value,
                                                     })
                                                 }
-                                                className="h-11"
+
                                             />
                                         </Field>
                                     )}
@@ -170,7 +168,7 @@ export default function Loyalty({ settings }) {
                             {processing ? t("common.buttons.saving") : "Simpan Pengaturan"}
                         </Button>
                     </div>
-                </form>
+                </form></Card>
             </div>
         </>
     );

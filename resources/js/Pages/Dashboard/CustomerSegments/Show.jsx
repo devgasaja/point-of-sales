@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, router, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Field from "@/Components/UI/Field";
@@ -127,16 +128,15 @@ export default function Show({ segment, customers = [] }) {
                     </Table>
                 </Table.Card>
 
-                <div className="space-y-6">
+                <div className="space-y-4">
                     {isManual && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card>
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Tambah Anggota Manual</h2>
                             <form onSubmit={submit} className="space-y-4">
                                 <Field label="Customer">
                                     <Select
                                         value={data.customer_id}
                                         onChange={(event) => setData("customer_id", event.target.value)}
-                                        className="h-11"
                                     >
                                         <option value="">Pilih customer</option>
                                         {customers.map((customer) => (
@@ -150,10 +150,10 @@ export default function Show({ segment, customers = [] }) {
                                     Tambahkan ke Segment
                                 </Button>
                             </form>
-                        </div>
+                        </Card>
                     )}
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="mb-4 flex items-center gap-2">
                             <IconUsersGroup size={18} className="text-primary-500" />
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Ringkasan Rule</h2>
@@ -172,7 +172,7 @@ export default function Show({ segment, customers = [] }) {
                                 <dd className="font-medium text-slate-800 dark:text-slate-200">{segment.is_active ? "Aktif" : "Nonaktif"}</dd>
                             </div>
                         </dl>
-                    </div>
+                    </Card>
                 </div>
             </div>
 

@@ -171,7 +171,7 @@ export default function Index({ areas }) {
                     icon={IconDatabaseOff}
                     title="Belum Ada Area"
                     description="Tambahkan area dine-in pertama Anda."
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                    card
                     action={
                         canCreate && (
                             <Button onClick={openCreate}>

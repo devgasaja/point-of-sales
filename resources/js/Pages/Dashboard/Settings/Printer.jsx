@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, useForm } from "@inertiajs/react";
 import toast from "react-hot-toast";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import PageHeader from "@/Components/UI/PageHeader";
@@ -14,6 +15,7 @@ import {
     printReceipt,
     kickDrawer,
 } from "@/Utils/escpos";
+import { formatCurrency, formatDateTime } from "@/Utils/format";
 
 export default function Printer({ settings }) {
     const { t } = useTranslation();
@@ -44,9 +46,9 @@ export default function Printer({ settings }) {
                 {
                     store_name: "TEST PRINT",
                     invoice: "TEST-001",
-                    created_at: new Date().toLocaleString("id-ID"),
+                    created_at: formatDateTime(new Date()),
                     items: [{ qty: 1, name: "Produk Uji Cetak", price: 1000 }],
-                    money: (v) => `Rp${Number(v || 0).toLocaleString("id-ID")}`,
+                    money: (v) => formatCurrency(v),
                     subtotal: 1000,
                     discount_total: 0,
                     tax_total: 0,
@@ -95,18 +97,17 @@ export default function Printer({ settings }) {
     return (
         <>
             <Head title="Pengaturan Printer" />
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Pengaturan Printer"
                     description="Atur printer thermal untuk cetak struk otomatis"
                 />
 
-                <form onSubmit={submit} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-6 max-w-lg">
+                <Card><form onSubmit={submit} className="space-y-4 max-w-lg">
                     <Field label="Ukuran Kertas" error={errors.printer_paper_size}>
                         <Select
                             value={data.printer_paper_size}
                             onChange={(e) => setData("printer_paper_size", e.target.value)}
-                            className="h-11"
                         >
                             <option value="80mm">80 mm</option>
                             <option value="58mm">58 mm</option>
@@ -162,7 +163,7 @@ export default function Printer({ settings }) {
                             {processing ? t("common.buttons.saving") : "Simpan Pengaturan"}
                         </Button>
                     </div>
-                </form>
+                </form></Card>
             </div>
         </>
     );

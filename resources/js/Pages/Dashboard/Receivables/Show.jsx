@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Head, Link, useForm, usePage } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -76,7 +77,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
     return (
         <>
             <Head title={`Nota ${receivable.invoice}`} />
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <div>
                     <div className="mb-3">
                         <Link
@@ -129,10 +130,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <div
-                        ref={printRef}
-                        className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-4 print:border-0 print:shadow-none"
-                    >
+                    <Card ref={printRef} className="lg:col-span-2 space-y-4 print:border-0 print:shadow-none">
                         <div className="grid grid-cols-2 gap-4 text-sm">
                             <div>
                                 <p className="text-slate-500">Pelanggan</p>
@@ -215,9 +213,9 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                 </div>
                             )}
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 print:hidden">
+                    <Card className="print:hidden">
                         <p className="text-sm font-semibold text-slate-800 dark:text-white mb-3">
                             Detail Nota
                         </p>
@@ -361,7 +359,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                 </Button>
                             </div>
                         </div>
-                    </div>
+                    </Card>
                 </div>
             </div>
 
@@ -384,7 +382,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                     </a>
                 </div>
                 <div className="bg-slate-50 dark:bg-slate-900 p-4">
-                            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 print-area">
+                            <Card className="print-area">
                                 <div className="flex items-start justify-between gap-4">
                                     <div className="flex items-center gap-3">
                                         <div className="w-12 h-12 border border-slate-200 rounded-md flex items-center justify-center overflow-hidden dark:border-slate-700">
@@ -495,7 +493,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                         )}
                                     </div>
                                 </div>
-                            </div>
+                            </Card>
                         </div>
             </Modal>
 

@@ -18,7 +18,7 @@ export default function Index({ transfers }) {
         <>
             <Head title="Transfer Stok" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Transfer Stok"
                     description="Kelola transfer stok antar gudang / cabang"

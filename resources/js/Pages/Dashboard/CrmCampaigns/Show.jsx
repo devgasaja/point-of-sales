@@ -1,5 +1,6 @@
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, router } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
 import Table from "@/Components/UI/Table";
 import PageHeader from "@/Components/UI/PageHeader";
@@ -55,7 +56,7 @@ export default function Show({ campaign }) {
             </div>
 
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
-                <div className="space-y-6">
+                <div className="space-y-4">
                     <Table.Card title="Delivery Logs">
                         <Table>
                             <Table.Thead>
@@ -121,22 +122,22 @@ export default function Show({ campaign }) {
                     </Table.Card>
                 </div>
 
-                <div className="space-y-6">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="space-y-4">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Audience Snapshot</h2>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <pre className="overflow-x-auto whitespace-pre-wrap text-xs text-slate-600 dark:text-slate-300">
                                 {JSON.stringify(campaign.audience_snapshot || [], null, 2)}
                             </pre>
                         </div>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Template Pesan</h2>
                         <p className="whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">
                             {campaign.message_template || "-"}
                         </p>
-                    </div>
+                    </Card>
                 </div>
             </div>
         </>

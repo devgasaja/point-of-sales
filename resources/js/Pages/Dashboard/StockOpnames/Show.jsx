@@ -320,7 +320,7 @@ export default function Show({
             </div>
 
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
-                <div className="space-y-6">
+                <div className="space-y-4">
                     <Table.Card
                         title="Item Stock Opname"
                         actions={
@@ -462,11 +462,8 @@ export default function Show({
                     </Table.Card>
                 </div>
 
-                <div className="space-y-6">
-                    <form
-                        onSubmit={saveNotes}
-                        className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-                    >
+                <div className="space-y-4">
+                    <Card><form onSubmit={saveNotes}>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                             Catatan Sesi
                         </h2>
@@ -489,9 +486,9 @@ export default function Show({
                                 </Button>
                             </div>
                         )}
-                    </form>
+                    </form></Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                             Informasi Sesi
                         </h2>
@@ -508,7 +505,7 @@ export default function Show({
                                 </ul>
                             </div>
                         </div>
-                    </div>
+                    </Card>
                 </div>
             </div>
 

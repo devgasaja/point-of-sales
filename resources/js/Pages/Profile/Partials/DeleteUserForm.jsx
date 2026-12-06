@@ -42,7 +42,7 @@ export default function DeleteUserForm({ className = '' }) {
     };
 
     return (
-        <section className={`space-y-6 ${className}`}>
+        <section className={`space-y-4 ${className}`}>
             <header>
                 <h2 className="text-lg font-medium text-slate-900 dark:text-white">Delete Account</h2>
 

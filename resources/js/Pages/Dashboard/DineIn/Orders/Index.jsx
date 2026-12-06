@@ -1,7 +1,9 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Badge from "@/Components/UI/Badge";
+import { formatCurrency } from "@/Utils/format";
 import { dineOrderStatus, statusMeta } from "@/Utils/status";
 import { Head, Link, router } from "@inertiajs/react";
 import Button, { buttonStyles } from "@/Components/UI/Button";
@@ -82,10 +84,7 @@ export default function Index({ orders }) {
                         const pay = PAY_CONFIG[order.payment_option] ?? { label: order.payment_option, color: "text-slate-500" };
 
                         return (
-                            <div
-                                key={order.id}
-                                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"
-                            >
+                            <Card key={order.id} className="overflow-hidden">
                                 <div className="p-4 border-b border-slate-100 dark:border-slate-800">
                                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                                         <div>
@@ -100,7 +99,7 @@ export default function Index({ orders }) {
                                             </div>
                                             <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
                                                 <span>{order.item_count} item</span>
-                                                <span>Subtotal: Rp {Number(order.subtotal ?? 0).toLocaleString("id-ID")}</span>
+                                                <span>Subtotal: {formatCurrency(order.subtotal)}</span>
                                                 <span className={pay.color}>{pay.label}</span>
                                             </div>
                                         </div>
@@ -160,7 +159,7 @@ export default function Index({ orders }) {
                                                 </div>
                                                 <div className="text-right">
                                                     <p className="text-sm text-slate-700 dark:text-slate-300">
-                                                        {item.qty}x Rp {Number(item.price).toLocaleString("id-ID")}
+                                                        {item.qty}x {formatCurrency(item.price)}
                                                     </p>
                                                 </div>
                                             </div>
@@ -180,16 +179,16 @@ export default function Index({ orders }) {
                                             {order.created_at}
                                         </span>
                                         <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                                            Total: Rp {Number(order.subtotal ?? 0).toLocaleString("id-ID")}
+                                            Total: {formatCurrency(order.subtotal)}
                                         </span>
                                     </div>
                                 </div>
-                            </div>
+                            </Card>
                         );
                     })}
                 </div>
             ) : (
-                <div className="flex flex-col items-center justify-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <Card className="flex flex-col items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
@@ -199,7 +198,7 @@ export default function Index({ orders }) {
                     <p className="text-sm text-slate-500 dark:text-slate-400">
                         Pesanan dari pelanggan akan muncul di sini.
                     </p>
-                </div>
+                </Card>
             )}
 
             <ConfirmDialog

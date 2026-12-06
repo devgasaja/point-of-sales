@@ -418,7 +418,7 @@ export default function Index() {
                     icon={IconDatabaseOff}
                     title="Belum Ada Pengguna"
                     description="Tambahkan pengguna pertama Anda."
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                    card
                     action={
                         canCreateUsers && (
                             <Link

@@ -1,5 +1,6 @@
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Checkbox from "@/Components/UI/Checkbox";
 import PageHeader from "@/Components/UI/PageHeader";
@@ -12,7 +13,7 @@ import {
     IconReceipt,
     IconTags,
 } from "@tabler/icons-react";
-import { formatCurrency, formatDateTime } from "@/Utils/format";
+import { formatCurrency, formatDate, formatDateTime } from "@/Utils/format";
 import { useTranslation } from "react-i18next";
 
 export default function Show({
@@ -109,8 +110,8 @@ export default function Show({
                 </div>
 
                 <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
-                    <div className="space-y-6">
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <div className="space-y-4">
+                        <Card as="section">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Ringkasan Pelanggan
                             </h2>
@@ -137,9 +138,7 @@ export default function Show({
                                     </p>
                                     <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
                                         {customer.loyalty_member_since
-                                            ? new Date(
-                                                  customer.loyalty_member_since
-                                              ).toLocaleDateString("id-ID")
+                                            ? formatDate(customer.loyalty_member_since)
                                             : "-"}
                                     </p>
                                 </div>
@@ -149,16 +148,14 @@ export default function Show({
                                     </p>
                                     <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
                                         {stats?.last_visit
-                                            ? new Date(
-                                                  stats.last_visit
-                                              ).toLocaleDateString("id-ID")
+                                            ? formatDate(stats.last_visit)
                                             : "-"}
                                     </p>
                                 </div>
                             </div>
-                        </section>
+                        </Card>
 
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card as="section">
                             <div className="mb-4 flex items-center gap-2">
                                 <IconTags size={18} className="text-primary-500" />
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -194,9 +191,9 @@ export default function Show({
                                     </p>
                                 </div>
                             )}
-                        </section>
+                        </Card>
 
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card as="section">
                             <div className="mb-4 flex items-center gap-2">
                                 <IconReceipt size={18} className="text-primary-500" />
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -238,9 +235,9 @@ export default function Show({
                                     </p>
                                 </div>
                             )}
-                        </section>
+                        </Card>
 
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card as="section">
                             <div className="mb-4 flex items-center gap-2">
                                 <IconGift size={18} className="text-primary-500" />
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -296,11 +293,11 @@ export default function Show({
                                     </p>
                                 </div>
                             )}
-                        </section>
+                        </Card>
                     </div>
 
-                    <div className="space-y-6">
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <div className="space-y-4">
+                        <Card as="section">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Informasi
                             </h2>
@@ -336,9 +333,9 @@ export default function Show({
                                     </p>
                                 </div>
                             </div>
-                        </section>
+                        </Card>
 
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card as="section">
                             <div className="mb-4 flex items-center gap-2">
                                 <IconTags size={18} className="text-primary-500" />
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -415,9 +412,9 @@ export default function Show({
                                     </p>
                                 </div>
                             )}
-                        </section>
+                        </Card>
 
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card as="section">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Produk Favorit
                             </h2>
@@ -443,9 +440,9 @@ export default function Show({
                                     </p>
                                 </div>
                             )}
-                        </section>
+                        </Card>
 
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card as="section">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Voucher
                             </h2>
@@ -485,7 +482,7 @@ export default function Show({
                                     </p>
                                 </div>
                             )}
-                        </section>
+                        </Card>
                     </div>
                 </div>
             </div>

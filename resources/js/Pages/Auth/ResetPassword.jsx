@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Head, useForm } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
+import Card from "@/Components/UI/Card";
 import Button from '@/Components/UI/Button';
 import Field from '@/Components/UI/Field';
 import Input from '@/Components/UI/Input';
@@ -31,7 +32,7 @@ export default function ResetPassword({ token, email }) {
             <Head title="Reset Password" />
 
             <div className="mx-auto max-w-md px-4 py-12">
-                <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <Card className="space-y-4 shadow-sm">
                     <PageHeader
                         title="Reset Password"
                         description="Choose a new password for your account."
@@ -75,7 +76,7 @@ export default function ResetPassword({ token, email }) {
                             </Button>
                         </div>
                     </form>
-                </div>
+                </Card>
             </div>
         </PublicLayout>
     );

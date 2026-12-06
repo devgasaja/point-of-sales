@@ -1,3 +1,4 @@
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import PageHeader from "@/Components/UI/PageHeader";
 import {
@@ -18,7 +19,7 @@ export default function StepShell({
     children,
 }) {
     return (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-8">
+        <Card className="shadow-sm">
             <div className="mb-8">
                 <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
                     {t("setup.step", {
@@ -116,6 +117,6 @@ export default function StepShell({
                     )}
                 </div>
             </div>
-        </div>
+        </Card>
     );
 }

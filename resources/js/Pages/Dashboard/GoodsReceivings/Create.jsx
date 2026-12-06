@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, useForm } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import Field from "@/Components/UI/Field";
 import Input from "@/Components/UI/Input";
@@ -92,14 +93,13 @@ export default function Create({ orders }) {
             </div>
 
             <form onSubmit={submit} className="max-w-4xl">
-                <div className="space-y-6">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="space-y-4">
+                    <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Pilih Purchase Order</h2>
                         <Field label="Purchase Order" error={errors.purchase_order_id}>
                             <Select
                                 value={selectedPoId}
                                 onChange={(e) => selectPO(e.target.value)}
-                                className="h-11"
                             >
                                 <option value="">Pilih PO yang sudah dipesan...</option>
                                 {orders.map((order) => (
@@ -109,10 +109,10 @@ export default function Create({ orders }) {
                                 ))}
                             </Select>
                         </Field>
-                    </div>
+                    </Card>
 
                     {selectedOrder && data.items.length > 0 && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card>
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
                                 Item Diterima
                             </h2>
@@ -166,11 +166,11 @@ export default function Create({ orders }) {
                                     ))}
                                 </Table.Tbody>
                             </Table>
-                        </div>
+                        </Card>
                     )}
 
                     {selectedOrder && data.items.length > 0 && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card>
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Catatan Penerimaan</h2>
                             <Field label="Catatan Penerimaan">
                                 <Textarea
@@ -180,7 +180,7 @@ export default function Create({ orders }) {
                                     placeholder="Catatan penerimaan barang (opsional)"
                                 />
                             </Field>
-                        </div>
+                        </Card>
                     )}
 
                     <div className="flex justify-end gap-3">

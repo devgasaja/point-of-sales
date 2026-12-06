@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo } from 'react';
+import { createContext, useContext, useEffect, useMemo } from 'react';
 import { usePage } from '@inertiajs/react';
+import { setFormatContext } from '@/Utils/format';
 
 /**
  * Fallback brand used before the server payload is available (and in tests).
@@ -70,6 +71,17 @@ function withFallback(brand) {
 export function BrandProvider({ brand, children }) {
     const value = useMemo(() => withFallback(brand), [brand]);
 
+    // Apply regional settings during render (not only in an effect) so the very
+    // first paint already uses the configured locale/date format. Currency is
+    // fixed to IDR, so it is not part of this payload.
+    useMemo(() => {
+        setFormatContext({
+            locale: value.regional?.locale,
+            timezone: value.regional?.timezone,
+            date_format: value.regional?.date_format,
+        });
+    }, [value.regional]);
+
     return <BrandContext.Provider value={value}>{children}</BrandContext.Provider>;
 }
 
@@ -80,36 +92,6 @@ export function useBrand() {
     return useContext(BrandContext);
 }
 
-/**
- * Currency formatter bound to the configured regional settings.
- *
- * Prices are stored as plain integers; formatting them in one place keeps
- * receipts, tables and reports consistent after a currency change.
- */
-export function useCurrency() {
-    const brand = useBrand();
-    const { currency } = brand.regional;
-
-    return useCallback(
-        (value) => {
-            const amount = Number(value ?? 0);
-            const decimals = Number(currency.decimals ?? 0);
-
-            const fixed = Math.abs(amount).toFixed(decimals);
-            const [whole, fraction] = fixed.split('.');
-
-            const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, currency.thousands_sep ?? '.');
-
-            const body = fraction ? `${grouped}${currency.decimal_sep ?? ','}${fraction}` : grouped;
-            const sign = amount < 0 ? '-' : '';
-
-            return currency.position === 'suffix'
-                ? `${sign}${body} ${currency.symbol}`
-                : `${sign}${currency.symbol}${currency.symbol.length > 1 ? ' ' : ''}${body}`;
-        },
-        [currency]
-    );
-}
 
 /**
  * Keep <meta name="theme-color">, the favicon and the document title in sync

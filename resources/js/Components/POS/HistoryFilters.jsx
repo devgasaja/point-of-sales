@@ -33,7 +33,7 @@ export default function HistoryFilters({
                                     e.target.value
                                 )
                             }
-                            className="h-11"
+
                         />
                     </Field>
                     <Field label="Tanggal Mulai">
@@ -45,7 +45,7 @@ export default function HistoryFilters({
                                     e.target.value
                                 )
                             }
-                            className="h-11"
+
                         />
                     </Field>
                     <Field label="Tanggal Akhir">
@@ -57,14 +57,13 @@ export default function HistoryFilters({
                                     e.target.value
                                 )
                             }
-                            className="h-11"
+
                         />
                     </Field>
                     <Field label="Gudang / Cabang">
                         <Select
                             value={filterData.warehouse_id}
                             onChange={(e) => onChange("warehouse_id", e.target.value)}
-                            className="h-11"
                         >
                             <option value="">Semua Gudang</option>
                             {warehouses.map((w) => (

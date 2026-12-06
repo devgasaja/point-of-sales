@@ -52,6 +52,10 @@ export default function SearchInput({
                             : props['aria-label'] ?? placeholder
                     }
                     className={cn(
+                        // Height comes from the control itself so a search box
+                        // lines up with `Input`/`Select`/`DateInput` in the same
+                        // row. Callers used to pass `inputClassName="h-11"`,
+                        // which is the same value, so this keeps them aligned.
                         'h-11 pl-9',
                         value ? 'pr-9' : '',
                         inputClassName

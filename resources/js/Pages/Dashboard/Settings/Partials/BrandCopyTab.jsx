@@ -9,7 +9,7 @@ import { IconMessage2, IconReceipt2 } from "@tabler/icons-react";
  */
 export default function BrandCopyTab({ data, setData, errors }) {
     return (
-        <div className="space-y-6">
+        <div className="space-y-4">
             <section className="space-y-4">
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
                     <IconReceipt2 size={18} />

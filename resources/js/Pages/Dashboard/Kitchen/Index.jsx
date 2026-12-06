@@ -4,10 +4,12 @@ import { get, patch, post } from "@/Services/http";
 import toast from "react-hot-toast";
 import { IconRefresh, IconSettings, IconToolsKitchen2 } from "@tabler/icons-react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Button, { buttonStyles } from "@/Components/UI/Button";
 import StationTabs from "@/Components/Kitchen/StationTabs";
 import TicketCard from "@/Components/Kitchen/TicketCard";
+import { formatTime } from "@/Utils/format";
 
 const POLL_INTERVAL = 5000;
 
@@ -191,13 +193,13 @@ export default function Index({
                 ) : null}
 
                 {stations.length === 0 ? (
-                    <div className="rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+                    <Card className="text-center">
                         <IconToolsKitchen2 size={36} strokeWidth={1.5} className="mx-auto text-slate-400 dark:text-slate-500" />
                         <p className="mt-3 font-semibold text-slate-800 dark:text-slate-200">Belum ada station dapur.</p>
                         <p className="text-sm text-slate-600 dark:text-slate-400">
                             Hubungi admin untuk memetakan kategori menu ke station dapur.
                         </p>
-                    </div>
+                    </Card>
                 ) : (
                     <div className="grid gap-4 lg:grid-cols-3">
                         {COLUMNS.map((column) => (
@@ -234,7 +236,7 @@ export default function Index({
                 )}
 
                 <p className="text-xs text-slate-500">
-                    Terakhir diperbarui: {lastUpdated ? lastUpdated.toLocaleTimeString("id-ID") : "-"}
+                    Terakhir diperbarui: {lastUpdated ? formatTime(lastUpdated) : "-"}
                 </p>
             </div>
         </DashboardLayout>

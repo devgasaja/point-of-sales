@@ -1,5 +1,6 @@
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, usePage } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Badge from "@/Components/UI/Badge";
 import { agingBucketStatus, statusMeta } from "@/Utils/status";
@@ -23,7 +24,7 @@ export default function AgingIndex() {
     return (
         <>
             <Head title="Aging & Pengingat" />
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Aging & Pengingat"
                     description="Ringkasan piutang dan hutang berdasarkan aging bucket, plus pengingat jatuh tempo."
@@ -31,7 +32,7 @@ export default function AgingIndex() {
 
                 {/* Summary Cards */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="flex items-center gap-2 mb-3">
                             <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30">
                                 <IconTruck size={20} className="text-rose-500" />
@@ -42,9 +43,9 @@ export default function AgingIndex() {
                             {formatCurrency(payableTotalOutstanding)}
                         </p>
                         <p className="text-xs text-slate-500 mt-1">{payablesDueSoon} akan jatuh tempo</p>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="flex items-center gap-2 mb-3">
                             <div className="p-2 rounded-lg bg-primary-50 dark:bg-primary-950/30">
                                 <IconReceipt size={20} className="text-primary-500" />
@@ -55,9 +56,9 @@ export default function AgingIndex() {
                             {formatCurrency(receivableTotalOutstanding)}
                         </p>
                         <p className="text-xs text-slate-500 mt-1">{receivablesDueSoon} akan jatuh tempo</p>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="flex items-center gap-2 mb-3">
                             <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30">
                                 <IconAlertTriangle size={20} className="text-amber-500" />
@@ -71,9 +72,9 @@ export default function AgingIndex() {
                             )}
                         </p>
                         <p className="text-xs text-slate-500 mt-1">61+ hari</p>
-                    </div>
+                    </Card>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="flex items-center gap-2 mb-3">
                             <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30">
                                 <IconReceipt size={20} className="text-rose-500" />
@@ -87,12 +88,12 @@ export default function AgingIndex() {
                             )}
                         </p>
                         <p className="text-xs text-slate-500 mt-1">61+ hari</p>
-                    </div>
+                    </Card>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Payable Aging */}
-                    <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                                 <IconTruck size={20} className="text-rose-500" />
@@ -142,10 +143,10 @@ export default function AgingIndex() {
                                 </div>
                             )}
                         </div>
-                    </div>
+                    </Card>
 
                     {/* Receivable Aging */}
-                    <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                                 <IconReceipt size={20} className="text-primary-500" />
@@ -195,7 +196,7 @@ export default function AgingIndex() {
                                 </div>
                             )}
                         </div>
-                    </div>
+                    </Card>
                 </div>
             </div>
         </>

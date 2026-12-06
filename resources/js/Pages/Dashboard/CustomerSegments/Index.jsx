@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, router } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import { IconButton, buttonStyles } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Field from "@/Components/UI/Field";
@@ -50,7 +51,7 @@ export default function Index({ segments, filters }) {
                     }
                 />
 
-                <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <Card className="mb-4">
                     <div className="flex flex-col gap-3 md:flex-row md:items-end">
                         <div className="w-full md:max-w-md">
                             <SearchInput
@@ -58,14 +59,12 @@ export default function Index({ segments, filters }) {
                                 onChange={(event) => handleFilterChange("search", event.target.value)}
                                 label="Cari segment"
                                 placeholder="Cari nama segment..."
-                                inputClassName="h-11"
                             />
                         </div>
                         <Field label="Tipe" className="w-full md:w-48">
                             <Select
                                 value={filters.type || ""}
                                 onChange={(event) => handleFilterChange("type", event.target.value)}
-                                className="h-11"
                             >
                                 <option value="">Semua Tipe</option>
                                 <option value="manual">Manual</option>
@@ -73,7 +72,7 @@ export default function Index({ segments, filters }) {
                             </Select>
                         </Field>
                     </div>
-                </div>
+                </Card>
 
                 <Table.Card title="Daftar Segment">
                     <Table>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, router } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Table from "@/Components/UI/Table";
@@ -91,7 +92,7 @@ export default function Show({ return: ret }) {
             </div>
 
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
-                <div className="space-y-6">
+                <div className="space-y-4">
                     <Table.Card title="Item Retur">
                         <Table>
                             <Table.Thead>
@@ -143,15 +144,15 @@ export default function Show({ return: ret }) {
                     </Table.Card>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-4">
                     {ret.notes && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                        <Card>
                             <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Catatan</h2>
                             <p className="text-sm text-slate-600 dark:text-slate-400">{ret.notes}</p>
-                        </div>
+                        </Card>
                     )}
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Informasi</h2>
                         <div className="space-y-2 text-sm">
                             <div className="flex justify-between">
@@ -195,7 +196,7 @@ export default function Show({ return: ret }) {
                                 </div>
                             )}
                         </div>
-                    </div>
+                    </Card>
                 </div>
             </div>
 

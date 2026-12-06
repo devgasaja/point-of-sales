@@ -1,17 +1,18 @@
-import { useEffect, useMemo, useState } from "react";
-import { Head, router } from "@inertiajs/react";
-import DashboardLayout from "@/Layouts/DashboardLayout";
-import PageHeader from "@/Components/UI/PageHeader";
-import Button, { IconButton } from "@/Components/UI/Button";
-import Combobox from "@/Components/UI/Combobox";
-import EmptyState from "@/Components/UI/EmptyState";
-import SummaryCard from "@/Components/Reports/SummaryCard";
-import Field from "@/Components/UI/Field";
-import Input from "@/Components/UI/Input";
-import DateInput from "@/Components/UI/DateInput";
-import Table from "@/Components/UI/Table";
-import Pagination from "@/Components/App/Pagination";
-import { formatCurrency } from "@/Utils/format";
+import { useEffect, useMemo, useState } from 'react';
+import { Head, router } from '@inertiajs/react';
+import DashboardLayout from '@/Layouts/DashboardLayout';
+import Card from '@/Components/UI/Card';
+import PageHeader from '@/Components/UI/PageHeader';
+import Button, { IconButton } from '@/Components/UI/Button';
+import Combobox from '@/Components/UI/Combobox';
+import EmptyState from '@/Components/UI/EmptyState';
+import SummaryCard from '@/Components/Reports/SummaryCard';
+import Field from '@/Components/UI/Field';
+import Input from '@/Components/UI/Input';
+import DateInput from '@/Components/UI/DateInput';
+import Table from '@/Components/UI/Table';
+import Pagination from '@/Components/App/Pagination';
+import { formatCurrency, formatNumber } from '@/Utils/format';
 import {
     IconCoin,
     IconDatabaseOff,
@@ -21,19 +22,18 @@ import {
     IconFilter,
     IconX,
     IconSearch,
-} from "@tabler/icons-react";
+} from '@tabler/icons-react';
 
 const defaultFilterState = {
-    start_date: "",
-    end_date: "",
-    invoice: "",
-    cashier_id: "",
-    customer_id: "",
-    warehouse_id: "",
+    start_date: '',
+    end_date: '',
+    invoice: '',
+    cashier_id: '',
+    customer_id: '',
+    warehouse_id: '',
 };
 
-const castFilterString = (value) =>
-    typeof value === "number" ? String(value) : value ?? "";
+const castFilterString = (value) => (typeof value === 'number' ? String(value) : (value ?? ''));
 
 const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
     const [showFilters, setShowFilters] = useState(false);
@@ -48,33 +48,20 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
     });
 
     const cashierFromFilters = useMemo(
-        () =>
-            cashiers.find(
-                (c) => castFilterString(c.id) === filterData.cashier_id
-            ) ?? null,
-        [cashiers, filterData.cashier_id]
+        () => cashiers.find((c) => castFilterString(c.id) === filterData.cashier_id) ?? null,
+        [cashiers, filterData.cashier_id],
     );
 
     const customerFromFilters = useMemo(
-        () =>
-            customers.find(
-                (c) => castFilterString(c.id) === filterData.customer_id
-            ) ?? null,
-        [customers, filterData.customer_id]
+        () => customers.find((c) => castFilterString(c.id) === filterData.customer_id) ?? null,
+        [customers, filterData.customer_id],
     );
 
     const [selectedCashier, setSelectedCashier] = useState(cashierFromFilters);
-    const [selectedCustomer, setSelectedCustomer] =
-        useState(customerFromFilters);
+    const [selectedCustomer, setSelectedCustomer] = useState(customerFromFilters);
 
-    useEffect(
-        () => setSelectedCashier(cashierFromFilters),
-        [cashierFromFilters]
-    );
-    useEffect(
-        () => setSelectedCustomer(customerFromFilters),
-        [customerFromFilters]
-    );
+    useEffect(() => setSelectedCashier(cashierFromFilters), [cashierFromFilters]);
+    useEffect(() => setSelectedCustomer(customerFromFilters), [customerFromFilters]);
     useEffect(() => {
         setFilterData({
             ...defaultFilterState,
@@ -86,20 +73,19 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
         });
     }, [filters]);
 
-    const handleChange = (field, value) =>
-        setFilterData((prev) => ({ ...prev, [field]: value }));
+    const handleChange = (field, value) => setFilterData((prev) => ({ ...prev, [field]: value }));
     const handleSelectCashier = (value) => {
         setSelectedCashier(value);
-        handleChange("cashier_id", value ? String(value.id) : "");
+        handleChange('cashier_id', value ? String(value.id) : '');
     };
     const handleSelectCustomer = (value) => {
         setSelectedCustomer(value);
-        handleChange("customer_id", value ? String(value.id) : "");
+        handleChange('customer_id', value ? String(value.id) : '');
     };
 
     const applyFilters = (e) => {
         e.preventDefault();
-        router.get(route("reports.sales.index"), filterData, {
+        router.get(route('reports.sales.index'), filterData, {
             preserveScroll: true,
             preserveState: true,
         });
@@ -110,7 +96,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
         setFilterData(defaultFilterState);
         setSelectedCashier(null);
         setSelectedCustomer(null);
-        router.get(route("reports.sales.index"), defaultFilterState, {
+        router.get(route('reports.sales.index'), defaultFilterState, {
             preserveScroll: true,
             preserveState: true,
             replace: true,
@@ -120,9 +106,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
     const rows = transactions?.data ?? [];
     const paginationLinks = transactions?.links ?? [];
     const currentPage = transactions?.current_page ?? 1;
-    const perPage = transactions?.per_page
-        ? Number(transactions?.per_page)
-        : rows.length || 1;
+    const perPage = transactions?.per_page ? Number(transactions?.per_page) : rows.length || 1;
 
     const hasActiveFilters =
         filterData.invoice ||
@@ -143,34 +127,32 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
 
     const summaryCards = [
         {
-            title: "Pendapatan Bersih",
+            title: 'Pendapatan Bersih',
             value: formatCurrency(safeSummary.revenue_total),
-            description: "Total setelah diskon",
+            description: 'Total setelah diskon',
             icon: <IconReceipt2 />,
-            gradient: "from-primary-500 to-primary-700",
+            gradient: 'from-primary-500 to-primary-700',
         },
         {
-            title: "Total Profit",
+            title: 'Total Profit',
             value: formatCurrency(safeSummary.profit_total),
-            description: `Rata-rata ${formatCurrency(
-                safeSummary.average_order
-            )}`,
+            description: `Rata-rata ${formatCurrency(safeSummary.average_order)}`,
             icon: <IconCoin />,
-            gradient: "from-success-500 to-success-700",
+            gradient: 'from-success-500 to-success-700',
         },
         {
-            title: "Item Terjual",
-            value: safeSummary.items_sold.toLocaleString("id-ID"),
+            title: 'Item Terjual',
+            value: formatNumber(safeSummary.items_sold),
             description: `${safeSummary.orders_count} transaksi`,
             icon: <IconShoppingBag />,
-            gradient: "from-accent-500 to-accent-700",
+            gradient: 'from-accent-500 to-accent-700',
         },
         {
-            title: "Diskon Diberikan",
+            title: 'Diskon Diberikan',
             value: formatCurrency(safeSummary.discount_total),
-            description: "Akumulasi promo",
+            description: 'Akumulasi promo',
             icon: <IconDiscount2 />,
-            gradient: "from-warning-500 to-warning-600",
+            gradient: 'from-warning-500 to-warning-600',
         },
     ];
 
@@ -178,7 +160,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
         <>
             <Head title="Laporan Penjualan" />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 {/* Header */}
                 <div data-tour="reports-header">
                     <PageHeader
@@ -190,8 +172,8 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                 onClick={() => setShowFilters(!showFilters)}
                                 className={
                                     showFilters || hasActiveFilters
-                                        ? "border-primary-200 bg-primary-50 text-primary-700 dark:border-primary-800 dark:bg-primary-950/50 dark:text-primary-400"
-                                        : ""
+                                        ? 'border-primary-200 bg-primary-50 text-primary-700 dark:border-primary-800 dark:bg-primary-950/50 dark:text-primary-400'
+                                        : ''
                                 }
                             >
                                 <IconFilter size={18} />
@@ -205,7 +187,10 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                 </div>
 
                 {/* Summary Cards */}
-                <div data-tour="reports-summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div
+                    data-tour="reports-summary"
+                    className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+                >
                     {summaryCards.map((card) => (
                         <SummaryCard key={card.title} {...card} watermark />
                     ))}
@@ -213,36 +198,21 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
 
                 {/* Filters Panel */}
                 {showFilters && (
-                    <div
-                        data-tour="reports-filters"
-                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 animate-slide-up"
-                    >
+                    <Card data-tour="reports-filters" className="animate-slide-up">
                         <form onSubmit={applyFilters}>
-                            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+                            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-5">
                                 <Field label="Tanggal Mulai">
                                     <DateInput
-                                        
                                         value={filterData.start_date}
-                                        onChange={(e) =>
-                                            handleChange(
-                                                "start_date",
-                                                e.target.value
-                                            )
-                                        }
-                                        className="h-11"
+                                        onChange={(e) => handleChange('start_date', e.target.value)}
+
                                     />
                                 </Field>
                                 <Field label="Tanggal Akhir">
                                     <DateInput
-                                        
                                         value={filterData.end_date}
-                                        onChange={(e) =>
-                                            handleChange(
-                                                "end_date",
-                                                e.target.value
-                                            )
-                                        }
-                                        className="h-11"
+                                        onChange={(e) => handleChange('end_date', e.target.value)}
+
                                     />
                                 </Field>
                                 <Field label="Invoice">
@@ -250,13 +220,8 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                         type="text"
                                         placeholder="TRX-..."
                                         value={filterData.invoice}
-                                        onChange={(e) =>
-                                            handleChange(
-                                                "invoice",
-                                                e.target.value
-                                            )
-                                        }
-                                        className="h-11"
+                                        onChange={(e) => handleChange('invoice', e.target.value)}
+
                                     />
                                 </Field>
                                 <Combobox
@@ -264,7 +229,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                     options={cashiers}
                                     value={selectedCashier}
                                     onChange={handleSelectCashier}
-                                    displayValue={(option) => option?.name ?? ""}
+                                    displayValue={(option) => option?.name ?? ''}
                                     getKey={(option) => option.id}
                                     placeholder="Semua kasir"
                                 />
@@ -273,7 +238,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                     options={customers}
                                     value={selectedCustomer}
                                     onChange={handleSelectCustomer}
-                                    displayValue={(option) => option?.name ?? ""}
+                                    displayValue={(option) => option?.name ?? ''}
                                     getKey={(option) => option.id}
                                     placeholder="Semua pelanggan"
                                 />
@@ -294,74 +259,66 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                 </Button>
                             </div>
                         </form>
-                    </div>
+                    </Card>
                 )}
 
                 {/* Table */}
                 {rows.length > 0 ? (
                     <div data-tour="reports-table">
                         <Table.Card>
-                        <Table>
-                            <Table.Thead>
-                                <Table.Tr>
-                                    <Table.Th>No</Table.Th>
-                                    <Table.Th>Invoice</Table.Th>
-                                    <Table.Th>Tanggal</Table.Th>
-                                    <Table.Th>Pelanggan</Table.Th>
-                                    <Table.Th>Kasir</Table.Th>
-                                    <Table.Th className="text-center">Item</Table.Th>
-                                    <Table.Th className="text-right">Total</Table.Th>
-                                    <Table.Th className="text-right">Profit</Table.Th>
-                                </Table.Tr>
-                            </Table.Thead>
-                            <Table.Tbody>
-                                {rows.map((trx, i) => (
-                                    <Table.Tr key={trx.id}>
-                                        <Table.Td>
-                                            {i +
-                                                1 +
-                                                (currentPage - 1) * perPage}
-                                        </Table.Td>
-                                        <Table.Td className="font-semibold text-slate-900 dark:text-white">
-                                            {trx.invoice}
-                                        </Table.Td>
-                                        <Table.Td>{trx.created_at}</Table.Td>
-                                        <Table.Td>{trx.customer?.name ?? "-"}</Table.Td>
-                                        <Table.Td>{trx.cashier?.name ?? "-"}</Table.Td>
-                                        <Table.Td className="text-center">
-                                            <span className="px-2 py-0.5 text-xs font-medium bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-400 rounded-full">
-                                                {trx.total_items ?? 0}
-                                            </span>
-                                        </Table.Td>
-                                        <Table.Td className="text-right font-semibold text-slate-900 dark:text-white">
-                                            {formatCurrency(
-                                                trx.grand_total ?? 0
-                                            )}
-                                        </Table.Td>
-                                        <Table.Td className="text-right font-semibold text-success-600 dark:text-success-400">
-                                            {formatCurrency(
-                                                trx.total_profit ?? 0
-                                            )}
-                                        </Table.Td>
+                            <Table>
+                                <Table.Thead>
+                                    <Table.Tr>
+                                        <Table.Th>No</Table.Th>
+                                        <Table.Th>Invoice</Table.Th>
+                                        <Table.Th>Tanggal</Table.Th>
+                                        <Table.Th>Pelanggan</Table.Th>
+                                        <Table.Th>Kasir</Table.Th>
+                                        <Table.Th className="text-center">Item</Table.Th>
+                                        <Table.Th className="text-right">Total</Table.Th>
+                                        <Table.Th className="text-right">Profit</Table.Th>
                                     </Table.Tr>
-                                ))}
-                            </Table.Tbody>
-                        </Table>
+                                </Table.Thead>
+                                <Table.Tbody>
+                                    {rows.map((trx, i) => (
+                                        <Table.Tr key={trx.id}>
+                                            <Table.Td>
+                                                {i + 1 + (currentPage - 1) * perPage}
+                                            </Table.Td>
+                                            <Table.Td className="font-semibold text-slate-900 dark:text-white">
+                                                {trx.invoice}
+                                            </Table.Td>
+                                            <Table.Td>{trx.created_at}</Table.Td>
+                                            <Table.Td>{trx.customer?.name ?? '-'}</Table.Td>
+                                            <Table.Td>{trx.cashier?.name ?? '-'}</Table.Td>
+                                            <Table.Td className="text-center">
+                                                <span className="px-2 py-0.5 text-xs font-medium bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-400 rounded-full">
+                                                    {trx.total_items ?? 0}
+                                                </span>
+                                            </Table.Td>
+                                            <Table.Td className="text-right font-semibold text-slate-900 dark:text-white">
+                                                {formatCurrency(trx.grand_total ?? 0)}
+                                            </Table.Td>
+                                            <Table.Td className="text-right font-semibold text-success-600 dark:text-success-400">
+                                                {formatCurrency(trx.total_profit ?? 0)}
+                                            </Table.Td>
+                                        </Table.Tr>
+                                    ))}
+                                </Table.Tbody>
+                            </Table>
                         </Table.Card>
                     </div>
                 ) : (
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <Card>
                         <EmptyState
                             icon={IconDatabaseOff}
                             title="Tidak Ada Data"
                             description="Tidak ada transaksi sesuai filter."
                         />
-                    </div>
+                    </Card>
                 )}
 
-                {paginationLinks.length > 3 && (
-                    <Pagination links={paginationLinks} />
-                )}
+                {paginationLinks.length > 3 && <Pagination links={paginationLinks} />}
             </div>
         </>
     );

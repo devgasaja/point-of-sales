@@ -288,7 +288,7 @@ export default function Print({ transaction }) {
             <Head title="Invoice Penjualan" />
 
             <div className="min-h-screen bg-slate-100 dark:bg-slate-950 py-8 px-4 print:bg-white print:p-0">
-                <div className="max-w-4xl mx-auto space-y-6">
+                <div className="max-w-4xl mx-auto space-y-4">
                     <PrintToolbar
                         transaction={transaction}
                         printMode={printMode}

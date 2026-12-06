@@ -3,6 +3,7 @@ import { Head, Link, router, usePage } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { IconArrowLeft, IconTrash } from "@tabler/icons-react";
 import toast from "react-hot-toast";
+import Card from "@/Components/UI/Card";
 import Button, { IconButton, buttonStyles } from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import PageHeader from "@/Components/UI/PageHeader";
@@ -37,7 +38,7 @@ export default function PriceListItems({ priceList, products }) {
     return (
         <>
             <Head title={`Price List: ${priceList.name}`} />
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title={priceList.name}
                     description={`${priceList.items.length} produk`}
@@ -52,7 +53,7 @@ export default function PriceListItems({ priceList, products }) {
                     }
                 />
 
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                <Card>
                     <h3 className="font-semibold mb-3">Tambah Harga</h3>
                     <SearchInput
                         value={search}
@@ -60,7 +61,6 @@ export default function PriceListItems({ priceList, products }) {
                         label="Cari produk"
                         placeholder="Cari produk..."
                         className="mb-3"
-                        inputClassName="h-11"
                     />
                     {search && filtered.filter(p => !existingProductIds.includes(p.id)).slice(0, 10).map(p => (
                         <Button key={p.id} type="button" variant="ghost" fullWidth onClick={() => addPrice(p)} className="!h-auto justify-between px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800">
@@ -68,9 +68,9 @@ export default function PriceListItems({ priceList, products }) {
                             <span className="text-primary-500 font-medium">{formatNumber(p.sell_price)}</span>
                         </Button>
                     ))}
-                </div>
+                </Card>
 
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <Card className="overflow-hidden">
                     {priceList.items.length > 0 ? (
                         <div className="divide-y">
                             {priceList.items.map(item => (
@@ -95,7 +95,7 @@ export default function PriceListItems({ priceList, products }) {
                     ) : (
                         <div className="p-8 text-center text-slate-400">Belum ada item. Cari produk di atas untuk menambah.</div>
                     )}
-                </div>
+                </Card>
 
                 <PromptDialog
                     open={Boolean(promptProduct)}

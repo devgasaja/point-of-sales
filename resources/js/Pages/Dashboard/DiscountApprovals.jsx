@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Head, Link, router } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import PageHeader from "@/Components/UI/PageHeader";
 import Button from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
@@ -26,7 +27,7 @@ export default function DiscountApprovals({ pendingTransactions }) {
     return (
         <>
             <Head title="Approval Diskon" />
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <PageHeader
                     title="Approval Diskon"
                     description={`${pendingTransactions.length} transaksi menunggu persetujuan diskon`}
@@ -35,7 +36,7 @@ export default function DiscountApprovals({ pendingTransactions }) {
                 {pendingTransactions.length > 0 ? (
                     <div className="space-y-4">
                         {pendingTransactions.map((tx) => (
-                            <div key={tx.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                            <Card key={tx.id}>
                                 <div className="flex items-start justify-between">
                                     <div>
                                         <p className="font-semibold text-slate-800 dark:text-white">{tx.invoice}</p>
@@ -65,14 +66,14 @@ export default function DiscountApprovals({ pendingTransactions }) {
                                         <IconX size={18} /> Tolak
                                     </Button>
                                 </div>
-                            </div>
+                            </Card>
                         ))}
                     </div>
                 ) : (
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
+                    <Card className="text-center">
                         <IconCheck size={48} className="mx-auto text-success-400 mb-3" />
                         <p className="text-slate-500 dark:text-slate-400">Semua transaksi sudah diverifikasi.</p>
-                    </div>
+                    </Card>
                 )}
             </div>
 

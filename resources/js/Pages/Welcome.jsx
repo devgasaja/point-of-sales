@@ -1,3 +1,4 @@
+import Card from "@/Components/UI/Card";
 import { Link } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 import PublicLayout from "@/Layouts/PublicLayout";
@@ -153,7 +154,7 @@ export default function Welcome() {
                     {/* App preview */}
                     <div className="mt-16 relative">
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-50 dark:from-slate-950 to-transparent z-10 pointer-events-none h-32 bottom-0 top-auto" />
-                        <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl bg-white dark:bg-slate-900">
+                        <Card className="overflow-hidden shadow-2xl">
                             <div className="bg-slate-100 dark:bg-slate-800 px-4 py-3 flex items-center gap-2">
                                 <div className="flex gap-2">
                                     <div className="w-3 h-3 rounded-full bg-red-400" />
@@ -170,7 +171,7 @@ export default function Welcome() {
                                 className="w-full"
                                 loading="lazy"
                             />
-                        </div>
+                        </Card>
                     </div>
                 </div>
             </section>

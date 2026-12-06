@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Head, Link, router } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
+import Card from "@/Components/UI/Card";
 import Button from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
 import Table from "@/Components/UI/Table";
@@ -31,7 +32,7 @@ export default function Show({ transfer }) {
         <>
             <Head title={`Transfer ${transfer.document_number}`} />
 
-            <div className="space-y-6">
+            <div className="space-y-4">
                 <div>
                     <Link href={route("stock-transfers.index")} className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600">
                         <IconArrowLeft size={16} /> Kembali ke daftar transfer
@@ -43,7 +44,7 @@ export default function Show({ transfer }) {
                 </div>
 
                 <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <Card>
                         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Detail Transfer</h2>
                         <div className="mt-5 grid gap-4 sm:grid-cols-2">
                             <div>
@@ -94,11 +95,11 @@ export default function Show({ transfer }) {
                                     ))}
                                 </Table.Tbody>
                             </Table>
-                    </div>
+                    </Card>
 
                     <div className="space-y-4">
                         {transfer.status === "draft" && (
-                            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                            <Card>
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Aksi</h2>
                                 <div className="mt-4 space-y-3">
                                     {can("stock-transfers-send") && (
@@ -112,11 +113,11 @@ export default function Show({ transfer }) {
                                         </Button>
                                     )}
                                 </div>
-                            </div>
+                            </Card>
                         )}
 
                         {transfer.status === "in_transit" && (
-                            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                            <Card>
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Aksi</h2>
                                 <div className="mt-4 space-y-3">
                                     {can("stock-transfers-receive") && (
@@ -130,7 +131,7 @@ export default function Show({ transfer }) {
                                         </Button>
                                     )}
                                 </div>
-                            </div>
+                            </Card>
                         )}
                     </div>
                 </div>

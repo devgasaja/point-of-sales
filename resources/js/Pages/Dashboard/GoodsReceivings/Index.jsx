@@ -1,6 +1,7 @@
 
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import { Head, Link, router } from "@inertiajs/react";
+import Card from "@/Components/UI/Card";
 import { buttonStyles } from "@/Components/UI/Button";
 import SearchInput from "@/Components/UI/SearchInput";
 import Table from "@/Components/UI/Table";
@@ -45,15 +46,14 @@ export default function Index({ receivings, filters }) {
                 }
             />
 
-            <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <Card className="mb-4">
                 <SearchInput
                     value={filters.search || ""}
                     onChange={(e) => handleFilterChange("search", e.target.value)}
                     label="Cari nomor dokumen"
                     placeholder="Cari nomor dokumen..."
-                    inputClassName="h-11"
                 />
-            </div>
+            </Card>
 
             <Table.Card title="Daftar Penerimaan Barang">
                 <Table>

@@ -146,7 +146,7 @@ export default function Form({
                     />
                 </div>
 
-                <form onSubmit={submit} className="space-y-6">
+                <form onSubmit={submit} className="space-y-4">
                     <BasicSection
                         data={data}
                         setData={setData}

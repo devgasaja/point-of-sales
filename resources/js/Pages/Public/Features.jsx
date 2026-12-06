@@ -1,6 +1,7 @@
-import { useTranslation } from "react-i18next";
-import PublicLayout from "@/Layouts/PublicLayout";
-import PublicSeo from "@/Components/Public/PublicSeo";
+import { useTranslation } from 'react-i18next';
+import PublicLayout from '@/Layouts/PublicLayout';
+import PublicSeo from '@/Components/Public/PublicSeo';
+import Card from '@/Components/UI/Card';
 import {
     IconShoppingCart,
     IconBuildingWarehouse,
@@ -15,36 +16,36 @@ import {
     IconQrcode,
     IconApi,
     IconSparkles,
-} from "@tabler/icons-react";
+} from '@tabler/icons-react';
 
-const GITHUB_URL = "https://github.com/aryadwiputra/point-of-sales";
+const GITHUB_URL = 'https://github.com/aryadwiputra/point-of-sales';
 const VISIBLE_ITEMS = 5;
 
 const MODULE_VISUALS = {
-    pos: { icon: IconShoppingCart, screenshot: "/screenshots/02-pos-checkout.png" },
+    pos: { icon: IconShoppingCart, screenshot: '/screenshots/02-pos-checkout.png' },
     inventory: {
         icon: IconBuildingWarehouse,
-        screenshot: "/screenshots/07-warehouses.png",
+        screenshot: '/screenshots/07-warehouses.png',
     },
     purchasing: {
         icon: IconTruckDelivery,
-        screenshot: "/screenshots/09-purchase-orders.png",
+        screenshot: '/screenshots/09-purchase-orders.png',
     },
-    finance: { icon: IconReportMoney, screenshot: "/screenshots/12-receivables.png" },
-    crm: { icon: IconUsers, screenshot: "/screenshots/19-members.png" },
-    reports: { icon: IconChartBar, screenshot: "/screenshots/15-sales-report.png" },
-    admin: { icon: IconShieldLock, screenshot: "/screenshots/31-audit-logs.png" },
+    finance: { icon: IconReportMoney, screenshot: '/screenshots/12-receivables.png' },
+    crm: { icon: IconUsers, screenshot: '/screenshots/19-members.png' },
+    reports: { icon: IconChartBar, screenshot: '/screenshots/15-sales-report.png' },
+    admin: { icon: IconShieldLock, screenshot: '/screenshots/31-audit-logs.png' },
     payments: {
         icon: IconCreditCard,
-        screenshot: "/screenshots/24-payment-settings.png",
+        screenshot: '/screenshots/24-payment-settings.png',
     },
-    dinein: { icon: IconQrcode, screenshot: "/screenshots/01-dashboard.png" },
-    api: { icon: IconApi, screenshot: "/screenshots/01-dashboard.png" },
+    dinein: { icon: IconQrcode, screenshot: '/screenshots/01-dashboard.png' },
+    api: { icon: IconApi, screenshot: '/screenshots/01-dashboard.png' },
 };
 
 export default function Features() {
-    const { t } = useTranslation("landing");
-    const modules = t("pages.features.modules", { returnObjects: true });
+    const { t } = useTranslation('landing');
+    const modules = t('pages.features.modules', { returnObjects: true });
 
     return (
         <PublicLayout active="/fitur">
@@ -59,13 +60,13 @@ export default function Features() {
                 <div className="max-w-4xl mx-auto text-center">
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-950/50 text-primary-600 dark:text-primary-400 text-sm font-medium mb-5 border border-primary-100 dark:border-primary-900">
                         <IconSparkles size={16} />
-                        {t("pages.features.badge")}
+                        {t('pages.features.badge')}
                     </div>
                     <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
-                        {t("pages.features.title")}
+                        {t('pages.features.title')}
                     </h1>
                     <p className="mt-5 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                        {t("pages.features.desc")}
+                        {t('pages.features.desc')}
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
                         {modules.map((m) => (
@@ -130,7 +131,7 @@ export default function Features() {
                                         ))}
                                         {hidden > 0 && (
                                             <li className="pl-[26px] text-xs font-medium text-slate-500 dark:text-slate-400">
-                                                {t("pages.features.moreItems", { count: hidden })}
+                                                {t('pages.features.moreItems', { count: hidden })}
                                             </li>
                                         )}
                                     </ul>
@@ -144,12 +145,15 @@ export default function Features() {
             {/* CTA */}
             <section className="pb-20 px-6">
                 <div className="max-w-3xl mx-auto">
-                    <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 p-8 text-center">
+                    <Card
+                        density="comfortable"
+                        className="border-slate-200 bg-white text-center dark:border-slate-700 dark:bg-slate-800/60"
+                    >
                         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                            {t("pages.features.ctaTitle")}
+                            {t('pages.features.ctaTitle')}
                         </h2>
                         <p className="text-slate-600 dark:text-slate-400 mb-6">
-                            {t("pages.features.ctaDesc")}
+                            {t('pages.features.ctaDesc')}
                         </p>
                         <a
                             href={`${GITHUB_URL}/issues`}
@@ -157,10 +161,10 @@ export default function Features() {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all"
                         >
-                            {t("pages.features.ctaButton")}
+                            {t('pages.features.ctaButton')}
                             <IconArrowRight size={16} />
                         </a>
-                    </div>
+                    </Card>
                 </div>
             </section>
         </PublicLayout>
