@@ -197,153 +197,151 @@ export default function Index({
         <DashboardLayout>
             <Head title="Station Dapur" />
 
-            <div className="space-y-4">
-                <PageHeader
-                    title="Station Dapur"
-                    description="Petakan kategori dan produk ke station, lalu tugaskan pengguna dapur."
-                    actions={
-                        <>
-                            <Button
-                                variant="secondary"
-                                onClick={toggleKitchen}
-                                className={`font-semibold ${
-                                    kitchenEnabled
-                                        ? 'border-success-300 bg-success-50 text-success-800 dark:border-success-800 dark:bg-success-950/40 dark:text-success-300'
-                                        : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                                }`}
-                            >
-                                Kitchen display: {kitchenEnabled ? 'Aktif' : 'Nonaktif'}
-                            </Button>
-                            <Button onClick={openCreate}>
-                                <IconPlus size={16} strokeWidth={2} />
-                                Tambah station
-                            </Button>
-                        </>
-                    }
-                />
-
-                <Card className="flex flex-wrap items-end gap-3">
-                    <Field label="Outlet" className="w-64">
-                        <Select
-                            value={defaultOutletId ?? ''}
-                            onChange={changeOutlet}
-                            fullWidth={false}
-                            className="block w-64"
+            <PageHeader
+                title="Station Dapur"
+                description="Petakan kategori dan produk ke station, lalu tugaskan pengguna dapur."
+                actions={
+                    <>
+                        <Button
+                            variant="secondary"
+                            onClick={toggleKitchen}
+                            className={`font-semibold ${
+                                kitchenEnabled
+                                    ? 'border-success-300 bg-success-50 text-success-800 dark:border-success-800 dark:bg-success-950/40 dark:text-success-300'
+                                    : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                            }`}
                         >
-                            <option value="">Tanpa outlet (legacy)</option>
-                            {outlets.map((outlet) => (
-                                <option key={outlet.id} value={outlet.id}>
-                                    {outlet.name} ({outlet.code})
-                                </option>
-                            ))}
-                        </Select>
-                    </Field>
-                </Card>
+                            Kitchen display: {kitchenEnabled ? 'Aktif' : 'Nonaktif'}
+                        </Button>
+                        <Button onClick={openCreate}>
+                            <IconPlus size={16} strokeWidth={2} />
+                            Tambah station
+                        </Button>
+                    </>
+                }
+            />
 
-                {unmappedCategories.length > 0 ? (
-                    <div className="rounded-xl border border-warning-200 bg-warning-50 p-4 dark:border-warning-900 dark:bg-warning-950/30">
-                        <div className="flex items-start gap-2">
-                            <IconAlertTriangle
-                                size={18}
-                                strokeWidth={1.8}
-                                className="mt-0.5 text-warning-700 dark:text-warning-400"
-                            />
-                            <div>
-                                <p className="text-sm font-semibold text-warning-900 dark:text-warning-200">
-                                    Kategori belum dipetakan di outlet ini
-                                </p>
-                                <p className="mt-1 text-sm text-warning-800 dark:text-warning-300">
-                                    {unmappedCategories.map((category) => category.name).join(', ')}
-                                </p>
-                                <p className="mt-1 text-xs text-warning-700 dark:text-warning-400">
-                                    Produk aktif pada kategori ini tidak akan muncul di KDS sampai
-                                    dipetakan.
-                                </p>
-                            </div>
+            <Card className="flex flex-wrap items-end gap-3">
+                <Field label="Outlet" className="w-64">
+                    <Select
+                        value={defaultOutletId ?? ''}
+                        onChange={changeOutlet}
+                        fullWidth={false}
+                        className="block w-64"
+                    >
+                        <option value="">Tanpa outlet (legacy)</option>
+                        {outlets.map((outlet) => (
+                            <option key={outlet.id} value={outlet.id}>
+                                {outlet.name} ({outlet.code})
+                            </option>
+                        ))}
+                    </Select>
+                </Field>
+            </Card>
+
+            {unmappedCategories.length > 0 ? (
+                <div className="rounded-xl border border-warning-200 bg-warning-50 p-4 dark:border-warning-900 dark:bg-warning-950/30">
+                    <div className="flex items-start gap-2">
+                        <IconAlertTriangle
+                            size={18}
+                            strokeWidth={1.8}
+                            className="mt-0.5 text-warning-700 dark:text-warning-400"
+                        />
+                        <div>
+                            <p className="text-sm font-semibold text-warning-900 dark:text-warning-200">
+                                Kategori belum dipetakan di outlet ini
+                            </p>
+                            <p className="mt-1 text-sm text-warning-800 dark:text-warning-300">
+                                {unmappedCategories.map((category) => category.name).join(', ')}
+                            </p>
+                            <p className="mt-1 text-xs text-warning-700 dark:text-warning-400">
+                                Produk aktif pada kategori ini tidak akan muncul di KDS sampai
+                                dipetakan.
+                            </p>
                         </div>
                     </div>
-                ) : null}
+                </div>
+            ) : null}
 
-                <Table.Card>
-                    <Table>
-                        <Table.Thead>
-                            <Table.Tr>
-                                <Table.Th>Station</Table.Th>
-                                <Table.Th>Kategori</Table.Th>
-                                <Table.Th>Pengguna</Table.Th>
-                                <Table.Th>Override produk</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th className="text-right">Aksi</Table.Th>
-                            </Table.Tr>
-                        </Table.Thead>
-                        <Table.Tbody>
-                            {stations.length === 0 ? (
-                                <Table.Empty
-                                    colSpan={6}
-                                    message="Belum ada station untuk outlet ini."
-                                />
-                            ) : (
-                                stations.map((station) => (
-                                    <Table.Tr key={station.id}>
-                                        <Table.Td>
-                                            <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
-                                                <IconToolsKitchen2
-                                                    size={16}
-                                                    strokeWidth={1.8}
-                                                    className="text-primary-600"
-                                                />
-                                                {station.name}
-                                            </div>
-                                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                                Urutan {station.sort_order}
-                                            </p>
-                                        </Table.Td>
-                                        <Table.Td className="text-slate-700 dark:text-slate-300">
-                                            {station.category_ids?.length ?? 0}
-                                        </Table.Td>
-                                        <Table.Td className="text-slate-700 dark:text-slate-300">
-                                            {station.user_ids?.length ?? 0}
-                                        </Table.Td>
-                                        <Table.Td className="text-slate-700 dark:text-slate-300">
-                                            {station.product_ids?.length ?? 0}
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <span
-                                                className={`rounded-full px-2 py-1 text-xs font-semibold ${
-                                                    station.is_active
-                                                        ? 'bg-success-50 text-success-700 dark:bg-success-950/30 dark:text-success-400'
-                                                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                                                }`}
+            <Table.Card>
+                <Table>
+                    <Table.Thead>
+                        <Table.Tr>
+                            <Table.Th>Station</Table.Th>
+                            <Table.Th>Kategori</Table.Th>
+                            <Table.Th>Pengguna</Table.Th>
+                            <Table.Th>Override produk</Table.Th>
+                            <Table.Th>Status</Table.Th>
+                            <Table.Th className="text-right">Aksi</Table.Th>
+                        </Table.Tr>
+                    </Table.Thead>
+                    <Table.Tbody>
+                        {stations.length === 0 ? (
+                            <Table.Empty
+                                colSpan={6}
+                                message="Belum ada station untuk outlet ini."
+                            />
+                        ) : (
+                            stations.map((station) => (
+                                <Table.Tr key={station.id}>
+                                    <Table.Td>
+                                        <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+                                            <IconToolsKitchen2
+                                                size={16}
+                                                strokeWidth={1.8}
+                                                className="text-primary-600"
+                                            />
+                                            {station.name}
+                                        </div>
+                                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                            Urutan {station.sort_order}
+                                        </p>
+                                    </Table.Td>
+                                    <Table.Td className="text-slate-700 dark:text-slate-300">
+                                        {station.category_ids?.length ?? 0}
+                                    </Table.Td>
+                                    <Table.Td className="text-slate-700 dark:text-slate-300">
+                                        {station.user_ids?.length ?? 0}
+                                    </Table.Td>
+                                    <Table.Td className="text-slate-700 dark:text-slate-300">
+                                        {station.product_ids?.length ?? 0}
+                                    </Table.Td>
+                                    <Table.Td>
+                                        <span
+                                            className={`rounded-full px-2 py-1 text-xs font-semibold ${
+                                                station.is_active
+                                                    ? 'bg-success-50 text-success-700 dark:bg-success-950/30 dark:text-success-400'
+                                                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                                            }`}
+                                        >
+                                            {station.is_active ? 'Aktif' : 'Nonaktif'}
+                                        </span>
+                                    </Table.Td>
+                                    <Table.Td>
+                                        <div className="flex justify-end gap-2">
+                                            <IconButton
+                                                label={`Ubah ${station.name}`}
+                                                variant="secondary"
+                                                onClick={() => openEdit(station)}
                                             >
-                                                {station.is_active ? 'Aktif' : 'Nonaktif'}
-                                            </span>
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <div className="flex justify-end gap-2">
-                                                <IconButton
-                                                    label={`Ubah ${station.name}`}
-                                                    variant="secondary"
-                                                    onClick={() => openEdit(station)}
-                                                >
-                                                    <IconPencil size={16} strokeWidth={1.8} />
-                                                </IconButton>
-                                                <IconButton
-                                                    label={`Hapus ${station.name}`}
-                                                    variant="secondary"
-                                                    onClick={() => setConfirmingStation(station)}
-                                                    className="border-danger-200 text-danger-600 hover:bg-danger-50"
-                                                >
-                                                    <IconTrash size={16} strokeWidth={1.8} />
-                                                </IconButton>
-                                            </div>
-                                        </Table.Td>
-                                    </Table.Tr>
-                                ))
-                            )}
-                        </Table.Tbody>
-                    </Table>
-                </Table.Card>
-            </div>
+                                                <IconPencil size={16} strokeWidth={1.8} />
+                                            </IconButton>
+                                            <IconButton
+                                                label={`Hapus ${station.name}`}
+                                                variant="secondary"
+                                                onClick={() => setConfirmingStation(station)}
+                                                className="border-danger-200 text-danger-600 hover:bg-danger-50"
+                                            >
+                                                <IconTrash size={16} strokeWidth={1.8} />
+                                            </IconButton>
+                                        </div>
+                                    </Table.Td>
+                                </Table.Tr>
+                            ))
+                        )}
+                    </Table.Tbody>
+                </Table>
+            </Table.Card>
 
             <Modal
                 open={modalOpen}

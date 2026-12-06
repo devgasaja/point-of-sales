@@ -113,99 +113,97 @@ const History = ({ transactions, filters, warehouses = [] }) => {
         <>
             <Head title="Riwayat Transaksi" />
 
-            <div className="space-y-4">
-                <PageHeader
-                    title="Riwayat Transaksi"
-                    description={`${transactions?.total || 0} transaksi tercatat`}
-                    actions={
-                        <>
-                            <Button
-                                variant="secondary"
-                                onClick={() => setShowFilters(!showFilters)}
-                                className={
-                                    showFilters || hasActiveFilters
-                                        ? "border-primary-200 bg-primary-50 text-primary-700 dark:border-primary-800 dark:bg-primary-950/50 dark:text-primary-400"
-                                        : ""
+            <PageHeader
+                title="Riwayat Transaksi"
+                description={`${transactions?.total || 0} transaksi tercatat`}
+                actions={
+                    <>
+                        <Button
+                            variant="secondary"
+                            onClick={() => setShowFilters(!showFilters)}
+                            className={
+                                showFilters || hasActiveFilters
+                                    ? "border-primary-200 bg-primary-50 text-primary-700 dark:border-primary-800 dark:bg-primary-950/50 dark:text-primary-400"
+                                    : ""
+                            }
+                        >
+                            <IconFilter size={18} />
+                            <span>Filter</span>
+                            {hasActiveFilters && (
+                                <span className="w-2 h-2 rounded-full bg-primary-500"></span>
+                            )}
+                        </Button>
+                        <Link
+                            href={route("transactions.index")}
+                            className={buttonStyles({ className: "shadow-lg shadow-primary-500/30" })}
+                        >
+                            <IconReceipt size={18} />
+                            <span>Transaksi Baru</span>
+                        </Link>
+                    </>
+                }
+            />
+
+            <HistoryFilters
+                showFilters={showFilters}
+                filterData={filterData}
+                warehouses={warehouses}
+                hasActiveFilters={hasActiveFilters}
+                onChange={handleChange}
+                onApply={applyFilters}
+                onReset={resetFilters}
+            />
+
+            {rows.length > 0 ? (
+                <>
+                    <HistoryTable
+                        rows={rows}
+                        currentPage={currentPage}
+                        perPage={perPage}
+                        canCreateSalesReturn={canCreateSalesReturn}
+                        canConfirmPayment={canConfirmPayment}
+                        canCreateCrmCampaign={canCreateCrmCampaign}
+                        onConfirmPayment={openConfirmModal}
+                    />
+                    <HistoryMobileList
+                        rows={rows}
+                        currentPage={currentPage}
+                        perPage={perPage}
+                        canCreateSalesReturn={canCreateSalesReturn}
+                        canConfirmPayment={canConfirmPayment}
+                        canCreateCrmCampaign={canCreateCrmCampaign}
+                        onConfirmPayment={openConfirmModal}
+                    />
+                </>
+            ) : (
+                <Table.Card title="Riwayat Transaksi">
+                    <Table>
+                        <Table.Tbody>
+                            <Table.Empty
+                                colSpan={9}
+                                message={
+                                    hasActiveFilters
+                                        ? "Tidak ada transaksi sesuai filter."
+                                        : "Transaksi akan muncul di sini."
                                 }
                             >
-                                <IconFilter size={18} />
-                                <span>Filter</span>
-                                {hasActiveFilters && (
-                                    <span className="w-2 h-2 rounded-full bg-primary-500"></span>
-                                )}
-                            </Button>
-                            <Link
-                                href={route("transactions.index")}
-                                className={buttonStyles({ className: "shadow-lg shadow-primary-500/30" })}
-                            >
-                                <IconReceipt size={18} />
-                                <span>Transaksi Baru</span>
-                            </Link>
-                        </>
-                    }
-                />
+                                <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
+                                    <IconDatabaseOff
+                                        size={32}
+                                        className="text-slate-400"
+                                        strokeWidth={1.5}
+                                    />
+                                </div>
+                                <h3 className="text-lg font-medium text-slate-800 dark:text-slate-200">
+                                    Belum Ada Transaksi
+                                </h3>
+                            </Table.Empty>
+                        </Table.Tbody>
+                    </Table>
+                </Table.Card>
+            )}
 
-                <HistoryFilters
-                    showFilters={showFilters}
-                    filterData={filterData}
-                    warehouses={warehouses}
-                    hasActiveFilters={hasActiveFilters}
-                    onChange={handleChange}
-                    onApply={applyFilters}
-                    onReset={resetFilters}
-                />
-
-                {rows.length > 0 ? (
-                    <>
-                        <HistoryTable
-                            rows={rows}
-                            currentPage={currentPage}
-                            perPage={perPage}
-                            canCreateSalesReturn={canCreateSalesReturn}
-                            canConfirmPayment={canConfirmPayment}
-                            canCreateCrmCampaign={canCreateCrmCampaign}
-                            onConfirmPayment={openConfirmModal}
-                        />
-                        <HistoryMobileList
-                            rows={rows}
-                            currentPage={currentPage}
-                            perPage={perPage}
-                            canCreateSalesReturn={canCreateSalesReturn}
-                            canConfirmPayment={canConfirmPayment}
-                            canCreateCrmCampaign={canCreateCrmCampaign}
-                            onConfirmPayment={openConfirmModal}
-                        />
-                    </>
-                ) : (
-                    <Table.Card title="Riwayat Transaksi">
-                        <Table>
-                            <Table.Tbody>
-                                <Table.Empty
-                                    colSpan={9}
-                                    message={
-                                        hasActiveFilters
-                                            ? "Tidak ada transaksi sesuai filter."
-                                            : "Transaksi akan muncul di sini."
-                                    }
-                                >
-                                    <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
-                                        <IconDatabaseOff
-                                            size={32}
-                                            className="text-slate-400"
-                                            strokeWidth={1.5}
-                                        />
-                                    </div>
-                                    <h3 className="text-lg font-medium text-slate-800 dark:text-slate-200">
-                                        Belum Ada Transaksi
-                                    </h3>
-                                </Table.Empty>
-                            </Table.Tbody>
-                        </Table>
-                    </Table.Card>
-                )}
-
-                {links.length > 3 && <Pagination links={links} />}
-            </div>
+            {links.length > 3 && <Pagination links={links} />}
 
             <PaymentConfirmModal
                 open={confirmModal.open}

@@ -39,129 +39,127 @@ export default function Loyalty({ settings }) {
         <>
             <Head title="Pengaturan Loyalty" />
 
-            <div className="space-y-4">
-                <PageHeader
-                    title="Loyalty Settings"
-                    description="Atur earn rate, redeem value, dan threshold tier member."
-                />
+            <PageHeader
+                title="Loyalty Settings"
+                description="Atur earn rate, redeem value, dan threshold tier member."
+            />
 
-                <Card>
-                    <form onSubmit={submit} className="space-y-4">
-                        <div className="grid gap-6 lg:grid-cols-2">
-                            <section className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
-                                <div className="mb-4 flex items-center gap-3">
-                                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-950/40 dark:text-primary-300">
-                                        <IconGift size={22} />
-                                    </div>
-                                    <div>
-                                        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                            Earn & Redeem
-                                        </h2>
-                                        <p className="text-sm text-slate-500 dark:text-slate-400">
-                                            Kontrol perolehan dan penggunaan poin.
-                                        </p>
-                                    </div>
+            <Card>
+                <form onSubmit={submit} className="space-y-4">
+                    <div className="grid gap-6 lg:grid-cols-2">
+                        <section className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
+                            <div className="mb-4 flex items-center gap-3">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-950/40 dark:text-primary-300">
+                                    <IconGift size={22} />
                                 </div>
-
-                                <div className="space-y-4">
-                                    <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
-                                        <Switch
-                                            checked={data.enable_earn}
-                                            onChange={(event) =>
-                                                setData('enable_earn', event.target.checked)
-                                            }
-                                            label="Aktifkan earn points"
-                                        />
-                                    </div>
-                                    <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
-                                        <Switch
-                                            checked={data.enable_redeem}
-                                            onChange={(event) =>
-                                                setData('enable_redeem', event.target.checked)
-                                            }
-                                            label="Aktifkan redeem points"
-                                        />
-                                    </div>
-
-                                    <Field
-                                        label="Nominal belanja untuk 1 poin"
-                                        error={errors.earn_rate_amount}
-                                    >
-                                        <Input
-                                            type="number"
-                                            min="1"
-                                            value={data.earn_rate_amount}
-                                            onChange={(event) =>
-                                                setData('earn_rate_amount', event.target.value)
-                                            }
-                                        />
-                                    </Field>
-
-                                    <Field
-                                        label="Nilai rupiah per 1 poin redeem"
-                                        error={errors.redeem_point_value}
-                                    >
-                                        <Input
-                                            type="number"
-                                            min="1"
-                                            value={data.redeem_point_value}
-                                            onChange={(event) =>
-                                                setData('redeem_point_value', event.target.value)
-                                            }
-                                        />
-                                    </Field>
+                                <div>
+                                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+                                        Earn & Redeem
+                                    </h2>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                                        Kontrol perolehan dan penggunaan poin.
+                                    </p>
                                 </div>
-                            </section>
+                            </div>
 
-                            <section className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
-                                <div className="mb-4 flex items-center gap-3">
-                                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300">
-                                        <IconMedal size={22} />
-                                    </div>
-                                    <div>
-                                        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                            Threshold Tier
-                                        </h2>
-                                        <p className="text-sm text-slate-500 dark:text-slate-400">
-                                            Threshold ini akan menentukan upgrade dan downgrade
-                                            tier.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <Fieldset error={errors.tiers}>
-                                    <Repeater
-                                        items={settings.tiers}
-                                        getKey={(tier) => tier.key}
-                                        renderItem={(tier) => (
-                                            <Field label={tier.label}>
-                                                <Input
-                                                    type="number"
-                                                    min="0"
-                                                    value={data.tiers[tier.key] || ''}
-                                                    onChange={(event) =>
-                                                        setData('tiers', {
-                                                            ...data.tiers,
-                                                            [tier.key]: event.target.value,
-                                                        })
-                                                    }
-                                                />
-                                            </Field>
-                                        )}
+                            <div className="space-y-4">
+                                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
+                                    <Switch
+                                        checked={data.enable_earn}
+                                        onChange={(event) =>
+                                            setData('enable_earn', event.target.checked)
+                                        }
+                                        label="Aktifkan earn points"
                                     />
-                                </Fieldset>
-                            </section>
-                        </div>
+                                </div>
+                                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
+                                    <Switch
+                                        checked={data.enable_redeem}
+                                        onChange={(event) =>
+                                            setData('enable_redeem', event.target.checked)
+                                        }
+                                        label="Aktifkan redeem points"
+                                    />
+                                </div>
 
-                        <FormActions>
-                            <Button type="submit" disabled={processing} loading={processing}>
-                                <IconDeviceFloppy size={18} />
-                                {processing ? t('common.buttons.saving') : 'Simpan Pengaturan'}
-                            </Button>
-                        </FormActions>
-                    </form>
-                </Card>
-            </div>
+                                <Field
+                                    label="Nominal belanja untuk 1 poin"
+                                    error={errors.earn_rate_amount}
+                                >
+                                    <Input
+                                        type="number"
+                                        min="1"
+                                        value={data.earn_rate_amount}
+                                        onChange={(event) =>
+                                            setData('earn_rate_amount', event.target.value)
+                                        }
+                                    />
+                                </Field>
+
+                                <Field
+                                    label="Nilai rupiah per 1 poin redeem"
+                                    error={errors.redeem_point_value}
+                                >
+                                    <Input
+                                        type="number"
+                                        min="1"
+                                        value={data.redeem_point_value}
+                                        onChange={(event) =>
+                                            setData('redeem_point_value', event.target.value)
+                                        }
+                                    />
+                                </Field>
+                            </div>
+                        </section>
+
+                        <section className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
+                            <div className="mb-4 flex items-center gap-3">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300">
+                                    <IconMedal size={22} />
+                                </div>
+                                <div>
+                                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+                                        Threshold Tier
+                                    </h2>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                                        Threshold ini akan menentukan upgrade dan downgrade
+                                        tier.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <Fieldset error={errors.tiers}>
+                                <Repeater
+                                    items={settings.tiers}
+                                    getKey={(tier) => tier.key}
+                                    renderItem={(tier) => (
+                                        <Field label={tier.label}>
+                                            <Input
+                                                type="number"
+                                                min="0"
+                                                value={data.tiers[tier.key] || ''}
+                                                onChange={(event) =>
+                                                    setData('tiers', {
+                                                        ...data.tiers,
+                                                        [tier.key]: event.target.value,
+                                                    })
+                                                }
+                                            />
+                                        </Field>
+                                    )}
+                                />
+                            </Fieldset>
+                        </section>
+                    </div>
+
+                    <FormActions>
+                        <Button type="submit" disabled={processing} loading={processing}>
+                            <IconDeviceFloppy size={18} />
+                            {processing ? t('common.buttons.saving') : 'Simpan Pengaturan'}
+                        </Button>
+                    </FormActions>
+                </form>
+            </Card>
         </>
     );
 }

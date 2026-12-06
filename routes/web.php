@@ -325,7 +325,9 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth']], function () {
     Route::post('/receivables/{receivable}/share-campaign', [CrmCampaignController::class, 'shareReceivable'])->middleware('permission:crm-campaigns-create')->name('receivables.share-campaign');
     // suppliers & payables
     Route::get('/suppliers', [SupplierController::class, 'index'])->middleware('permission:suppliers-access')->name('suppliers.index');
+    Route::get('/suppliers/create', [SupplierController::class, 'create'])->middleware('permission:suppliers-access')->name('suppliers.create');
     Route::post('/suppliers', [SupplierController::class, 'store'])->middleware('permission:suppliers-access')->name('suppliers.store');
+    Route::get('/suppliers/{supplier}/edit', [SupplierController::class, 'edit'])->middleware('permission:suppliers-access')->name('suppliers.edit');
     Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])->middleware('permission:suppliers-access')->name('suppliers.update');
     Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])->middleware('permission:suppliers-access')->name('suppliers.destroy');
     Route::get('/payables', [PayableController::class, 'index'])->middleware('permission:payables-access')->name('payables.index');
@@ -385,7 +387,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth']], function () {
 
     // settings warehouses
     Route::resource('/settings/warehouses', WarehouseController::class)
-        ->except('show')
+        ->except(['create', 'edit', 'show'])
         ->names('settings.warehouses')
         ->middlewareFor('index', 'permission:warehouses-access')
         ->middlewareFor('store', 'permission:warehouses-create')
@@ -407,7 +409,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth']], function () {
 
     // settings units
     Route::resource('/settings/units', UnitController::class)
-        ->except('show')
+        ->except(['create', 'edit', 'show'])
         ->names('settings.units')
         ->middlewareFor('index', 'permission:units-access')
         ->middlewareFor('store', 'permission:units-create')
@@ -508,3 +510,5 @@ Route::get('/dine-order/{accessToken}', [DineOrderController::class, 'status'])-
 Route::get('/dine-order/{accessToken}/check', [DineOrderController::class, 'statusCheck'])->middleware('throttle:30,1')->name('dine-order.status-check');
 
 require __DIR__.'/auth.php';
+
+

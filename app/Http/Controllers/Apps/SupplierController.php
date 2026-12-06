@@ -11,10 +11,30 @@ class SupplierController extends Controller
 {
     public function index()
     {
-        $suppliers = Supplier::orderBy('name')->get();
+        $suppliers = Supplier::query()
+            ->search(request()->search)
+            ->withCount('payables')
+            ->orderBy('name')
+            ->paginate($this->perPage())
+            ->withQueryString();
 
         return Inertia::render('Dashboard/Suppliers/Index', [
             'suppliers' => $suppliers,
+            'filters' => [
+                'search' => request()->search,
+            ],
+        ]);
+    }
+
+    public function create()
+    {
+        return Inertia::render('Dashboard/Suppliers/Create');
+    }
+
+    public function edit(Supplier $supplier)
+    {
+        return Inertia::render('Dashboard/Suppliers/Edit', [
+            'supplier' => $supplier->only(['id', 'name', 'phone', 'email', 'address']),
         ]);
     }
 

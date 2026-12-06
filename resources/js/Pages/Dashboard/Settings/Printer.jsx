@@ -97,74 +97,72 @@ export default function Printer({ settings }) {
     return (
         <>
             <Head title="Pengaturan Printer" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="Pengaturan Printer"
-                    description="Atur printer thermal untuk cetak struk otomatis"
+            <PageHeader
+                title="Pengaturan Printer"
+                description="Atur printer thermal untuk cetak struk otomatis"
+            />
+
+            <Card><form onSubmit={submit} className="space-y-4 max-w-lg">
+                <Field label="Ukuran Kertas" error={errors.printer_paper_size}>
+                    <Select
+                        value={data.printer_paper_size}
+                        onChange={(e) => setData("printer_paper_size", e.target.value)}
+                    >
+                        <option value="80mm">80 mm</option>
+                        <option value="58mm">58 mm</option>
+                    </Select>
+                </Field>
+
+                <Switch
+                    checked={data.printer_auto_print}
+                    onChange={(e) => setData("printer_auto_print", e.target.checked)}
+                    label="Cetak otomatis setelah transaksi"
                 />
 
-                <Card><form onSubmit={submit} className="space-y-4 max-w-lg">
-                    <Field label="Ukuran Kertas" error={errors.printer_paper_size}>
-                        <Select
-                            value={data.printer_paper_size}
-                            onChange={(e) => setData("printer_paper_size", e.target.value)}
-                        >
-                            <option value="80mm">80 mm</option>
-                            <option value="58mm">58 mm</option>
-                        </Select>
-                    </Field>
-
-                    <Switch
-                        checked={data.printer_auto_print}
-                        onChange={(e) => setData("printer_auto_print", e.target.checked)}
-                        label="Cetak otomatis setelah transaksi"
-                    />
-
-                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
-                        <p className="text-sm text-slate-500">Printer thermal terhubung via WebUSB (Chrome/Edge)</p>
-                        <div className="flex flex-wrap gap-2">
-                            {!printerConnected ? (
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                    <p className="text-sm text-slate-500">Printer thermal terhubung via WebUSB (Chrome/Edge)</p>
+                    <div className="flex flex-wrap gap-2">
+                        {!printerConnected ? (
+                            <Button
+                                variant="secondary"
+                                onClick={handleConnect}
+                                disabled={printerBusy}
+                                className="text-primary-600"
+                            >
+                                Hubungkan Printer
+                            </Button>
+                        ) : (
+                            <>
                                 <Button
                                     variant="secondary"
-                                    onClick={handleConnect}
+                                    onClick={handleTestPrint}
                                     disabled={printerBusy}
                                     className="text-primary-600"
                                 >
-                                    Hubungkan Printer
+                                    Test Print
                                 </Button>
-                            ) : (
-                                <>
-                                    <Button
-                                        variant="secondary"
-                                        onClick={handleTestPrint}
-                                        disabled={printerBusy}
-                                        className="text-primary-600"
-                                    >
-                                        Test Print
-                                    </Button>
-                                    <Button
-                                        variant="secondary"
-                                        onClick={handleKickDrawer}
-                                        disabled={printerBusy}
-                                    >
-                                        Buka Laci (Kick)
-                                    </Button>
-                                    <Button
-                                        variant="secondary"
-                                        onClick={handleDisconnect}
-                                        className="text-danger-600"
-                                    >
-                                        Putuskan
-                                    </Button>
-                                </>
-                            )}
-                        </div>
-                        <Button type="submit" disabled={processing} loading={processing}>
-                            {processing ? t("common.buttons.saving") : "Simpan Pengaturan"}
-                        </Button>
+                                <Button
+                                    variant="secondary"
+                                    onClick={handleKickDrawer}
+                                    disabled={printerBusy}
+                                >
+                                    Buka Laci (Kick)
+                                </Button>
+                                <Button
+                                    variant="secondary"
+                                    onClick={handleDisconnect}
+                                    className="text-danger-600"
+                                >
+                                    Putuskan
+                                </Button>
+                            </>
+                        )}
                     </div>
-                </form></Card>
-            </div>
+                    <Button type="submit" disabled={processing} loading={processing}>
+                        {processing ? t("common.buttons.saving") : "Simpan Pengaturan"}
+                    </Button>
+                </div>
+            </form></Card>
         </>
     );
 }

@@ -14,3 +14,16 @@
         scroll-behavior: smooth;
     }
 }
+
+/*
+ * `SearchInput` renders its own clear button, so hide the browser's native one.
+ * WebKit/Blink (Chrome, Edge, Safari) draw a second "X" inside `type="search"`
+ * inputs as soon as the field has a value — two clear affordances at once.
+ * Firefox has no such control, so this is a no-op there.
+ */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+

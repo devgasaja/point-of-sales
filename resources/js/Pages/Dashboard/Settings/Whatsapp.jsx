@@ -88,120 +88,118 @@ export default function Whatsapp({ settings, waStatus }) {
     return (
         <>
             <Head title="Pengaturan WhatsApp" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="WhatsApp Gateway"
-                    description="Hubungkan WhatsApp untuk kirim pesan otomatis via campaign CRM"
-                />
+            <PageHeader
+                title="WhatsApp Gateway"
+                description="Hubungkan WhatsApp untuk kirim pesan otomatis via campaign CRM"
+            />
 
-                {/* Status Card */}
-                <Card className="max-w-lg">
-                    <div className="flex items-center gap-3 mb-4">
-                        <div
-                            className={`w-3 h-3 rounded-full ${status.connected ? 'bg-emerald-500' : status.starting ? 'bg-amber-400 animate-pulse' : 'bg-slate-300'}`}
+            {/* Status Card */}
+            <Card className="max-w-lg">
+                <div className="flex items-center gap-3 mb-4">
+                    <div
+                        className={`w-3 h-3 rounded-full ${status.connected ? 'bg-emerald-500' : status.starting ? 'bg-amber-400 animate-pulse' : 'bg-slate-300'}`}
+                    />
+                    <span className="font-medium text-slate-800 dark:text-white">
+                        {status.connected
+                            ? `Terhubung (${status.phone})`
+                            : status.starting
+                              ? 'Menghubungkan...'
+                              : 'Terputus'}
+                    </span>
+                </div>
+
+                {status.qr && !status.connected && (
+                    <div className="mb-4 text-center">
+                        <img src={status.qr} alt="QR Code" className="mx-auto w-48 h-48" />
+                        <p className="text-xs text-slate-400 mt-2">
+                            Scan dengan WhatsApp &gt; Perangkat Tertaut &gt; Perangkat Baru
+                        </p>
+                    </div>
+                )}
+
+                {!status.connected && (
+                    <Button onClick={handleConnect} disabled={processing || status.starting}>
+                        <IconPlugConnected size={18} />
+                        {status.starting ? 'Menghubungkan...' : 'Hubungkan WhatsApp'}
+                    </Button>
+                )}
+                {status.connected && (
+                    <Button variant="danger" onClick={handleDisconnect} disabled={processing}>
+                        <IconPlugConnectedX size={18} />
+                        Putuskan Koneksi
+                    </Button>
+                )}
+            </Card>
+
+            {/* Settings Form */}
+            <Card>
+                <form onSubmit={handleSave} className="space-y-4 max-w-lg">
+                    <Field
+                        label="URL Service WhatsApp"
+                        hint="Alamat Node.js service whatsapp-web.js"
+                    >
+                        <Input
+                            type="text"
+                            value={data.wa_service_url}
+                            onChange={(e) => setData('wa_service_url', e.target.value)}
+
+                            placeholder="http://localhost:3001"
                         />
-                        <span className="font-medium text-slate-800 dark:text-white">
-                            {status.connected
-                                ? `Terhubung (${status.phone})`
-                                : status.starting
-                                  ? 'Menghubungkan...'
-                                  : 'Terputus'}
-                        </span>
+                    </Field>
+
+                    <Switch
+                        checked={data.wa_enabled}
+                        onChange={(e) => setData('wa_enabled', e.target.checked)}
+                        label="Aktifkan WhatsApp Gateway"
+                    />
+
+                    <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+                        <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+                            Kirim Otomatis
+                        </h3>
+                        <div className="space-y-2">
+                            <Switch
+                                checked={data.wa_auto_reminder}
+                                onChange={(e) => setData('wa_auto_reminder', e.target.checked)}
+                                label="Kirim reminder piutang otomatis"
+                            />
+                            <Switch
+                                checked={data.wa_auto_invoice}
+                                onChange={(e) => setData('wa_auto_invoice', e.target.checked)}
+                                label="Kirim invoice setelah transaksi"
+                            />
+                        </div>
                     </div>
 
-                    {status.qr && !status.connected && (
-                        <div className="mb-4 text-center">
-                            <img src={status.qr} alt="QR Code" className="mx-auto w-48 h-48" />
-                            <p className="text-xs text-slate-400 mt-2">
-                                Scan dengan WhatsApp &gt; Perangkat Tertaut &gt; Perangkat Baru
-                            </p>
-                        </div>
-                    )}
-
-                    {!status.connected && (
-                        <Button onClick={handleConnect} disabled={processing || status.starting}>
-                            <IconPlugConnected size={18} />
-                            {status.starting ? 'Menghubungkan...' : 'Hubungkan WhatsApp'}
+                    <FormActions>
+                        <Button type="submit" disabled={processing} loading={processing}>
+                            Simpan Pengaturan
                         </Button>
-                    )}
-                    {status.connected && (
-                        <Button variant="danger" onClick={handleDisconnect} disabled={processing}>
-                            <IconPlugConnectedX size={18} />
-                            Putuskan Koneksi
-                        </Button>
-                    )}
-                </Card>
+                    </FormActions>
+                </form>
+            </Card>
 
-                {/* Settings Form */}
-                <Card>
-                    <form onSubmit={handleSave} className="space-y-4 max-w-lg">
-                        <Field
-                            label="URL Service WhatsApp"
-                            hint="Alamat Node.js service whatsapp-web.js"
-                        >
+            {/* Test Send */}
+            {status.connected && (
+                <Card className="max-w-lg">
+                    <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+                        Test Kirim Pesan
+                    </h3>
+                    <div className="flex items-end gap-2">
+                        <Field label="Nomor Tujuan" className="flex-1">
                             <Input
                                 type="text"
-                                value={data.wa_service_url}
-                                onChange={(e) => setData('wa_service_url', e.target.value)}
-
-                                placeholder="http://localhost:3001"
+                                value={testNumber}
+                                onChange={(e) => setTestNumber(e.target.value)}
+                                placeholder="0812xxxxxxx"
                             />
                         </Field>
-
-                        <Switch
-                            checked={data.wa_enabled}
-                            onChange={(e) => setData('wa_enabled', e.target.checked)}
-                            label="Aktifkan WhatsApp Gateway"
-                        />
-
-                        <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
-                            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
-                                Kirim Otomatis
-                            </h3>
-                            <div className="space-y-2">
-                                <Switch
-                                    checked={data.wa_auto_reminder}
-                                    onChange={(e) => setData('wa_auto_reminder', e.target.checked)}
-                                    label="Kirim reminder piutang otomatis"
-                                />
-                                <Switch
-                                    checked={data.wa_auto_invoice}
-                                    onChange={(e) => setData('wa_auto_invoice', e.target.checked)}
-                                    label="Kirim invoice setelah transaksi"
-                                />
-                            </div>
-                        </div>
-
-                        <FormActions>
-                            <Button type="submit" disabled={processing} loading={processing}>
-                                Simpan Pengaturan
-                            </Button>
-                        </FormActions>
-                    </form>
+                        <Button onClick={handleTest} disabled={processing}>
+                            Kirim
+                        </Button>
+                    </div>
                 </Card>
-
-                {/* Test Send */}
-                {status.connected && (
-                    <Card className="max-w-lg">
-                        <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
-                            Test Kirim Pesan
-                        </h3>
-                        <div className="flex items-end gap-2">
-                            <Field label="Nomor Tujuan" className="flex-1">
-                                <Input
-                                    type="text"
-                                    value={testNumber}
-                                    onChange={(e) => setTestNumber(e.target.value)}
-                                    placeholder="0812xxxxxxx"
-                                />
-                            </Field>
-                            <Button onClick={handleTest} disabled={processing}>
-                                Kirim
-                            </Button>
-                        </div>
-                    </Card>
-                )}
-            </div>
+            )}
         </>
     );
 }

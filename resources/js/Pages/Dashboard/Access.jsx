@@ -67,40 +67,38 @@ function AccessPage() {
     return (
         <>
             <Head title="Akses" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="Pilih Akses"
-                    description="Halaman ini muncul ketika Anda tidak memiliki akses dashboard."
-                />
+            <PageHeader
+                title="Pilih Akses"
+                description="Halaman ini muncul ketika Anda tidak memiliki akses dashboard."
+            />
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {visibleCards.length ? (
-                        visibleCards.map((card) => (
-                            <Card
-                                as={Link}
-                                key={card.title}
-                                href={route(card.route)}
-                                className="group flex items-start gap-3 p-4 transition-colors hover:border-primary-300 dark:hover:border-primary-700"
-                            >
-                                <div className="w-11 h-11 rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-300 flex items-center justify-center">
-                                    {card.icon}
-                                </div>
-                                <div className="space-y-1">
-                                    <h3 className="font-semibold text-slate-900 dark:text-white">
-                                        {card.title}
-                                    </h3>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400">
-                                        {card.desc}
-                                    </p>
-                                </div>
-                            </Card>
-                        ))
-                    ) : (
-                        <div className="col-span-full text-slate-500 dark:text-slate-400">
-                            Tidak ada akses tersedia. Hubungi admin.
-                        </div>
-                    )}
-                </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleCards.length ? (
+                    visibleCards.map((card) => (
+                        <Card
+                            as={Link}
+                            key={card.title}
+                            href={route(card.route)}
+                            className="group flex items-start gap-3 p-4 transition-colors hover:border-primary-300 dark:hover:border-primary-700"
+                        >
+                            <div className="w-11 h-11 rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-300 flex items-center justify-center">
+                                {card.icon}
+                            </div>
+                            <div className="space-y-1">
+                                <h3 className="font-semibold text-slate-900 dark:text-white">
+                                    {card.title}
+                                </h3>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">
+                                    {card.desc}
+                                </p>
+                            </div>
+                        </Card>
+                    ))
+                ) : (
+                    <div className="col-span-full text-slate-500 dark:text-slate-400">
+                        Tidak ada akses tersedia. Hubungi admin.
+                    </div>
+                )}
             </div>
         </>
     );

@@ -21,183 +21,206 @@ export default function AgingIndex() {
     const payablesDueSoon = payableNotifications?.length || 0;
     const receivablesDueSoon = receivableNotifications?.length || 0;
 
+    const overdueTotal = (summary) =>
+        (summary?.find((b) => b.bucket === "90+")?.remaining || 0) +
+        (summary?.find((b) => b.bucket === "61-90")?.remaining || 0);
+
+    const summaryCards = [
+        {
+            label: "Total Hutang",
+            value: payableTotalOutstanding,
+            hint: `${payablesDueSoon} akan jatuh tempo`,
+            icon: IconTruck,
+            tone: "bg-rose-50 text-rose-500 dark:bg-rose-950/30",
+            valueClass: "text-slate-900 dark:text-white",
+        },
+        {
+            label: "Total Piutang",
+            value: receivableTotalOutstanding,
+            hint: `${receivablesDueSoon} akan jatuh tempo`,
+            icon: IconReceipt,
+            tone: "bg-primary-50 text-primary-500 dark:bg-primary-950/30",
+            valueClass: "text-slate-900 dark:text-white",
+        },
+        {
+            label: "Hutang Overdue",
+            value: overdueTotal(payableAgingSummary),
+            hint: "61+ hari",
+            icon: IconAlertTriangle,
+            tone: "bg-amber-50 text-amber-500 dark:bg-amber-950/30",
+            valueClass: "text-amber-600 dark:text-amber-400",
+        },
+        {
+            label: "Piutang Overdue",
+            value: overdueTotal(receivableAgingSummary),
+            hint: "61+ hari",
+            icon: IconReceipt,
+            tone: "bg-rose-50 text-rose-500 dark:bg-rose-950/30",
+            valueClass: "text-rose-600 dark:text-rose-400",
+        },
+    ];
+
     return (
         <>
             <Head title="Aging & Pengingat" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="Aging & Pengingat"
-                    description="Ringkasan piutang dan hutang berdasarkan aging bucket, plus pengingat jatuh tempo."
-                />
+            <PageHeader
+                title="Aging & Pengingat"
+                description="Ringkasan piutang dan hutang berdasarkan aging bucket, plus pengingat jatuh tempo."
+            />
 
-                {/* Summary Cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <Card>
-                        <div className="flex items-center gap-2 mb-3">
-                            <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30">
-                                <IconTruck size={20} className="text-rose-500" />
-                            </div>
-                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Hutang</p>
+            <div className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {summaryCards.map(({ label, value, hint, icon: Icon, tone, valueClass }) => (
+                    <Card key={label}>
+                        <div className="mb-3 flex items-center gap-2">
+                            <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tone}`}>
+                                <Icon size={18} aria-hidden="true" />
+                            </span>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                {label}
+                            </p>
                         </div>
-                        <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                            {formatCurrency(payableTotalOutstanding)}
-                        </p>
-                        <p className="text-xs text-slate-500 mt-1">{payablesDueSoon} akan jatuh tempo</p>
+                        <p className={`text-2xl font-bold ${valueClass}`}>{formatCurrency(value)}</p>
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{hint}</p>
                     </Card>
+                ))}
+            </div>
 
-                    <Card>
-                        <div className="flex items-center gap-2 mb-3">
-                            <div className="p-2 rounded-lg bg-primary-50 dark:bg-primary-950/30">
-                                <IconReceipt size={20} className="text-primary-500" />
-                            </div>
-                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Piutang</p>
-                        </div>
-                        <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                            {formatCurrency(receivableTotalOutstanding)}
-                        </p>
-                        <p className="text-xs text-slate-500 mt-1">{receivablesDueSoon} akan jatuh tempo</p>
-                    </Card>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                {/* Payable Aging */}
+                <Card
+                    density="comfortable"
+                    title="Aging Hutang Supplier"
+                    icon={<IconTruck size={18} />}
+                    footer={
+                        payableNotifications?.length > 0 ? null : (
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                Tidak ada hutang yang mendekati jatuh tempo.
+                            </p>
+                        )
+                    }
+                >
+                    <div className="mb-5 space-y-2.5">
+                        {payableAgingSummary?.length ? (
+                            payableAgingSummary.map((bucket) => {
+                                const meta = statusMeta(agingBucketStatus, bucket.bucket);
 
-                    <Card>
-                        <div className="flex items-center gap-2 mb-3">
-                            <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30">
-                                <IconAlertTriangle size={20} className="text-amber-500" />
-                            </div>
-                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Hutang Overdue</p>
-                        </div>
-                        <p className="text-2xl font-bold text-amber-600">
-                            {formatCurrency(
-                                (payableAgingSummary?.find((b) => b.bucket === "90+")?.remaining || 0) +
-                                (payableAgingSummary?.find((b) => b.bucket === "61-90")?.remaining || 0)
-                            )}
-                        </p>
-                        <p className="text-xs text-slate-500 mt-1">61+ hari</p>
-                    </Card>
-
-                    <Card>
-                        <div className="flex items-center gap-2 mb-3">
-                            <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30">
-                                <IconReceipt size={20} className="text-rose-500" />
-                            </div>
-                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Piutang Overdue</p>
-                        </div>
-                        <p className="text-2xl font-bold text-rose-600">
-                            {formatCurrency(
-                                (receivableAgingSummary?.find((b) => b.bucket === "90+")?.remaining || 0) +
-                                (receivableAgingSummary?.find((b) => b.bucket === "61-90")?.remaining || 0)
-                            )}
-                        </p>
-                        <p className="text-xs text-slate-500 mt-1">61+ hari</p>
-                    </Card>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Payable Aging */}
-                    <Card>
-                        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
-                            <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                                <IconTruck size={20} className="text-rose-500" />
-                                Aging Hutang Supplier
-                            </h2>
-                        </div>
-                        <div className="p-5">
-                            <div className="space-y-3 mb-6">
-                                {payableAgingSummary?.map((bucket) => (
-                                    <div key={bucket.bucket} className="flex items-center justify-between">
-                                        <Badge tone={statusMeta(agingBucketStatus, bucket.bucket).tone}>
-                                            {statusMeta(agingBucketStatus, bucket.bucket).label}
-                                        </Badge>
+                                return (
+                                    <div key={bucket.bucket} className="flex items-center justify-between gap-3">
+                                        <Badge tone={meta.tone}>{meta.label}</Badge>
                                         <div className="text-right">
-                                            <p className="text-sm font-bold text-slate-800 dark:text-white">
+                                            <p className="text-sm font-semibold text-slate-900 dark:text-white">
                                                 {formatCurrency(bucket.remaining)}
                                             </p>
-                                            <p className="text-xs text-slate-500">{bucket.count} nota</p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                {bucket.count} nota
+                                            </p>
                                         </div>
                                     </div>
+                                );
+                            })
+                        ) : (
+                            <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                                Belum ada data aging hutang.
+                            </p>
+                        )}
+                    </div>
+
+                    {payableNotifications?.length > 0 && (
+                        <div>
+                            <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                <IconClock size={14} className="text-warning-500" />
+                                Akan Jatuh Tempo
+                            </h3>
+                            <div className="space-y-2">
+                                {payableNotifications.map((item) => (
+                                    <Link
+                                        key={item.id}
+                                        href={route("payables.show", item.id)}
+                                        className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-slate-800 dark:hover:bg-slate-800/50"
+                                    >
+                                        <div className="min-w-0">
+                                            <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
+                                                {item.title}
+                                            </p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">{item.time}</p>
+                                        </div>
+                                        <p className="shrink-0 text-sm font-semibold text-warning-600 dark:text-warning-400">
+                                            {item.subtitle}
+                                        </p>
+                                    </Link>
                                 ))}
                             </div>
-
-                            {payableNotifications?.length > 0 && (
-                                <div>
-                                    <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3 flex items-center gap-1.5">
-                                        <IconClock size={16} className="text-warning-500" />
-                                        Akan Jatuh Tempo
-                                    </h3>
-                                    <div className="space-y-2">
-                                        {payableNotifications.map((item) => (
-                                            <Link
-                                                key={item.id}
-                                                href={route("payables.show", item.id)}
-                                                className="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
-                                            >
-                                                <div>
-                                                    <p className="text-sm font-medium text-slate-800 dark:text-white">{item.title}</p>
-                                                    <p className="text-xs text-slate-500">{item.time}</p>
-                                                </div>
-                                                <div className="text-right">
-                                                    <p className="text-sm font-semibold text-warning-600">{item.subtitle}</p>
-                                                </div>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
                         </div>
-                    </Card>
+                    )}
+                </Card>
 
-                    {/* Receivable Aging */}
-                    <Card>
-                        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
-                            <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                                <IconReceipt size={20} className="text-primary-500" />
-                                Aging Piutang Pelanggan
-                            </h2>
-                        </div>
-                        <div className="p-5">
-                            <div className="space-y-3 mb-6">
-                                {receivableAgingSummary?.map((bucket) => (
-                                    <div key={bucket.bucket} className="flex items-center justify-between">
-                                        <Badge tone={statusMeta(agingBucketStatus, bucket.bucket).tone}>
-                                            {statusMeta(agingBucketStatus, bucket.bucket).label}
-                                        </Badge>
+                {/* Receivable Aging */}
+                <Card
+                    density="comfortable"
+                    title="Aging Piutang Pelanggan"
+                    icon={<IconReceipt size={18} />}
+                    footer={
+                        receivableNotifications?.length > 0 ? null : (
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                Tidak ada piutang yang mendekati jatuh tempo.
+                            </p>
+                        )
+                    }
+                >
+                    <div className="mb-5 space-y-2.5">
+                        {receivableAgingSummary?.length ? (
+                            receivableAgingSummary.map((bucket) => {
+                                const meta = statusMeta(agingBucketStatus, bucket.bucket);
+
+                                return (
+                                    <div key={bucket.bucket} className="flex items-center justify-between gap-3">
+                                        <Badge tone={meta.tone}>{meta.label}</Badge>
                                         <div className="text-right">
-                                            <p className="text-sm font-bold text-slate-800 dark:text-white">
+                                            <p className="text-sm font-semibold text-slate-900 dark:text-white">
                                                 {formatCurrency(bucket.remaining)}
                                             </p>
-                                            <p className="text-xs text-slate-500">{bucket.count} nota</p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                {bucket.count} nota
+                                            </p>
                                         </div>
                                     </div>
+                                );
+                            })
+                        ) : (
+                            <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                                Belum ada data aging piutang.
+                            </p>
+                        )}
+                    </div>
+
+                    {receivableNotifications?.length > 0 && (
+                        <div>
+                            <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                <IconClock size={14} className="text-warning-500" />
+                                Akan Jatuh Tempo
+                            </h3>
+                            <div className="space-y-2">
+                                {receivableNotifications.map((item) => (
+                                    <Link
+                                        key={item.id}
+                                        href={route("receivables.show", item.id)}
+                                        className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-slate-800 dark:hover:bg-slate-800/50"
+                                    >
+                                        <div className="min-w-0">
+                                            <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
+                                                {item.title}
+                                            </p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">{item.time}</p>
+                                        </div>
+                                        <p className="shrink-0 text-sm font-semibold text-warning-600 dark:text-warning-400">
+                                            {item.subtitle}
+                                        </p>
+                                    </Link>
                                 ))}
                             </div>
-
-                            {receivableNotifications?.length > 0 && (
-                                <div>
-                                    <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3 flex items-center gap-1.5">
-                                        <IconClock size={16} className="text-warning-500" />
-                                        Akan Jatuh Tempo
-                                    </h3>
-                                    <div className="space-y-2">
-                                        {receivableNotifications.map((item) => (
-                                            <Link
-                                                key={item.id}
-                                                href={route("receivables.show", item.id)}
-                                                className="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
-                                            >
-                                                <div>
-                                                    <p className="text-sm font-medium text-slate-800 dark:text-white">{item.title}</p>
-                                                    <p className="text-xs text-slate-500">{item.time}</p>
-                                                </div>
-                                                <div className="text-right">
-                                                    <p className="text-sm font-semibold text-warning-600">{item.subtitle}</p>
-                                                </div>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
                         </div>
-                    </Card>
-                </div>
+                    )}
+                </Card>
             </div>
         </>
     );

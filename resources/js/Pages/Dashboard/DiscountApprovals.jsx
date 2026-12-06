@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Head, Link, router } from "@inertiajs/react";
 import DashboardLayout from "@/Layouts/DashboardLayout";
 import Card from "@/Components/UI/Card";
+import EmptyState from "@/Components/UI/EmptyState";
 import PageHeader from "@/Components/UI/PageHeader";
 import Button from "@/Components/UI/Button";
 import ConfirmDialog from "@/Components/UI/ConfirmDialog";
@@ -27,55 +28,56 @@ export default function DiscountApprovals({ pendingTransactions }) {
     return (
         <>
             <Head title="Approval Diskon" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="Approval Diskon"
-                    description={`${pendingTransactions.length} transaksi menunggu persetujuan diskon`}
-                />
+            <PageHeader
+                title="Approval Diskon"
+                description={`${pendingTransactions.length} transaksi menunggu persetujuan diskon`}
+            />
 
-                {pendingTransactions.length > 0 ? (
-                    <div className="space-y-4">
-                        {pendingTransactions.map((tx) => (
-                            <Card key={tx.id}>
-                                <div className="flex items-start justify-between">
-                                    <div>
-                                        <p className="font-semibold text-slate-800 dark:text-white">{tx.invoice}</p>
-                                        <p className="text-sm text-slate-500 dark:text-slate-400">Kasir: {tx.cashier}</p>
-                                        <p className="text-sm text-slate-500 dark:text-slate-400">Pelanggan: {tx.customer}</p>
-                                    </div>
-                                    <Link href={route("transactions.print", tx.invoice)} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-                                        <IconEye size={18} />
-                                    </Link>
+            {pendingTransactions.length > 0 ? (
+                <div className="space-y-4">
+                    {pendingTransactions.map((tx) => (
+                        <Card key={tx.id}>
+                            <div className="flex items-start justify-between">
+                                <div>
+                                    <p className="font-semibold text-slate-800 dark:text-white">{tx.invoice}</p>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400">Kasir: {tx.cashier}</p>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400">Pelanggan: {tx.customer}</p>
                                 </div>
-                                <div className="mt-3 flex items-center gap-4 text-sm">
-                                    <span className="text-slate-500">Diskon: <strong className="text-danger-500">{formatCurrency(tx.discount)}</strong></span>
-                                    <span className="text-slate-500">Total: <strong>{formatCurrency(tx.grand_total)}</strong></span>
-                                </div>
-                                <div className="mt-4 flex gap-3">
-                                    <Button
-                                        onClick={() => requestConfirmation("approve", tx)}
-                                        className="bg-success-500 hover:bg-success-600"
-                                    >
-                                        <IconCheck size={18} /> Setujui
-                                    </Button>
-                                    <Button
-                                        variant="secondary"
-                                        onClick={() => requestConfirmation("deny", tx)}
-                                        className="border-danger-200 text-danger-600 hover:bg-danger-50 dark:border-danger-800 dark:text-danger-400"
-                                    >
-                                        <IconX size={18} /> Tolak
-                                    </Button>
-                                </div>
-                            </Card>
-                        ))}
-                    </div>
-                ) : (
-                    <Card className="text-center">
-                        <IconCheck size={48} className="mx-auto text-success-400 mb-3" />
-                        <p className="text-slate-500 dark:text-slate-400">Semua transaksi sudah diverifikasi.</p>
-                    </Card>
-                )}
-            </div>
+                                <Link href={route("transactions.print", tx.invoice)} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                                    <IconEye size={18} />
+                                </Link>
+                            </div>
+                            <div className="mt-3 flex items-center gap-4 text-sm">
+                                <span className="text-slate-500">Diskon: <strong className="text-danger-500">{formatCurrency(tx.discount)}</strong></span>
+                                <span className="text-slate-500">Total: <strong>{formatCurrency(tx.grand_total)}</strong></span>
+                            </div>
+                            <div className="mt-4 flex gap-3">
+                                <Button
+                                    onClick={() => requestConfirmation("approve", tx)}
+                                    className="bg-success-500 hover:bg-success-600"
+                                >
+                                    <IconCheck size={18} /> Setujui
+                                </Button>
+                                <Button
+                                    variant="secondary"
+                                    onClick={() => requestConfirmation("deny", tx)}
+                                    className="border-danger-200 text-danger-600 hover:bg-danger-50 dark:border-danger-800 dark:text-danger-400"
+                                >
+                                    <IconX size={18} /> Tolak
+                                </Button>
+                            </div>
+                        </Card>
+                    ))}
+                </div>
+            ) : (
+                <Card>
+                    <EmptyState
+                        icon={IconCheck}
+                        title="Semua sudah diverifikasi"
+                        description="Tidak ada transaksi yang menunggu persetujuan diskon."
+                    />
+                </Card>
+            )}
 
             <ConfirmDialog
                 open={Boolean(pendingAction)}

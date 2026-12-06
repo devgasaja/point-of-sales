@@ -57,292 +57,290 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
     return (
         <>
             <Head title="Nota Barang" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="Nota Barang (Piutang)"
-                    description="Pantau piutang pelanggan dan pembayaran parsialnya."
-                    actions={
-                        <>
-                            <div className="flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-1">
-                                <Button
-                                    variant={activeTab === 'list' ? 'secondary' : 'ghost'}
-                                    size="sm"
-                                    onClick={() => setActiveTab('list')}
-                                >
-                                    Daftar
-                                </Button>
-                                <Button
-                                    variant={activeTab === 'aging' ? 'secondary' : 'ghost'}
-                                    size="sm"
-                                    onClick={() => setActiveTab('aging')}
-                                >
-                                    <IconChartBar size={16} />
-                                    Aging
-                                </Button>
-                            </div>
-                            <Link
-                                href={route('transactions.index')}
-                                className={buttonStyles({ variant: 'primary' })}
-                            >
-                                Buat Dari POS
-                            </Link>
-                        </>
-                    }
-                />
-
-                {activeTab === 'aging' ? (
-                    <div className="space-y-4">
-                        {loadingAging ? (
-                            <div className="flex items-center justify-center py-12">
-                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
-                            </div>
-                        ) : agingData ? (
-                            <>
-                                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                    <Card>
-                                        <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-                                            Total Piutang
-                                        </p>
-                                        <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
-                                            {formatCurrency(
-                                                agingData.collection_rate
-                                                    ?.total_receivables_amount || 0,
-                                            )}
-                                        </p>
-                                    </Card>
-                                    <Card>
-                                        <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-                                            Sudah Dibayar
-                                        </p>
-                                        <p className="mt-2 text-2xl font-bold text-success-600">
-                                            {formatCurrency(
-                                                agingData.collection_rate?.total_paid_amount || 0,
-                                            )}
-                                        </p>
-                                    </Card>
-                                    <Card>
-                                        <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-                                            Collection Rate
-                                        </p>
-                                        <p className="mt-2 text-2xl font-bold text-primary-600">
-                                            {agingData.collection_rate?.collection_rate || 0}%
-                                        </p>
-                                    </Card>
-                                    <Card>
-                                        <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-                                            Lunas / Total
-                                        </p>
-                                        <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
-                                            {agingData.collection_rate?.paid_count || 0} /{' '}
-                                            {agingData.collection_rate?.total_count || 0}
-                                        </p>
-                                    </Card>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-                                    <Card className="md:col-span-2">
-                                        <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
-                                            Aging Piutang
-                                        </h3>
-                                        <div className="space-y-3">
-                                            {agingData.aging_summary?.map((bucket) => {
-                                                const bucketColors = {
-                                                    current:
-                                                        'bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400',
-                                                    '0-30': 'bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400',
-                                                    '31-60':
-                                                        'bg-warning-100 text-warning-700 dark:bg-warning-950/30 dark:text-warning-300',
-                                                    '61-90':
-                                                        'bg-orange-100 text-orange-700 dark:bg-orange-950/30 dark:text-orange-300',
-                                                    '90+': 'bg-danger-100 text-danger-700 dark:bg-danger-950/30 dark:text-danger-300',
-                                                };
-                                                const bucketLabels = {
-                                                    current: 'Belum Jatuh Tempo',
-                                                    '0-30': '1-30 Hari',
-                                                    '31-60': '31-60 Hari',
-                                                    '61-90': '61-90 Hari',
-                                                    '90+': '90+ Hari',
-                                                };
-                                                return (
-                                                    <div
-                                                        key={bucket.bucket}
-                                                        className="flex items-center justify-between"
-                                                    >
-                                                        <span
-                                                            className={`px-2.5 py-1 rounded-full text-xs font-semibold ${bucketColors[bucket.bucket] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}
-                                                        >
-                                                            {bucketLabels[bucket.bucket] ||
-                                                                bucket.bucket}
-                                                        </span>
-                                                        <div className="text-right">
-                                                            <p className="text-sm font-bold text-slate-800 dark:text-white">
-                                                                {formatCurrency(bucket.remaining)}
-                                                            </p>
-                                                            <p className="text-xs text-slate-500">
-                                                                {bucket.count} nota
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-                                    </Card>
-
-                                    <Card className="md:col-span-3">
-                                        <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                                            <IconUsers size={20} />
-                                            Pelanggan Terbesar
-                                        </h3>
-                                        <div className="space-y-3">
-                                            {agingData.top_customers?.length > 0 ? (
-                                                agingData.top_customers.map((customer) => (
-                                                    <div
-                                                        key={customer.id}
-                                                        className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 last:border-0"
-                                                    >
-                                                        <div>
-                                                            <p className="font-medium text-slate-800 dark:text-white">
-                                                                {customer.name}
-                                                            </p>
-                                                            <p className="text-xs text-slate-500">
-                                                                Piutang
-                                                            </p>
-                                                        </div>
-                                                        <div className="text-right">
-                                                            <p className="font-semibold text-warning-600">
-                                                                {formatCurrency(customer.remaining)}
-                                                            </p>
-                                                            <p className="text-xs text-slate-500">
-                                                                Total:{' '}
-                                                                {formatCurrency(
-                                                                    customer.total_receivable,
-                                                                )}
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                ))
-                                            ) : (
-                                                <p className="text-sm text-slate-500 text-center py-4">
-                                                    Belum ada data piutang.
-                                                </p>
-                                            )}
-                                        </div>
-                                    </Card>
-                                </div>
-                            </>
-                        ) : null}
-                    </div>
-                ) : (
+            <PageHeader
+                title="Nota Barang (Piutang)"
+                description="Pantau piutang pelanggan dan pembayaran parsialnya."
+                actions={
                     <>
-                        <Card>
-                            <form
-                                onSubmit={applyFilter}
-                                className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 md:grid-cols-3"
+                        <div className="flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-1">
+                            <Button
+                                variant={activeTab === 'list' ? 'secondary' : 'ghost'}
+                                size="sm"
+                                onClick={() => setActiveTab('list')}
                             >
-                                <Field label="Pencarian">
-                                    <SearchInput
-                                        value={search}
-                                        onChange={(e) => setSearch(e.target.value)}
-                                        placeholder="Cari invoice / nomor nota"
-                                    />
-                                </Field>
-                                <Field label="Status">
-                                    <Select
-                                        value={status}
-                                        onChange={(e) => setStatus(e.target.value)}
-                                    >
-                                        <option value="">Semua Status</option>
-                                        <option value="unpaid">Belum Lunas</option>
-                                        <option value="partial">Parsial</option>
-                                        <option value="paid">Lunas</option>
-                                        <option value="overdue">Jatuh Tempo</option>
-                                    </Select>
-                                </Field>
-                                <Button type="submit" fullWidth>
-                                    Terapkan
-                                </Button>
-                            </form>
-                        </Card>
-
-                        <Table.Card title="Daftar Nota Barang">
-                            <Table>
-                                <Table.Thead>
-                                    <Table.Tr>
-                                        <Table.Th>Invoice</Table.Th>
-                                        <Table.Th>Pelanggan</Table.Th>
-                                        <Table.Th align="right">Total</Table.Th>
-                                        <Table.Th align="right">Sisa</Table.Th>
-                                        <Table.Th align="right">Jatuh Tempo</Table.Th>
-                                        <Table.Th align="center">Status</Table.Th>
-                                    </Table.Tr>
-                                </Table.Thead>
-                                <Table.Tbody>
-                                    {rows.length > 0 ? (
-                                        rows.map((item) => (
-                                            <Table.Tr key={item.id}>
-                                                <Table.Td>
-                                                    <Link
-                                                        href={route('receivables.show', item.id)}
-                                                        className="font-semibold text-slate-900 hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
-                                                    >
-                                                        {item.invoice}
-                                                    </Link>
-                                                    {item.transaction_id && (
-                                                        <p className="text-[11px] text-slate-500">
-                                                            POS #{item.transaction_id}
-                                                        </p>
-                                                    )}
-                                                </Table.Td>
-                                                <Table.Td>{item.customer?.name || 'Umum'}</Table.Td>
-                                                <Table.Td align="right">
-                                                    {formatCurrency(item.total)}
-                                                </Table.Td>
-                                                <Table.Td align="right">
-                                                    <span className="font-semibold text-primary-600 dark:text-primary-400">
-                                                        {formatCurrency(item.remaining)}
-                                                    </span>
-                                                </Table.Td>
-                                                <Table.Td align="right">
-                                                    {formatDate(item.due_date)}
-                                                </Table.Td>
-                                                <Table.Td align="center">
-                                                    <Badge
-                                                        tone={
-                                                            statusMeta(
-                                                                receivableStatus,
-                                                                item.status,
-                                                            ).tone
-                                                        }
-                                                    >
-                                                        {
-                                                            statusMeta(
-                                                                receivableStatus,
-                                                                item.status,
-                                                            ).label
-                                                        }
-                                                    </Badge>
-                                                </Table.Td>
-                                            </Table.Tr>
-                                        ))
-                                    ) : (
-                                        <Table.Empty
-                                            colSpan={6}
-                                            message="Belum ada data nota barang."
-                                        >
-                                            <IconAlertCircle
-                                                size={32}
-                                                className="mx-auto text-slate-400"
-                                            />
-                                        </Table.Empty>
-                                    )}
-                                </Table.Tbody>
-                            </Table>
-                        </Table.Card>
-
-                        <Pagination links={receivables?.links} />
+                                Daftar
+                            </Button>
+                            <Button
+                                variant={activeTab === 'aging' ? 'secondary' : 'ghost'}
+                                size="sm"
+                                onClick={() => setActiveTab('aging')}
+                            >
+                                <IconChartBar size={16} />
+                                Aging
+                            </Button>
+                        </div>
+                        <Link
+                            href={route('transactions.index')}
+                            className={buttonStyles({ variant: 'primary' })}
+                        >
+                            Buat Dari POS
+                        </Link>
                     </>
-                )}
-            </div>
+                }
+            />
+
+            {activeTab === 'aging' ? (
+                <div className="space-y-4">
+                    {loadingAging ? (
+                        <div className="flex items-center justify-center py-12">
+                            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
+                        </div>
+                    ) : agingData ? (
+                        <>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <Card>
+                                    <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                                        Total Piutang
+                                    </p>
+                                    <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+                                        {formatCurrency(
+                                            agingData.collection_rate
+                                                ?.total_receivables_amount || 0,
+                                        )}
+                                    </p>
+                                </Card>
+                                <Card>
+                                    <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                                        Sudah Dibayar
+                                    </p>
+                                    <p className="mt-2 text-2xl font-bold text-success-600">
+                                        {formatCurrency(
+                                            agingData.collection_rate?.total_paid_amount || 0,
+                                        )}
+                                    </p>
+                                </Card>
+                                <Card>
+                                    <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                                        Collection Rate
+                                    </p>
+                                    <p className="mt-2 text-2xl font-bold text-primary-600">
+                                        {agingData.collection_rate?.collection_rate || 0}%
+                                    </p>
+                                </Card>
+                                <Card>
+                                    <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                                        Lunas / Total
+                                    </p>
+                                    <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+                                        {agingData.collection_rate?.paid_count || 0} /{' '}
+                                        {agingData.collection_rate?.total_count || 0}
+                                    </p>
+                                </Card>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+                                <Card className="md:col-span-2">
+                                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
+                                        Aging Piutang
+                                    </h3>
+                                    <div className="space-y-3">
+                                        {agingData.aging_summary?.map((bucket) => {
+                                            const bucketColors = {
+                                                current:
+                                                    'bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400',
+                                                '0-30': 'bg-success-100 text-success-700 dark:bg-success-950/30 dark:text-success-400',
+                                                '31-60':
+                                                    'bg-warning-100 text-warning-700 dark:bg-warning-950/30 dark:text-warning-300',
+                                                '61-90':
+                                                    'bg-orange-100 text-orange-700 dark:bg-orange-950/30 dark:text-orange-300',
+                                                '90+': 'bg-danger-100 text-danger-700 dark:bg-danger-950/30 dark:text-danger-300',
+                                            };
+                                            const bucketLabels = {
+                                                current: 'Belum Jatuh Tempo',
+                                                '0-30': '1-30 Hari',
+                                                '31-60': '31-60 Hari',
+                                                '61-90': '61-90 Hari',
+                                                '90+': '90+ Hari',
+                                            };
+                                            return (
+                                                <div
+                                                    key={bucket.bucket}
+                                                    className="flex items-center justify-between"
+                                                >
+                                                    <span
+                                                        className={`px-2.5 py-1 rounded-full text-xs font-semibold ${bucketColors[bucket.bucket] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}
+                                                    >
+                                                        {bucketLabels[bucket.bucket] ||
+                                                            bucket.bucket}
+                                                    </span>
+                                                    <div className="text-right">
+                                                        <p className="text-sm font-bold text-slate-800 dark:text-white">
+                                                            {formatCurrency(bucket.remaining)}
+                                                        </p>
+                                                        <p className="text-xs text-slate-500">
+                                                            {bucket.count} nota
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </Card>
+
+                                <Card className="md:col-span-3">
+                                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                                        <IconUsers size={20} />
+                                        Pelanggan Terbesar
+                                    </h3>
+                                    <div className="space-y-3">
+                                        {agingData.top_customers?.length > 0 ? (
+                                            agingData.top_customers.map((customer) => (
+                                                <div
+                                                    key={customer.id}
+                                                    className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 last:border-0"
+                                                >
+                                                    <div>
+                                                        <p className="font-medium text-slate-800 dark:text-white">
+                                                            {customer.name}
+                                                        </p>
+                                                        <p className="text-xs text-slate-500">
+                                                            Piutang
+                                                        </p>
+                                                    </div>
+                                                    <div className="text-right">
+                                                        <p className="font-semibold text-warning-600">
+                                                            {formatCurrency(customer.remaining)}
+                                                        </p>
+                                                        <p className="text-xs text-slate-500">
+                                                            Total:{' '}
+                                                            {formatCurrency(
+                                                                customer.total_receivable,
+                                                            )}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <p className="text-sm text-slate-500 text-center py-4">
+                                                Belum ada data piutang.
+                                            </p>
+                                        )}
+                                    </div>
+                                </Card>
+                            </div>
+                        </>
+                    ) : null}
+                </div>
+            ) : (
+                <>
+                    <Card>
+                        <form
+                            onSubmit={applyFilter}
+                            className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 md:grid-cols-3"
+                        >
+                            <Field label="Pencarian">
+                                <SearchInput
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    placeholder="Cari invoice / nomor nota"
+                                />
+                            </Field>
+                            <Field label="Status">
+                                <Select
+                                    value={status}
+                                    onChange={(e) => setStatus(e.target.value)}
+                                >
+                                    <option value="">Semua Status</option>
+                                    <option value="unpaid">Belum Lunas</option>
+                                    <option value="partial">Parsial</option>
+                                    <option value="paid">Lunas</option>
+                                    <option value="overdue">Jatuh Tempo</option>
+                                </Select>
+                            </Field>
+                            <Button type="submit" fullWidth>
+                                Terapkan
+                            </Button>
+                        </form>
+                    </Card>
+
+                    <Table.Card title="Daftar Nota Barang">
+                        <Table>
+                            <Table.Thead>
+                                <Table.Tr>
+                                    <Table.Th>Invoice</Table.Th>
+                                    <Table.Th>Pelanggan</Table.Th>
+                                    <Table.Th align="right">Total</Table.Th>
+                                    <Table.Th align="right">Sisa</Table.Th>
+                                    <Table.Th align="right">Jatuh Tempo</Table.Th>
+                                    <Table.Th align="center">Status</Table.Th>
+                                </Table.Tr>
+                            </Table.Thead>
+                            <Table.Tbody>
+                                {rows.length > 0 ? (
+                                    rows.map((item) => (
+                                        <Table.Tr key={item.id}>
+                                            <Table.Td>
+                                                <Link
+                                                    href={route('receivables.show', item.id)}
+                                                    className="font-semibold text-slate-900 hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
+                                                >
+                                                    {item.invoice}
+                                                </Link>
+                                                {item.transaction_id && (
+                                                    <p className="text-[11px] text-slate-500">
+                                                        POS #{item.transaction_id}
+                                                    </p>
+                                                )}
+                                            </Table.Td>
+                                            <Table.Td>{item.customer?.name || 'Umum'}</Table.Td>
+                                            <Table.Td align="right">
+                                                {formatCurrency(item.total)}
+                                            </Table.Td>
+                                            <Table.Td align="right">
+                                                <span className="font-semibold text-primary-600 dark:text-primary-400">
+                                                    {formatCurrency(item.remaining)}
+                                                </span>
+                                            </Table.Td>
+                                            <Table.Td align="right">
+                                                {formatDate(item.due_date)}
+                                            </Table.Td>
+                                            <Table.Td align="center">
+                                                <Badge
+                                                    tone={
+                                                        statusMeta(
+                                                            receivableStatus,
+                                                            item.status,
+                                                        ).tone
+                                                    }
+                                                >
+                                                    {
+                                                        statusMeta(
+                                                            receivableStatus,
+                                                            item.status,
+                                                        ).label
+                                                    }
+                                                </Badge>
+                                            </Table.Td>
+                                        </Table.Tr>
+                                    ))
+                                ) : (
+                                    <Table.Empty
+                                        colSpan={6}
+                                        message="Belum ada data nota barang."
+                                    >
+                                        <IconAlertCircle
+                                            size={32}
+                                            className="mx-auto text-slate-400"
+                                        />
+                                    </Table.Empty>
+                                )}
+                            </Table.Tbody>
+                        </Table>
+                    </Table.Card>
+
+                    <Pagination links={receivables?.links} />
+                </>
+            )}
         </>
     );
 }

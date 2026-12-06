@@ -54,102 +54,100 @@ export default function PriceLists({ priceLists }) {
     return (
         <>
             <Head title="Price List" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="Price List"
-                    description="Harga khusus per kelompok pelanggan"
-                    actions={
-                        <Button onClick={() => { resetForm(); setShowForm(true); }}>
-                            <IconPlus size={18} /> Baru
-                        </Button>
-                    }
-                />
+            <PageHeader
+                title="Price List"
+                description="Harga khusus per kelompok pelanggan"
+                actions={
+                    <Button onClick={() => { resetForm(); setShowForm(true); }}>
+                        <IconPlus size={18} /> Baru
+                    </Button>
+                }
+            />
 
-                {showForm && (
-                    <Card>
-                        <h3 className="font-semibold mb-4">{editing ? "Edit Price List" : "Price List Baru"}</h3>
-                        <form onSubmit={handleSubmit} className="space-y-4 max-w-lg">
-                            <div className="grid grid-cols-2 gap-4">
-                                <Field label="Nama" required>
-                                    <Input value={form.name} onChange={e => setForm({...form, name: e.target.value})}required />
-                                </Field>
-                                <Field label="Slug" required>
-                                    <Input value={form.slug} onChange={e => setForm({...form, slug: e.target.value})}required disabled={!!editing} />
-                                </Field>
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Field label="Kelompok">
-                                    <Select value={form.customer_scope} onChange={e => setForm({...form, customer_scope: e.target.value})}>
-                                        <option value="all">Semua Pelanggan</option>
-                                        <option value="walk_in">Walk-in</option>
-                                        <option value="registered">Terdaftar</option>
-                                        <option value="member">Member</option>
-                                    </Select>
-                                </Field>
-                                <Field label="Prioritas">
-                                    <Input type="number" value={form.priority} onChange={e => setForm({...form, priority: parseInt(e.target.value) || 0})}/>
-                                </Field>
-                            </div>
-                            <Field label="Catatan">
-                                <Textarea value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} rows={2} />
+            {showForm && (
+                <Card>
+                    <h3 className="font-semibold mb-4">{editing ? "Edit Price List" : "Price List Baru"}</h3>
+                    <form onSubmit={handleSubmit} className="space-y-4 max-w-lg">
+                        <div className="grid grid-cols-2 gap-4">
+                            <Field label="Nama" required>
+                                <Input value={form.name} onChange={e => setForm({...form, name: e.target.value})}required />
                             </Field>
-                            <div className="flex gap-3">
-                                <Button type="submit">{editing ? "Update" : t("common.buttons.save")}</Button>
-                                <Button variant="secondary" onClick={resetForm}>{t("common.buttons.cancel")}</Button>
-                            </div>
-                        </form>
-                    </Card>
-                )}
-
-                <Card className="overflow-hidden">
-                    {priceLists.length > 0 ? (
-                        <div className="divide-y">
-                            {priceLists.map(pl => (
-                                <div key={pl.id} className="p-4 flex items-center gap-4">
-                                    <div className="flex-1">
-                                        <p className="font-semibold">{pl.name} <span className="text-xs text-slate-400">({pl.slug})</span></p>
-                                        <p className="text-sm text-slate-500">{scopeLabel[pl.customer_scope] || pl.customer_scope} • {pl.items_count} produk • Prioritas {pl.priority}</p>
-                                    </div>
-                                    <Link
-                                        href={route("price-lists.show", pl.id)}
-                                        aria-label={`Lihat ${pl.name}`}
-                                        className={buttonStyles({ variant: "ghost", size: "sm", iconOnly: true })}
-                                    >
-                                        <IconEye size={18} />
-                                    </Link>
-                                    <IconButton
-                                        label={`Edit ${pl.name}`}
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => openEdit(pl)}
-                                    >
-                                        <IconPencil size={18} />
-                                    </IconButton>
-                                    <IconButton
-                                        label={`Hapus ${pl.name}`}
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => setConfirming(pl)}
-                                        className="text-danger-500 hover:bg-danger-50"
-                                    >
-                                        <IconTrash size={18} />
-                                    </IconButton>
-                                </div>
-                            ))}
+                            <Field label="Slug" required>
+                                <Input value={form.slug} onChange={e => setForm({...form, slug: e.target.value})}required disabled={!!editing} />
+                            </Field>
                         </div>
-                    ) : (
-                        <div className="p-8 text-center text-slate-400">Belum ada price list.</div>
-                    )}
+                        <div className="grid grid-cols-2 gap-4">
+                            <Field label="Kelompok">
+                                <Select value={form.customer_scope} onChange={e => setForm({...form, customer_scope: e.target.value})}>
+                                    <option value="all">Semua Pelanggan</option>
+                                    <option value="walk_in">Walk-in</option>
+                                    <option value="registered">Terdaftar</option>
+                                    <option value="member">Member</option>
+                                </Select>
+                            </Field>
+                            <Field label="Prioritas">
+                                <Input type="number" value={form.priority} onChange={e => setForm({...form, priority: parseInt(e.target.value) || 0})}/>
+                            </Field>
+                        </div>
+                        <Field label="Catatan">
+                            <Textarea value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} rows={2} />
+                        </Field>
+                        <div className="flex gap-3">
+                            <Button type="submit">{editing ? "Update" : t("common.buttons.save")}</Button>
+                            <Button variant="secondary" onClick={resetForm}>{t("common.buttons.cancel")}</Button>
+                        </div>
+                    </form>
                 </Card>
+            )}
 
-                <ConfirmDialog
-                    open={Boolean(confirming)}
-                    onClose={() => setConfirming(null)}
-                    onConfirm={handleDelete}
-                    title="Hapus Price List"
-                    description={`Hapus price list ${confirming?.name}?`}
-                />
-            </div>
+            <Card className="overflow-hidden">
+                {priceLists.length > 0 ? (
+                    <div className="divide-y">
+                        {priceLists.map(pl => (
+                            <div key={pl.id} className="p-4 flex items-center gap-4">
+                                <div className="flex-1">
+                                    <p className="font-semibold">{pl.name} <span className="text-xs text-slate-400">({pl.slug})</span></p>
+                                    <p className="text-sm text-slate-500">{scopeLabel[pl.customer_scope] || pl.customer_scope} • {pl.items_count} produk • Prioritas {pl.priority}</p>
+                                </div>
+                                <Link
+                                    href={route("price-lists.show", pl.id)}
+                                    aria-label={`Lihat ${pl.name}`}
+                                    className={buttonStyles({ variant: "ghost", size: "sm", iconOnly: true })}
+                                >
+                                    <IconEye size={18} />
+                                </Link>
+                                <IconButton
+                                    label={`Edit ${pl.name}`}
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => openEdit(pl)}
+                                >
+                                    <IconPencil size={18} />
+                                </IconButton>
+                                <IconButton
+                                    label={`Hapus ${pl.name}`}
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setConfirming(pl)}
+                                    className="text-danger-500 hover:bg-danger-50"
+                                >
+                                    <IconTrash size={18} />
+                                </IconButton>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="p-8 text-center text-slate-400">Belum ada price list.</div>
+                )}
+            </Card>
+
+            <ConfirmDialog
+                open={Boolean(confirming)}
+                onClose={() => setConfirming(null)}
+                onConfirm={handleDelete}
+                title="Hapus Price List"
+                description={`Hapus price list ${confirming?.name}?`}
+            />
         </>
     );
 }

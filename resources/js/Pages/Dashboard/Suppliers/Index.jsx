@@ -1,191 +1,206 @@
 import { useEffect, useState } from 'react';
-import { Head, useForm, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Card from '@/Components/UI/Card';
 import Button, { IconButton } from '@/Components/UI/Button';
 import ConfirmDialog from '@/Components/UI/ConfirmDialog';
-import Field from '@/Components/UI/Field';
-import Input from '@/Components/UI/Input';
-import Textarea from '@/Components/UI/Textarea';
+import SearchInput from '@/Components/UI/SearchInput';
 import PageHeader from '@/Components/UI/PageHeader';
+import Table from '@/Components/UI/Table';
 import EmptyState from '@/Components/UI/EmptyState';
-import { IconPencil, IconTrash, IconPlus } from '@tabler/icons-react';
+import Pagination from '@/Components/App/Pagination';
+import { IconPencilCog, IconTrash, IconCirclePlus, IconDatabaseOff } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 import { useAuthorization } from '@/Utils/authorization';
-import { useTranslation } from 'react-i18next';
 
-export default function SuppliersIndex({ suppliers = [] }) {
+function SupplierAvatar({ name }) {
+    return (
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-sm font-semibold text-primary-700 dark:bg-primary-950/40 dark:text-primary-300">
+            {(name || '?').charAt(0).toUpperCase()}
+        </div>
+    );
+}
+
+export default function SuppliersIndex({ suppliers, filters = {} }) {
     const { flash } = usePage().props;
     const { can } = useAuthorization();
-    const { t } = useTranslation();
-    const [editing, setEditing] = useState(null);
+    const [search, setSearch] = useState(filters.search ?? '');
     const [confirming, setConfirming] = useState(null);
     const canManageSuppliers = can('suppliers-access');
-    const {
-        data,
-        setData,
-        post,
-        put,
-        delete: destroy,
-        processing,
-        reset,
-    } = useForm({
-        name: '',
-        phone: '',
-        email: '',
-        address: '',
-    });
 
     useEffect(() => {
         if (flash?.success) toast.success(flash.success);
         if (flash?.error) toast.error(flash.error);
     }, [flash]);
 
-    const startEdit = (supplier) => {
-        setEditing(supplier.id);
-        setData({
-            name: supplier.name || '',
-            phone: supplier.phone || '',
-            email: supplier.email || '',
-            address: supplier.address || '',
-        });
-    };
-
-    const cancel = () => {
-        setEditing(null);
-        reset();
-    };
-
-    const submit = (e) => {
+    const submitSearch = (e) => {
         e.preventDefault();
-        if (editing) {
-            put(route('suppliers.update', editing), {
-                onSuccess: () => cancel(),
-            });
-        } else {
-            post(route('suppliers.store'), {
-                onSuccess: () => reset(),
-            });
-        }
+        router.get(route('suppliers.index'), { search }, { preserveState: true, replace: true });
     };
 
     const remove = () => {
-        destroy(route('suppliers.destroy', confirming.id));
-        setConfirming(null);
+        router.delete(route('suppliers.destroy', confirming.id), {
+            onSuccess: () => setConfirming(null),
+            onError: () => setConfirming(null),
+        });
     };
+
+    const rows = suppliers?.data ?? [];
+    const total = suppliers?.total ?? rows.length;
 
     return (
         <>
             <Head title="Supplier" />
-            <div className="space-y-4">
-                <PageHeader
-                    title="Supplier"
-                    description="Data pemasok untuk pencatatan hutang."
-                    actions={
+
+            <PageHeader
+                title="Supplier"
+                description={`${total} supplier terdaftar`}
+                actions={
+                    canManageSuppliers && (
+                        <Button as={Link} href={route('suppliers.create')}>
+                            <IconCirclePlus size={18} />
+                            Tambah Supplier
+                        </Button>
+                    )
+                }
+            />
+
+            {total > 0 ? (
+                <>
+                    <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
+                        <form onSubmit={submitSearch} className="w-full sm:w-80">
+                            <SearchInput
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                label="Cari supplier"
+                                placeholder="Cari nama, telepon, atau email..."
+                            />
+                        </form>
+                    </div>
+
+                    <Card bodyClassName="!p-0">
+                        <Table>
+                            <Table.Thead>
+                                <Table.Tr>
+                                    <Table.Th className="w-10">No</Table.Th>
+                                    <Table.Th>Supplier</Table.Th>
+                                    <Table.Th>Kontak</Table.Th>
+                                    <Table.Th>Alamat</Table.Th>
+                                    <Table.Th className="text-center">Hutang</Table.Th>
+                                    <Table.Th></Table.Th>
+                                </Table.Tr>
+                            </Table.Thead>
+                            <Table.Tbody>
+                                {rows.map((supplier, i) => (
+                                    <Table.Tr
+                                        key={supplier.id}
+                                        className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                                    >
+                                        <Table.Td className="text-center">
+                                            {++i + (suppliers.current_page - 1) * suppliers.per_page}
+                                        </Table.Td>
+                                        <Table.Td>
+                                            <div className="flex items-center gap-3">
+                                                <SupplierAvatar name={supplier.name} />
+                                                <span className="font-medium text-slate-800 dark:text-slate-200">
+                                                    {supplier.name}
+                                                </span>
+                                            </div>
+                                        </Table.Td>
+                                        <Table.Td>
+                                            <div className="space-y-0.5 text-sm">
+                                                {supplier.phone ? (
+                                                    <div className="text-slate-700 dark:text-slate-300">
+                                                        {supplier.phone}
+                                                    </div>
+                                                ) : null}
+                                                {supplier.email ? (
+                                                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                                                        {supplier.email}
+                                                    </div>
+                                                ) : null}
+                                                {!supplier.phone && !supplier.email ? (
+                                                    <span className="text-slate-400">—</span>
+                                                ) : null}
+                                            </div>
+                                        </Table.Td>
+                                        <Table.Td>
+                                            <span className="text-sm text-slate-500 dark:text-slate-400">
+                                                {supplier.address || '—'}
+                                            </span>
+                                        </Table.Td>
+                                        <Table.Td className="text-center">
+                                            {supplier.payables_count > 0 ? (
+                                                <Link
+                                                    href={route('payables.index', {
+                                                        supplier: supplier.id,
+                                                    })}
+                                                    className="inline-flex items-center rounded-full bg-warning-50 px-2.5 py-0.5 text-xs font-medium text-warning-700 hover:bg-warning-100 dark:bg-warning-950/40 dark:text-warning-300"
+                                                >
+                                                    {supplier.payables_count} catatan
+                                                </Link>
+                                            ) : (
+                                                <span className="text-xs text-slate-400">—</span>
+                                            )}
+                                        </Table.Td>
+                                        <Table.Td>
+                                            <div className="flex items-center justify-center gap-1">
+                                                {canManageSuppliers && (
+                                                    <>
+                                                        <IconButton
+                                                            as={Link}
+                                                            href={route('suppliers.edit', supplier.id)}
+                                                            label={`Ubah ${supplier.name}`}
+                                                        >
+                                                            <IconPencilCog size={16} />
+                                                        </IconButton>
+                                                        <IconButton
+                                                            label={`Hapus ${supplier.name}`}
+                                                            onClick={() => setConfirming(supplier)}
+                                                            className="text-danger-500 hover:bg-danger-50 dark:hover:bg-danger-900/30"
+                                                        >
+                                                            <IconTrash size={16} />
+                                                        </IconButton>
+                                                    </>
+                                                )}
+                                            </div>
+                                        </Table.Td>
+                                    </Table.Tr>
+                                ))}
+                            </Table.Tbody>
+                        </Table>
+                    </Card>
+
+                    {suppliers.last_page > 1 && <Pagination links={suppliers.links} />}
+                </>
+            ) : (
+                <EmptyState
+                    icon={IconDatabaseOff}
+                    title={filters.search ? 'Supplier tidak ditemukan' : 'Belum Ada Supplier'}
+                    description={
+                        filters.search
+                            ? `Tidak ada supplier yang cocok dengan "${filters.search}".`
+                            : 'Tambahkan supplier pertama untuk mulai mencatat pembelian.'
+                    }
+                    card
+                    action={
                         canManageSuppliers && (
-                            <Button onClick={cancel}>
-                                <IconPlus size={16} />
+                            <Button as={Link} href={route('suppliers.create')}>
+                                <IconCirclePlus size={18} />
                                 Tambah Supplier
                             </Button>
                         )
                     }
                 />
+            )}
 
-                {canManageSuppliers && (
-                    <Card>
-                        <form onSubmit={submit} className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                            <Field label="Nama" className="md:col-span-1">
-                                <Input
-                                    value={data.name}
-                                    onChange={(e) => setData('name', e.target.value)}
-                                    required
-                                />
-                            </Field>
-                            <Field label="Telepon">
-                                <Input
-                                    value={data.phone}
-                                    onChange={(e) => setData('phone', e.target.value)}
-                                />
-                            </Field>
-                            <Field label="Email">
-                                <Input
-                                    type="email"
-                                    value={data.email}
-                                    onChange={(e) => setData('email', e.target.value)}
-                                />
-                            </Field>
-                            <Field label="Alamat" className="md:col-span-1">
-                                <Textarea
-                                    rows={1}
-                                    value={data.address}
-                                    onChange={(e) => setData('address', e.target.value)}
-                                />
-                            </Field>
-                            <div className="md:col-span-4 flex gap-2">
-                                <Button type="submit" disabled={processing}>
-                                    {editing ? 'Update' : t('common.buttons.save')}
-                                </Button>
-                                {editing && (
-                                    <Button variant="secondary" onClick={cancel}>
-                                        {t('common.buttons.cancel')}
-                                    </Button>
-                                )}
-                            </div>
-                        </form>
-                    </Card>
-                )}
-
-                <Card className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {suppliers.length ? (
-                        suppliers.map((sup) => (
-                            <div key={sup.id} className="p-4 flex items-center justify-between">
-                                <div>
-                                    <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                                        {sup.name}
-                                    </p>
-                                    <p className="text-xs text-slate-500">
-                                        {sup.phone || '-'} • {sup.email || '-'}
-                                    </p>
-                                    {sup.address && (
-                                        <p className="text-xs text-slate-500">{sup.address}</p>
-                                    )}
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    {canManageSuppliers && (
-                                        <>
-                                            <IconButton
-                                                label={`Edit ${sup.name}`}
-                                                variant="ghost"
-                                                onClick={() => startEdit(sup)}
-                                            >
-                                                <IconPencil size={16} />
-                                            </IconButton>
-                                            <IconButton
-                                                label={`Hapus ${sup.name}`}
-                                                variant="ghost"
-                                                onClick={() => setConfirming(sup)}
-                                                className="text-danger-500 hover:bg-danger-50 dark:hover:bg-danger-900/30"
-                                            >
-                                                <IconTrash size={16} />
-                                            </IconButton>
-                                        </>
-                                    )}
-                                </div>
-                            </div>
-                        ))
-                    ) : (
-                        <EmptyState title="Belum ada supplier." description="Belum ada supplier." />
-                    )}
-                </Card>
-
-                <ConfirmDialog
-                    open={Boolean(confirming)}
-                    onClose={() => setConfirming(null)}
-                    onConfirm={remove}
-                    title="Hapus Supplier"
-                    description={`Hapus supplier "${confirming?.name}"?`}
-                />
-            </div>
+            <ConfirmDialog
+                open={Boolean(confirming)}
+                onClose={() => setConfirming(null)}
+                onConfirm={remove}
+                title="Hapus Supplier"
+                description={`Hapus supplier "${confirming?.name}"?`}
+            />
         </>
     );
 }

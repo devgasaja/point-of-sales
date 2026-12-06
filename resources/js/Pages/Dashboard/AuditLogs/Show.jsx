@@ -62,97 +62,95 @@ export default function Show({ auditLog }) {
         <>
             <Head title={`Audit Log ${auditLog.id}`} />
 
-            <div className="space-y-4">
-                <PageHeader
-                    title="Detail Audit Log"
-                    description={`Event ${auditLog.event} pada modul ${auditLog.module}.`}
-                    actions={
-                        <Link
-                            href={route("audit-logs.index")}
-                            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                        >
-                            <IconArrowLeft size={18} />
-                            Kembali
-                        </Link>
-                    }
-                />
+            <PageHeader
+                title="Detail Audit Log"
+                description={`Event ${auditLog.event} pada modul ${auditLog.module}.`}
+                actions={
+                    <Link
+                        href={route("audit-logs.index")}
+                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                    >
+                        <IconArrowLeft size={18} />
+                        Kembali
+                    </Link>
+                }
+            />
 
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    <Card>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Waktu
-                        </p>
-                        <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
-                            {formatDateTime(auditLog.created_at, { dateStyle: "medium", timeStyle: "short" })}
-                        </p>
-                    </Card>
-                    <Card>
-                        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            <IconUser size={14} />
-                            Aktor
-                        </p>
-                        <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
-                            {auditLog.user?.name || "System"}
-                        </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {auditLog.user?.email || "-"}
-                        </p>
-                    </Card>
-                    <Card>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Target
-                        </p>
-                        <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
-                            {auditLog.target_label || "-"}
-                        </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {auditLog.auditable_type || "-"}#{auditLog.auditable_id || "-"}
-                        </p>
-                    </Card>
-                    <Card>
-                        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            <IconDeviceDesktopAnalytics size={14} />
-                            Client
-                        </p>
-                        <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
-                            {auditLog.ip_address || "-"}
-                        </p>
-                        <p className="line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
-                            {auditLog.user_agent || "-"}
-                        </p>
-                    </Card>
-                </div>
-
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 <Card>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                        Deskripsi
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Waktu
                     </p>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                        {auditLog.description}
+                    <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+                        {formatDateTime(auditLog.created_at, { dateStyle: "medium", timeStyle: "short" })}
                     </p>
                 </Card>
+                <Card>
+                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        <IconUser size={14} />
+                        Aktor
+                    </p>
+                    <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+                        {auditLog.user?.name || "System"}
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {auditLog.user?.email || "-"}
+                    </p>
+                </Card>
+                <Card>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Target
+                    </p>
+                    <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+                        {auditLog.target_label || "-"}
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {auditLog.auditable_type || "-"}#{auditLog.auditable_id || "-"}
+                    </p>
+                </Card>
+                <Card>
+                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        <IconDeviceDesktopAnalytics size={14} />
+                        Client
+                    </p>
+                    <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+                        {auditLog.ip_address || "-"}
+                    </p>
+                    <p className="line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+                        {auditLog.user_agent || "-"}
+                    </p>
+                </Card>
+            </div>
 
-                <div className="grid gap-6 xl:grid-cols-2">
-                    <div className="space-y-3">
-                        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                            Before
-                        </h2>
-                        <KeyValueTable data={auditLog.before || {}} />
-                    </div>
-                    <div className="space-y-3">
-                        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                            After
-                        </h2>
-                        <KeyValueTable data={auditLog.after || {}} />
-                    </div>
-                </div>
+            <Card>
+                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                    Deskripsi
+                </p>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                    {auditLog.description}
+                </p>
+            </Card>
 
+            <div className="grid gap-6 xl:grid-cols-2">
                 <div className="space-y-3">
                     <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                        Meta
+                        Before
                     </h2>
-                    <KeyValueTable data={auditLog.meta || {}} />
+                    <KeyValueTable data={auditLog.before || {}} />
                 </div>
+                <div className="space-y-3">
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+                        After
+                    </h2>
+                    <KeyValueTable data={auditLog.after || {}} />
+                </div>
+            </div>
+
+            <div className="space-y-3">
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+                    Meta
+                </h2>
+                <KeyValueTable data={auditLog.meta || {}} />
             </div>
         </>
     );

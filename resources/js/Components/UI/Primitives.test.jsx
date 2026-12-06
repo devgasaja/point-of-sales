@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import process from 'node:process';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import Callout from './Callout';
@@ -23,6 +26,18 @@ describe('UI foundation', () => {
         expect(screen.getByRole('searchbox', { name: 'Cari pelanggan' })).toHaveValue('budi');
         fireEvent.click(screen.getByRole('button', { name: 'Bersihkan pencarian' }));
         expect(onChange).toHaveBeenCalledWith({ target: { value: '' } });
+    });
+
+    it('renders exactly one clear affordance', () => {
+        // WebKit/Blink add their own "X" to `type="search"` inputs; app.css
+        // hides it so the component's button is the only one. If that CSS is
+        // ever dropped, users see two X icons once the field has a value.
+        render(<SearchInput value="budi" onChange={() => {}} label="Cari pelanggan" />);
+
+        expect(screen.getAllByRole('button', { name: 'Bersihkan pencarian' })).toHaveLength(1);
+
+        const css = readFileSync(join(process.cwd(), 'resources/css/app.css'), 'utf8');
+        expect(css).toMatch(/::-webkit-search-cancel-button/);
     });
 
     it('toggles a switch', () => {

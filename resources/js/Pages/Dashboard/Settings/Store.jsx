@@ -114,86 +114,84 @@ export default function Store({ settings = {}, brand = null, fontOptions = {}, p
         <>
             <Head title="Pengaturan Toko" />
 
-            <div className="space-y-4">
-                <PageHeader
-                    title="Pengaturan Toko & Brand"
-                    description="Ubah identitas, warna, logo, teks, dan mata uang aplikasi. Semua perubahan langsung berlaku tanpa mengedit file."
-                />
+            <PageHeader
+                title="Pengaturan Toko & Brand"
+                description="Ubah identitas, warna, logo, teks, dan mata uang aplikasi. Semua perubahan langsung berlaku tanpa mengedit file."
+            />
 
-                <Card>
-                    <form onSubmit={submit}>
-                        <div className="flex gap-1 overflow-x-auto border-b border-slate-200 px-4 pt-4 dark:border-slate-800">
-                            {TABS.map(({ key, label, icon: Icon }) => (
-                                <Button
-                                    key={key}
-                                    type="button"
-                                    variant="ghost"
-                                    onClick={() => setTab(key)}
-                                    aria-current={tab === key ? 'page' : undefined}
-                                    className={`h-auto shrink-0 gap-1.5 rounded-t-lg rounded-b-none border-b-2 px-3.5 py-2.5 ${
-                                        tab === key
-                                            ? 'border-primary-600 text-primary-600 hover:bg-transparent dark:text-primary-400 dark:hover:bg-transparent'
-                                            : 'border-transparent'
-                                    }`}
-                                >
-                                    <Icon size={16} />
-                                    {label}
-                                </Button>
-                            ))}
-                        </div>
-
-                        <div className="p-6">
-                            {hasErrors && (
-                                <div className="mb-5 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
-                                    <IconInfoCircle size={18} className="mt-0.5 shrink-0" />
-                                    <span>
-                                        Ada isian yang belum valid. Periksa kembali kolom yang
-                                        ditandai.
-                                    </span>
-                                </div>
-                            )}
-
-                            {tab === 'identity' && (
-                                <BrandIdentityTab data={data} setData={setData} errors={errors} />
-                            )}
-                            {tab === 'appearance' && (
-                                <BrandAppearanceTab
-                                    data={data}
-                                    setData={setData}
-                                    errors={errors}
-                                    presets={presets}
-                                    fontOptions={fontOptions}
-                                    brand={brand}
-                                />
-                            )}
-                            {tab === 'copy' && (
-                                <BrandCopyTab data={data} setData={setData} errors={errors} />
-                            )}
-                            {tab === 'regional' && (
-                                <BrandRegionalTab data={data} setData={setData} errors={errors} />
-                            )}
-                            {tab === 'legal' && (
-                                <BrandLegalTab data={data} setData={setData} errors={errors} />
-                            )}
-                        </div>
-
-                        <FormActions align="between">
+            <Card>
+                <form onSubmit={submit}>
+                    <div className="flex gap-1 overflow-x-auto border-b border-slate-200 px-4 pt-4 dark:border-slate-800">
+                        {TABS.map(({ key, label, icon: Icon }) => (
                             <Button
+                                key={key}
                                 type="button"
-                                variant="secondary"
-                                onClick={() => setConfirmReset(true)}
+                                variant="ghost"
+                                onClick={() => setTab(key)}
+                                aria-current={tab === key ? 'page' : undefined}
+                                className={`h-auto shrink-0 gap-1.5 rounded-t-lg rounded-b-none border-b-2 px-3.5 py-2.5 ${
+                                    tab === key
+                                        ? 'border-primary-600 text-primary-600 hover:bg-transparent dark:text-primary-400 dark:hover:bg-transparent'
+                                        : 'border-transparent'
+                                }`}
                             >
-                                Batalkan perubahan
+                                <Icon size={16} />
+                                {label}
                             </Button>
+                        ))}
+                    </div>
 
-                            <Button type="submit" disabled={processing} loading={processing}>
-                                <IconDeviceFloppy size={18} />
-                                {processing ? 'Menyimpan...' : 'Simpan Pengaturan'}
-                            </Button>
-                        </FormActions>
-                    </form>
-                </Card>
-            </div>
+                    <div className="p-6">
+                        {hasErrors && (
+                            <div className="mb-5 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
+                                <IconInfoCircle size={18} className="mt-0.5 shrink-0" />
+                                <span>
+                                    Ada isian yang belum valid. Periksa kembali kolom yang
+                                    ditandai.
+                                </span>
+                            </div>
+                        )}
+
+                        {tab === 'identity' && (
+                            <BrandIdentityTab data={data} setData={setData} errors={errors} />
+                        )}
+                        {tab === 'appearance' && (
+                            <BrandAppearanceTab
+                                data={data}
+                                setData={setData}
+                                errors={errors}
+                                presets={presets}
+                                fontOptions={fontOptions}
+                                brand={brand}
+                            />
+                        )}
+                        {tab === 'copy' && (
+                            <BrandCopyTab data={data} setData={setData} errors={errors} />
+                        )}
+                        {tab === 'regional' && (
+                            <BrandRegionalTab data={data} setData={setData} errors={errors} />
+                        )}
+                        {tab === 'legal' && (
+                            <BrandLegalTab data={data} setData={setData} errors={errors} />
+                        )}
+                    </div>
+
+                    <FormActions align="between">
+                        <Button
+                            type="button"
+                            variant="secondary"
+                            onClick={() => setConfirmReset(true)}
+                        >
+                            Batalkan perubahan
+                        </Button>
+
+                        <Button type="submit" disabled={processing} loading={processing}>
+                            <IconDeviceFloppy size={18} />
+                            {processing ? 'Menyimpan...' : 'Simpan Pengaturan'}
+                        </Button>
+                    </FormActions>
+                </form>
+            </Card>
 
             <ConfirmDialog
                 open={confirmReset}
