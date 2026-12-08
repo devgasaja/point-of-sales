@@ -10,7 +10,6 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Models\Warehouse;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -44,7 +43,7 @@ class SetupController extends Controller
     {
         $validated = $request->validated();
 
-        DB::transaction(function () use ($validated) {
+        User::query()->getConnection()->transaction(function () use ($validated) {
             $user = User::create([
                 'name' => $validated['user_name'],
                 'email' => $validated['user_email'],

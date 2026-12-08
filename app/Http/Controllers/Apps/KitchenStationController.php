@@ -14,7 +14,6 @@ use App\Models\User;
 use App\Services\AuditLogService;
 use App\Services\OutletAccessService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -155,7 +154,7 @@ class KitchenStationController extends Controller
 
     private function syncStation(array $data, ?KitchenStation $station): KitchenStation
     {
-        return DB::transaction(function () use ($data, $station) {
+        return KitchenStation::query()->getConnection()->transaction(function () use ($data, $station) {
             $attributes = [
                 'outlet_id' => $data['outlet_id'] ?? null,
                 'name' => $data['name'],

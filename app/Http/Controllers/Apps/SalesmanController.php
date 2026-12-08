@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Apps;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Salesman\SalesmanCommissionBulkRequest;
 use App\Http\Requests\Salesman\SalesmanRequest;
 use App\Http\Requests\Salesman\SalesmanTargetRequest;
 use App\Models\Outlet;
@@ -11,7 +12,6 @@ use App\Models\SalesmanCommission;
 use App\Models\SalesmanTarget;
 use App\Models\User;
 use App\Services\SalesmanCommissionService;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class SalesmanController extends Controller
@@ -118,18 +118,18 @@ class SalesmanController extends Controller
         ]);
     }
 
-    public function approveCommissions(Request $request)
+    public function approveCommissions(SalesmanCommissionBulkRequest $request)
     {
-        $data = $request->validate(['ids' => ['required', 'array'], 'ids.*' => ['integer']]);
+        $data = $request->validated();
 
         $count = $this->commissionService->approve($data['ids'], $request->user()->id);
 
         return back()->with('success', "{$count} komisi disetujui.");
     }
 
-    public function payCommissions(Request $request)
+    public function payCommissions(SalesmanCommissionBulkRequest $request)
     {
-        $data = $request->validate(['ids' => ['required', 'array'], 'ids.*' => ['integer']]);
+        $data = $request->validated();
 
         $count = $this->commissionService->pay($data['ids'], $request->user()->id);
 

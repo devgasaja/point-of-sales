@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Salesman\SalesmanCommissionBulkRequest;
 use App\Http\Requests\Salesman\SalesmanRequest;
 use App\Http\Requests\Salesman\SalesmanTargetRequest;
 use App\Http\Resources\SalesmanResource;
@@ -125,9 +126,9 @@ class SalesmanController extends Controller
     /**
      * POST /api/v1/salesmen/commissions/approve
      */
-    public function approveCommissions(Request $request): JsonResponse
+    public function approveCommissions(SalesmanCommissionBulkRequest $request): JsonResponse
     {
-        $data = $request->validate(['ids' => ['required', 'array'], 'ids.*' => ['integer']]);
+        $data = $request->validated();
 
         $count = $this->commissionService->approve($data['ids'], $request->user()->id);
 
@@ -137,9 +138,9 @@ class SalesmanController extends Controller
     /**
      * POST /api/v1/salesmen/commissions/pay
      */
-    public function payCommissions(Request $request): JsonResponse
+    public function payCommissions(SalesmanCommissionBulkRequest $request): JsonResponse
     {
-        $data = $request->validate(['ids' => ['required', 'array'], 'ids.*' => ['integer']]);
+        $data = $request->validated();
 
         $count = $this->commissionService->pay($data['ids'], $request->user()->id);
 

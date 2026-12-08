@@ -73,3 +73,18 @@ Apps\SalesReturnController / Api\V1\SalesReturnController
   a Query and an Action.
 - New modules must follow the same layout instead of adding logic to a
   controller.
+
+## Enforcement
+
+`tests/Unit/ArchitectureTest.php` fails the build when a controller:
+
+- exceeds ~26 KB (a signal that HTTP concerns and business logic are mixed),
+- calls `DB::` directly (move the query to a Service or Query class),
+- calls `$request->validate()` inline (use a FormRequest).
+
+Keep the limits as guardrails, not as a target: when a controller grows, split
+it instead of raising `MAX_CONTROLLER_BYTES`.
+
+Reference migrations (2026-01): `TransactionController` cart logic →
+`App\Services\CartService`; `System\DashboardController` → `App\Queries\Reports\DashboardMetricsQuery`
+(11 KB → ~430 B).
