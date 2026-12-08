@@ -1,40 +1,66 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { router } from "@inertiajs/react";
 import toast from "react-hot-toast";
 import useBarcodeScanner from "@/Hooks/useBarcodeScanner";
+import { addToCart, destroyCart, updateCart } from "@/Services/transactions";
 
-export default function usePosCart({ products, carts }) {
+/**
+ * POS cart mutations.
+ *
+ * Every mutation is sent over XHR and the cart is re-hydrated from the JSON
+ * payload the server returns (`onCartState`). This avoids a full Inertia visit
+ * per scan, which used to reload all page props and made the cart feel slow.
+ *
+ * `applyOptimistic` lets the caller update the cart locally *before* the
+ * request resolves, so the cashier sees the item instantly. The server payload
+ * then reconciles prices/promos/stock.
+ */
+export default function usePosCart({ products, carts, onCartState, applyOptimistic }) {
     const [addingProductId, setAddingProductId] = useState(null);
     const [removingItemId, setRemovingItemId] = useState(null);
     const [modifierTarget, setModifierTarget] = useState(null);
     const [updatingCartId, setUpdatingCartId] = useState(null);
     const [isHolding, setIsHolding] = useState(false);
 
-    const handleBarcodeScan = useCallback(
-        (barcode) => {
-            const product = products.find(
-                (p) => p.barcode?.toLowerCase() === barcode.toLowerCase()
-            );
-
-            if (product) {
-                if (product.track_stock === false || product.stock > 0) {
-                    if (product.has_modifiers) {
-                        handleSelectModifiers(product);
-                    } else {
-                        handleAddToCart(product);
-                        toast.success(`${product.title} ditambahkan (barcode)`);
-                    }
-                } else {
-                    toast.error(`${product.title} stok habis`);
-                }
-            } else {
-                toast.error(`Produk tidak ditemukan: ${barcode}`);
+    const hydrate = useCallback(
+        (response) => {
+            const state = response?.data?.data;
+            if (state && typeof onCartState === "function") {
+                onCartState(state);
             }
+            return state;
         },
-        [products]
+        [onCartState]
     );
 
-    useBarcodeScanner(handleBarcodeScan, {
+    // Keep the latest handler in a ref so the barcode listener is registered
+    // once and never re-binds while the cashier is scanning.
+    const scanHandlerRef = useRef(null);
+    scanHandlerRef.current = (barcode) => {
+        const product = products.find(
+            (p) => p.barcode?.toLowerCase() === barcode.toLowerCase()
+        );
+
+        if (!product) {
+            toast.error(`Produk tidak ditemukan: ${barcode}`);
+            return;
+        }
+
+        if (product.track_stock !== false && !(product.stock > 0)) {
+            toast.error(`${product.title} stok habis`);
+            return;
+        }
+
+        if (product.has_modifiers) {
+            handleSelectModifiers(product);
+            return;
+        }
+
+        // handleAddToCart already reports success/failure via toast.
+        handleAddToCart(product);
+    };
+
+    useBarcodeScanner((barcode) => scanHandlerRef.current?.(barcode), {
         enabled: true,
         minLength: 3,
     });
@@ -44,28 +70,27 @@ export default function usePosCart({ products, carts }) {
 
         setAddingProductId(product.id);
 
-        router.post(
-            route("transactions.addToCart"),
-            {
+        // Show the line immediately; the server response reconciles the total.
+        applyOptimistic?.({ type: "add", product, unit, extras });
+
+        try {
+            const response = await addToCart({
                 product_id: product.id,
                 sell_price: unit ? unit.sell_price : product.sell_price,
                 qty: 1,
                 unit_id: unit ? unit.unit_id : undefined,
                 modifier_ids: extras.modifier_ids ?? [],
                 note: extras.note ?? null,
-            },
-            {
-                preserveScroll: true,
-                onSuccess: () => {
-                    toast.success(`${product.title}${unit ? ` (${unit.code})` : ""} ditambahkan`);
-                    setAddingProductId(null);
-                },
-                onError: (errors) => {
-                    toast.error(errors?.message || "Gagal menambahkan produk");
-                    setAddingProductId(null);
-                },
-            }
-        );
+            });
+
+            hydrate(response);
+            toast.success(`${product.title}${unit ? ` (${unit.code})` : ""} ditambahkan`);
+        } catch (error) {
+            applyOptimistic?.({ type: "revert" });
+            toast.error(error?.message || "Gagal menambahkan produk");
+        } finally {
+            setAddingProductId(null);
+        }
     };
 
     const handleSelectModifiers = (product, unit = null) => {
@@ -77,7 +102,7 @@ export default function usePosCart({ products, carts }) {
         setModifierTarget(null);
     };
 
-    const handleEditModifiers = (item) => {
+    const handleEditModifiers = async (item) => {
         const fullProduct = products.find(
             (candidate) => Number(candidate.id) === Number(item.product?.id)
         );
@@ -99,42 +124,37 @@ export default function usePosCart({ products, carts }) {
 
         setRemovingItemId(item.id);
 
-        router.delete(route("transactions.destroyCart", item.id), {
-            preserveScroll: true,
-            onSuccess: () => {
-                setRemovingItemId(null);
-                setModifierTarget({
-                    product: fullProduct,
-                    unit,
-                    modifierIds,
-                    note: item.note || null,
-                });
-            },
-            onError: () => {
-                toast.error("Gagal mengubah item");
-                setRemovingItemId(null);
-            },
-        });
+        try {
+            const response = await destroyCart(item.id);
+            hydrate(response);
+            setModifierTarget({
+                product: fullProduct,
+                unit,
+                modifierIds,
+                note: item.note || null,
+            });
+        } catch {
+            toast.error("Gagal mengubah item");
+        } finally {
+            setRemovingItemId(null);
+        }
     };
 
-    const handleUpdateQty = (cartId, newQty) => {
+    const handleUpdateQty = async (cartId, newQty) => {
         if (newQty < 1) return;
         setUpdatingCartId(cartId);
 
-        router.patch(
-            route("transactions.updateCart", cartId),
-            { qty: newQty },
-            {
-                preserveScroll: true,
-                onSuccess: () => {
-                    setUpdatingCartId(null);
-                },
-                onError: (errors) => {
-                    toast.error(errors?.message || "Gagal update quantity");
-                    setUpdatingCartId(null);
-                },
-            }
-        );
+        applyOptimistic?.({ type: "qty", cartId, qty: newQty });
+
+        try {
+            const response = await updateCart(cartId, { qty: newQty });
+            hydrate(response);
+        } catch (error) {
+            applyOptimistic?.({ type: "revert" });
+            toast.error(error?.message || "Gagal update quantity");
+        } finally {
+            setUpdatingCartId(null);
+        }
     };
 
     const handleHoldCart = async (label = null) => {
@@ -162,20 +182,21 @@ export default function usePosCart({ products, carts }) {
         );
     };
 
-    const handleRemoveFromCart = (cartId) => {
+    const handleRemoveFromCart = async (cartId) => {
         setRemovingItemId(cartId);
 
-        router.delete(route("transactions.destroyCart", cartId), {
-            preserveScroll: true,
-            onSuccess: () => {
-                toast.success("Item dihapus dari keranjang");
-                setRemovingItemId(null);
-            },
-            onError: () => {
-                toast.error("Gagal menghapus item");
-                setRemovingItemId(null);
-            },
-        });
+        applyOptimistic?.({ type: "remove", cartId });
+
+        try {
+            const response = await destroyCart(cartId);
+            hydrate(response);
+            toast.success("Item dihapus dari keranjang");
+        } catch (error) {
+            applyOptimistic?.({ type: "revert" });
+            toast.error(error?.message || "Gagal menghapus item");
+        } finally {
+            setRemovingItemId(null);
+        }
     };
 
     return {

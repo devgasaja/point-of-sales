@@ -91,7 +91,7 @@ export default function Print({ transaction }) {
             email: storeProfile?.email || "",
             website: storeProfile?.website || "",
         }),
-        [storeProfile]
+        [storeProfile, brand.name, brand.logo]
     );
 
     const paymentLabels = {

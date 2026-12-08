@@ -23,10 +23,11 @@ import usePosCheckout from "./hooks/usePosCheckout";
 import usePosShortcuts from "./hooks/usePosShortcuts";
 import { useAuthorization } from "@/Utils/authorization";
 import { countCartItems } from "./posMath";
+import { applyCartAction } from "./cartState";
 
 export default function Index({
-    carts = [],
-    carts_total = 0,
+    carts: initialCarts = [],
+    carts_total: initialCartsTotal = 0,
     heldCarts = [],
     customers = [],
     salesmen = [],
@@ -52,6 +53,53 @@ export default function Index({
     const { t } = useTranslation();
     const canOpenShift = can("cashier-shifts-open");
 
+    // The cart is owned by the client and re-hydrated from the JSON payload
+    // returned by cart mutations. Keeping it in state (instead of reloading
+    // the whole Inertia page) is what makes scanning feel instant.
+    const [carts, setCarts] = useState(initialCarts);
+    const [cartsTotal, setCartsTotal] = useState(initialCartsTotal);
+    const [serverPricingPreview, setServerPricingPreview] = useState(null);
+
+    // Re-sync when the page props change (shift change, resume hold, ...).
+    useEffect(() => {
+        setCarts(initialCarts);
+        setCartsTotal(initialCartsTotal);
+    }, [initialCarts, initialCartsTotal]);
+
+    const snapshotRef = useRef(null);
+
+    const applyOptimistic = useCallback((action) => {
+        if (action?.type === "revert") {
+            if (snapshotRef.current) {
+                setCarts(snapshotRef.current);
+                snapshotRef.current = null;
+            }
+            return;
+        }
+
+        setCarts((current) => {
+            snapshotRef.current = current;
+
+            return applyCartAction(current, action);
+        });
+    }, []);
+
+    const onCartState = useCallback((state) => {
+        snapshotRef.current = null;
+
+        if (Array.isArray(state.items)) {
+            setCarts(state.items);
+        }
+
+        if (typeof state.carts_total === "number") {
+            setCartsTotal(state.carts_total);
+        }
+
+        if (state.pricing_preview) {
+            setServerPricingPreview(state.pricing_preview);
+        }
+    }, []);
+
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedCategory, setSelectedCategory] = useState(null);
     const [selectedCustomer, setSelectedCustomer] = useState(null);
@@ -65,9 +113,10 @@ export default function Index({
 
     const pricing = usePosPricing({
         carts,
-        cartsTotal: carts_total,
+        cartsTotal: cartsTotal,
         selectedCustomer,
         initialPricingPreview,
+        serverPricingPreview,
     });
 
     const checkout = usePosCheckout({
@@ -105,7 +154,7 @@ export default function Index({
         handleHoldCart,
         handleRemoveFromCart,
         isHolding,
-    } = usePosCart({ products, carts });
+    } = usePosCart({ products, carts, onCartState, applyOptimistic });
 
     usePosShortcuts({
         searchInputRef,

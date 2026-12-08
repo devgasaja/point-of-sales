@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Apps;
 
 use App\Enums\OrderType;
 use App\Enums\PaymentStatus;
+use App\Exceptions\CartException;
 use App\Exceptions\PaymentGatewayException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Transaction\AddToCartRequest;
@@ -21,6 +22,7 @@ use App\Models\TransactionTender;
 use App\Queries\Transactions\TransactionIndexQuery;
 use App\Services\AuditLogService;
 use App\Services\BatchService;
+use App\Services\CartService;
 use App\Services\CashierShiftService;
 use App\Services\CheckoutService;
 use App\Services\LoyaltyService;
@@ -30,8 +32,6 @@ use App\Services\Payments\PaymentGatewayManager;
 use App\Services\PriceListService;
 use App\Services\PricingService;
 use App\Services\TransactionTenderService;
-use App\Services\UnitConversionService;
-use App\Support\CartLineSignature;
 use App\Support\Checkout\CheckoutContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -53,6 +53,7 @@ class TransactionController extends Controller
         protected readonly CheckoutService $checkoutService,
         protected readonly ModifierService $modifierService,
         protected readonly TransactionIndexQuery $transactionIndexQuery,
+        protected readonly CartService $cartService,
     ) {}
 
     /**
@@ -144,94 +145,26 @@ class TransactionController extends Controller
         $validated = $request->validated();
 
         $activeShift = $this->cashierShiftService->getActiveShiftForUser(auth()->user()->id);
-        $warehouseId = $activeShift?->warehouse_id;
 
-        $product = Product::whereId($validated['product_id'])->first();
+        // When the POS calls this over XHR (normal cashier flow) we answer with
+        // JSON instead of an Inertia redirect. That keeps the SPA on the client
+        // and avoids a full Inertia visit per item added to the cart.
+        $wantsJson = $request->expectsJson();
 
-        if (! $product) {
-            return redirect()->back()->with('error', 'Product not found.');
+        try {
+            $this->cartService->add(auth()->user()->id, $activeShift?->warehouse_id, $validated);
+        } catch (CartException $exception) {
+            return $wantsJson
+                ? response()->json(['success' => false, 'message' => $exception->getMessage()], $exception->status)
+                : redirect()->back()->with('error', $exception->getMessage());
         }
 
-        $modifierIds = $validated['modifier_ids'] ?? [];
-        $snapshot = $this->modifierService->selectionSnapshot($product, $modifierIds);
-        $modifierDelta = $this->modifierService->deltaFor($snapshot);
-        $note = $validated['note'] ?? null;
-        $lineSignature = CartLineSignature::make(array_column($snapshot, 'modifier_id'), $note);
-
-        // ponytail: composite branch skips unit logic; null unit_id is fine for composite carts
-        $unitId = null;
-
-        // Composite: check component stock
-        if ($product->is_composite) {
-            $product->load('components');
-            foreach ($product->components as $component) {
-                $needed = (float) $component->pivot->qty * $validated['qty'];
-                $whProduct = $component->warehouses()->where('warehouse_id', $warehouseId)->first();
-                $avail = $whProduct?->pivot->stock ?? 0;
-                if ($avail < $needed) {
-                    return redirect()->back()->with('error', "Stok {$component->title} tidak mencukupi.");
-                }
-            }
-            // Composite price = sum component prices
-            $sellPrice = (int) $product->components->sum(fn ($c) => $c->sell_price * (float) $c->pivot->qty);
-        } else {
-            $unitId = isset($validated['unit_id']) ? (int) $validated['unit_id'] : $product->baseUnit()?->id;
-
-            // Reject an explicitly provided unit that does not belong to this product
-            if (! empty($validated['unit_id'] ?? null) && ! $product->units()->whereKey($unitId)->exists()) {
-                return redirect()->back()->with('error', 'Satuan tidak valid untuk produk ini.');
-            }
-
-            $unitConversion = app(UnitConversionService::class);
-
-            if ($product->tracksStock()) {
-                $baseQty = $unitConversion->toBaseUnit($product, $unitId, $validated['qty']);
-
-                $availableStock = $warehouseId
-                    ? (int) ($product->warehouses()->where('warehouse_id', $warehouseId)->first()?->pivot->stock ?? 0)
-                    : (int) $product->stock;
-
-                if ($availableStock < $baseQty) {
-                    return redirect()->back()->with('error', 'Stok tidak mencukupi.');
-                }
-            }
-
-            $sellPrice = $unitConversion->getSellPrice($product, $unitId);
-            $pu = $product->units()->where('unit_id', $unitId)->first();
-            $conversionFactor = $pu?->pivot->conversion_factor ?? 1;
-        }
-        if (! isset($conversionFactor)) {
-            $conversionFactor = 1;
-        }
-
-        $unitPrice = $sellPrice + $modifierDelta;
-
-        $cart = Cart::with(['product', 'modifiers'])
-            ->where('product_id', $validated['product_id'])
-            ->where('cashier_id', auth()->user()->id)
-            ->where('unit_id', $unitId)
-            ->where('line_signature', $lineSignature)
-            ->active()
-            ->first();
-
-        if ($cart) {
-            $cart->increment('qty', $validated['qty']);
-            $cart->price = $unitPrice * $cart->qty;
-            $cart->save();
-        } else {
-            $cart = Cart::create([
-                'cashier_id' => auth()->user()->id,
-                'warehouse_id' => $warehouseId,
-                'product_id' => $validated['product_id'],
-                'unit_id' => $unitId,
-                'conversion_factor' => $conversionFactor,
-                'qty' => $validated['qty'],
-                'price' => $unitPrice * $validated['qty'],
-                'note' => $note,
-                'line_signature' => $lineSignature,
+        if ($wantsJson) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Product Added Successfully!.',
+                'data' => $this->cartService->stateFor(auth()->user()->id, $activeShift),
             ]);
-
-            $cart->modifiers()->createMany($snapshot);
         }
 
         return redirect()->route('transactions.index')->with('success', 'Product Added Successfully!.');
@@ -243,23 +176,29 @@ class TransactionController extends Controller
      * @param  mixed  $request
      * @return void
      */
-    public function destroyCart($cart_id)
+    public function destroyCart(Request $request, $cart_id)
     {
-        $cart = Cart::with('product')
-            ->whereId($cart_id)
-            ->where('cashier_id', auth()->user()->id)
-            ->active()
-            ->first();
+        $wantsJson = $request->expectsJson();
 
-        if ($cart) {
-            $cart->delete();
-
-            return back();
-        } else {
-            // Handle case where no cart is found (e.g., redirect with error message)
-            return back()->withErrors(['message' => 'Cart not found']);
+        try {
+            $this->cartService->remove(auth()->user()->id, (int) $cart_id);
+        } catch (CartException $exception) {
+            return $wantsJson
+                ? response()->json(['success' => false, 'message' => $exception->getMessage()], $exception->status)
+                : back()->withErrors(['message' => $exception->getMessage()]);
         }
 
+        if ($wantsJson) {
+            $activeShift = $this->cashierShiftService->getActiveShiftForUser(auth()->user()->id);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Item dihapus dari keranjang',
+                'data' => $this->cartService->stateFor(auth()->user()->id, $activeShift),
+            ]);
+        }
+
+        return back();
     }
 
     /**
@@ -272,61 +211,28 @@ class TransactionController extends Controller
     public function updateCart(UpdateCartRequest $request, $cart_id)
     {
         $activeShift = $this->cashierShiftService->getActiveShiftForUser(auth()->user()->id);
-        $warehouseId = $activeShift?->warehouse_id;
 
-        $cart = Cart::with('product')->whereId($cart_id)
-            ->where('cashier_id', auth()->user()->id)
-            ->first();
-
-        if (! $cart) {
+        try {
+            $this->cartService->updateQuantity(
+                auth()->user()->id,
+                (int) $cart_id,
+                $request->qty,
+                $activeShift?->warehouse_id,
+            );
+        } catch (CartException $exception) {
             return response()->json([
                 'success' => false,
-                'message' => 'Cart item not found',
-            ], 404);
+                'message' => $exception->getMessage(),
+            ], $exception->status);
         }
 
-        $product = $cart->product;
-
-        if (! $product) {
+        if ($request->expectsJson()) {
             return response()->json([
-                'success' => false,
-                'message' => 'Produk tidak ditemukan',
-            ], 404);
+                'success' => true,
+                'message' => 'Quantity updated successfully',
+                'data' => $this->cartService->stateFor(auth()->user()->id, $activeShift),
+            ]);
         }
-
-        $cart->loadMissing('modifiers');
-
-        $modifierDelta = (int) $cart->modifiers->sum('price_delta');
-
-        if ($product->is_composite) {
-            $product->load('components');
-        }
-
-        if ($product->is_composite || $product->tracksStock()) {
-            $unitConversion = app(UnitConversionService::class);
-            $baseQty = $product->is_composite
-                ? (int) $request->qty
-                : $unitConversion->toBaseUnit($product, $cart->unit_id, $request->qty);
-
-            $availableStock = $warehouseId
-                ? (int) ($product->warehouses()->where('warehouse_id', $warehouseId)->first()?->pivot->stock ?? 0)
-                : (int) $product->stock;
-
-            if ($availableStock < $baseQty) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Stok tidak mencukupi. Tersedia: '.$availableStock,
-                ], 422);
-            }
-        }
-
-        $baseUnitPrice = $product->is_composite
-            ? (int) $product->components->sum(fn ($c) => $c->sell_price * (float) $c->pivot->qty)
-            : app(UnitConversionService::class)->getSellPrice($product, $cart->unit_id);
-
-        $cart->qty = $request->qty;
-        $cart->price = ($baseUnitPrice + $modifierDelta) * $request->qty;
-        $cart->save();
 
         return back()->with('success', 'Quantity updated successfully');
     }

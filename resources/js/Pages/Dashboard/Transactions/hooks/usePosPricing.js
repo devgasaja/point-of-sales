@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { pricingPreview } from "@/Services/transactions";
 import {
@@ -11,6 +11,7 @@ export default function usePosPricing({
     cartsTotal,
     selectedCustomer,
     initialPricingPreview,
+    serverPricingPreview = null,
 }) {
     const [activePricingPreview, setActivePricingPreview] = useState(initialPricingPreview);
     const [isLoadingPricing, setIsLoadingPricing] = useState(false);
@@ -57,6 +58,21 @@ export default function usePosPricing({
         [carts]
     );
 
+    // When a cart mutation already returned an up-to-date pricing preview we
+    // adopt it instead of firing another request. Only customer/voucher/manual
+    // adjustments still need a dedicated pricing round-trip.
+    const serverPricingDependency = useRef(null);
+
+    useEffect(() => {
+        if (!serverPricingPreview) return;
+
+        serverPricingDependency.current = pricingSignature(carts);
+        setActivePricingPreview(serverPricingPreview);
+        // `carts` is intentionally not a dependency: we only want to adopt a
+        // preview when a new one arrives from the server.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [serverPricingPreview]);
+
     useEffect(() => {
         if (carts.length === 0) {
             setActivePricingPreview({
@@ -74,6 +90,11 @@ export default function usePosPricing({
                 },
             });
 
+            return;
+        }
+
+        if (serverPricingDependency.current === pricingDependency) {
+            // Already hydrated by the cart mutation response.
             return;
         }
 

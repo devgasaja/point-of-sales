@@ -307,6 +307,7 @@ export default function usePosCheckout({
         carts,
         payLater,
         selectedCustomer?.id,
+        selectedSalesman?.id,
         dueDate,
         isCashPayment,
         cash,
