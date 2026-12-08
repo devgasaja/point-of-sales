@@ -34,6 +34,7 @@ use App\Http\Controllers\Api\V1\ProfitReportController as V1ProfitReportControll
 use App\Http\Controllers\Api\V1\PurchaseOrderController as V1PurchaseOrderController;
 use App\Http\Controllers\Api\V1\ReceivableController as V1ReceivableController;
 use App\Http\Controllers\Api\V1\RoleController as V1RoleController;
+use App\Http\Controllers\Api\V1\SalesmanController as V1SalesmanController;
 use App\Http\Controllers\Api\V1\SalesReportController as V1SalesReportController;
 use App\Http\Controllers\Api\V1\SalesReturnController as V1SalesReturnController;
 use App\Http\Controllers\Api\V1\SettingController as V1SettingController;
@@ -41,7 +42,6 @@ use App\Http\Controllers\Api\V1\StockMutationController as V1StockMutationContro
 use App\Http\Controllers\Api\V1\StockOpnameController as V1StockOpnameController;
 use App\Http\Controllers\Api\V1\StockTransferController as V1StockTransferController;
 use App\Http\Controllers\Api\V1\SupplierController;
-use App\Http\Controllers\Api\V1\SalesmanController as V1SalesmanController;
 use App\Http\Controllers\Api\V1\SupplierReturnController as V1SupplierReturnController;
 use App\Http\Controllers\Api\V1\TransactionController as V1TransactionController;
 use App\Http\Controllers\Api\V1\UnitController as V1UnitController;

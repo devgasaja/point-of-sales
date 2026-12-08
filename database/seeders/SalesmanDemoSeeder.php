@@ -16,6 +16,7 @@ use App\Services\CashierShiftService;
 use App\Services\SalesmanCommissionService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -98,7 +99,7 @@ class SalesmanDemoSeeder extends Seeder
     }
 
     /**
-     * @return \Illuminate\Support\Collection<string, Outlet>
+     * @return Collection<string, Outlet>
      */
     private function seedOutlets()
     {
@@ -160,7 +161,7 @@ class SalesmanDemoSeeder extends Seeder
      * Akun login untuk salesman: role `cashier` (akses POS) + izin lihat
      * komisi & laporan miliknya sendiri.
      *
-     * @param  \Illuminate\Support\Collection<string, Outlet>  $outlets
+     * @param  Collection<string, Outlet>  $outlets
      */
     private function seedSalesmanUsers($outlets): void
     {
@@ -196,8 +197,8 @@ class SalesmanDemoSeeder extends Seeder
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<string, Outlet>  $outlets
-     * @return \Illuminate\Support\Collection<string, Salesman>
+     * @param  Collection<string, Outlet>  $outlets
+     * @return Collection<string, Salesman>
      */
     private function seedSalesmen($outlets)
     {
@@ -232,7 +233,7 @@ class SalesmanDemoSeeder extends Seeder
      * Target bulan berjalan; periode lalu dibiarkan kosong agar terlihat
      * pencapaian tanpa target.
      *
-     * @param  \Illuminate\Support\Collection<string, Salesman>  $salesmen
+     * @param  Collection<string, Salesman>  $salesmen
      */
     private function seedTargets($salesmen): void
     {
@@ -259,7 +260,7 @@ class SalesmanDemoSeeder extends Seeder
     /**
      * Buka shift kasir per outlet lalu catat penjualan grosir per salesman.
      *
-     * @param  \Illuminate\Support\Collection<string, Salesman>  $salesmen
+     * @param  Collection<string, Salesman>  $salesmen
      */
     private function seedShiftAndSales($salesmen): void
     {

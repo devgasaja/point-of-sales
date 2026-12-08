@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Salesman;
 use App\Models\SalesmanCommission;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 
@@ -175,11 +176,11 @@ class SalesmanCommissionService
     /**
      * Batas awal & akhir periode (YYYY-MM) sebagai timestamp.
      *
-     * @return array{0: \Carbon\Carbon, 1: \Carbon\Carbon}
+     * @return array{0: Carbon, 1: Carbon}
      */
     public function periodBounds(string $period): array
     {
-        $start = \Carbon\Carbon::createFromFormat('Y-m', $period)->startOfMonth();
+        $start = Carbon::createFromFormat('Y-m', $period)->startOfMonth();
 
         return [$start, $start->copy()->endOfMonth()];
     }

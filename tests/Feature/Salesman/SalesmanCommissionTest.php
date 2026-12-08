@@ -7,7 +7,6 @@ use App\Models\Product;
 use App\Models\Salesman;
 use App\Models\SalesmanCommission;
 use App\Models\SalesmanTarget;
-use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Services\CashierShiftService;

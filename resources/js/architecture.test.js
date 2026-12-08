@@ -326,7 +326,37 @@ describe('frontend architecture', () => {
         expect(violations).toEqual([]);
     });
 
-    // Filter bars must line up in a single row on desktop. Two failure modes we
+    // Cart mutations in the POS must go through XHR (`Services/transactions`),
+    // not an Inertia visit. A `router.post` there reloads every page prop
+    // (products, customers, salesmen, held carts, settings...) on each scan,
+    // which made adding an item to the cart feel slow.
+    it('mutates the POS cart over XHR instead of an Inertia visit', () => {
+        const cartRoutes = /route\(\s*['"]transactions\.(addToCart|updateCart|destroyCart)['"]/;
+        const violations = sourceFiles
+            .filter((file) => rel(file).startsWith('Pages/Dashboard/Transactions/'))
+            .flatMap((file) => {
+                const source = readFileSync(file, 'utf8');
+
+                return source
+                    .split('\n')
+                    .map((line, index) => ({ line, index }))
+                    .filter(({ line }) => /\brouter\.(post|patch|delete|put)\s*\(/.test(line))
+                    .filter(({ index }) => {
+                        // Inspect the call up to its closing paren (max 12 lines).
+                        const call = source
+                            .split('\n')
+                            .slice(index, index + 12)
+                            .join('\n');
+
+                        return cartRoutes.test(call);
+                    })
+                    .map(({ index }) => `${rel(file)}:${index + 1} uses router for a cart mutation; use Services/transactions`);
+            });
+
+        expect(violations).toEqual([]);
+    });
+
+
     // keep hitting: a grid with fewer columns than controls (the extra control
     // drops to its own row), and a breakpoint so low that every field is
     // squeezed under ~140px and clips its own value.
@@ -336,7 +366,6 @@ describe('frontend architecture', () => {
     // single-line inputs. Create/Edit forms wrap whole sections and legitimately
     // need several rows.
     it('lays filter bars out in one row on desktop', () => {
-        const CONTROL = /^(Field|SearchInput|DateInput|DateRangeInput|Combobox)$/;
         const SUBMIT = /^(Button|IconButton|PrimaryButton)$/;
         const MULTILINE = /^(Textarea|TextareaInput|RichText|Editor)$/;
         // A filter bar never fits one row below `md`, and 5+ fields need `lg`.

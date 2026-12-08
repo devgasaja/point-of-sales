@@ -2,8 +2,9 @@
 
 namespace Tests\Feature\Salesman;
 
+use App\Models\Salesman;
 use App\Models\User;
-use Database\Seeders\SalesmanDemoSeeder;
+use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -20,13 +21,13 @@ class SalesmanDemoSeederTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(\Database\Seeders\DemoSeeder::class);
+        $this->seed(DemoSeeder::class);
     }
 
     public function test_five_active_salesmen_exist(): void
     {
-        $this->assertSame(5, \App\Models\Salesman::active()->count());
-        $this->assertSame(6, \App\Models\Salesman::count());
+        $this->assertSame(5, Salesman::active()->count());
+        $this->assertSame(6, Salesman::count());
     }
 
     public function test_demo_passwords_are_valid(): void
