@@ -38,7 +38,55 @@ otomatis sebelum menimpa database.
 
 ---
 
-## 2. Proses Latar (Supervisor)
+## 2. Deploy & Rollback (atomic release)
+
+Deploy memakai **release directory + symlink**, bukan pull langsung ke folder
+aplikasi. Alasannya: `composer install` atau `npm run build` yang gagal di
+folder live meninggalkan situs setengah terupdate tanpa jalan pulang.
+
+```
+/var/www/ritel/
+  releases/20260119-101500/   # satu folder per deploy
+  shared/.env                 # dipakai bersama semua release
+  shared/storage/             # upload, log, backup
+  current -> releases/...     # symlink yang di-serve nginx
+```
+
+Deploy:
+
+```bash
+APP_DIR=/var/www/ritel REPO_URL=git@github.com:org/ritel.git \
+  ./deploy/deploy.sh main
+```
+
+Yang dilakukan script:
+
+1. clone release baru ke folder bertimestamp (folder live tidak disentuh),
+2. symlink `.env` + `storage` dari `shared/`,
+3. `composer install --no-dev`, `npm ci`, `npm run build`,
+4. cache config/route/view/event,
+5. `migrate --force` — **sebelum** symlink dipindah, karena migrasi bersifat
+   additive sehingga release lama tetap jalan dengan skema baru,
+6. pindahkan symlink `current` secara atomik (`mv -Tf`),
+7. `queue:restart` lalu smoke check HTTP 200,
+8. simpan 5 release terakhir (`KEEP_RELEASES`).
+
+Rollback (satu perintah, tanpa build ulang):
+
+```bash
+./deploy/rollback.sh                 # ke release sebelumnya
+./deploy/rollback.sh 20260119-101500 # ke release tertentu
+```
+
+Rollback **tidak** membatalkan migrasi. Karena itu migrasi wajib additive:
+jangan `dropColumn`/rename kolom di release yang sama dengan perubahan kode
+yang memakainya — hapus kolomnya satu release kemudian.
+
+Bila smoke check gagal, `deploy.sh` otomatis memanggil `rollback.sh`.
+
+---
+
+## 3. Proses Latar (Supervisor)
 
 Dua proses wajib hidup di VPS:
 
@@ -58,7 +106,7 @@ menit dan menulis peringatan ke log bila antrian macet.
 
 ---
 
-## 3. Konsistensi Stok
+## 4. Konsistensi Stok
 
 `products.stock` adalah **total global** (denormalisasi), sedangkan stok per
 gudang ada di tabel pivot `product_warehouse`. Keduanya seharusnya selalu sama.
@@ -74,7 +122,7 @@ menyimpang, karena `--fix` akan menimpa `products.stock` dengan total pivot.
 
 ---
 
-## 4. Nomor Invoice
+## 5. Nomor Invoice
 
 `transactions.invoice` memiliki **unique index** sejak migrasi
 `2026_12_06_000001`. Nomor dibuat oleh `App\Support\InvoiceNumber` yang
@@ -83,7 +131,7 @@ invoice duplikat lama (suffix `-DUP1`, `-DUP2`) sebelum indeks dipasang.
 
 ---
 
-## 5. Rutinitas Pemeliharaan
+## 6. Rutinitas Pemeliharaan
 
 | Frekuensi | Tindakan |
 |---|---|

@@ -24,10 +24,13 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.12'
 
       - name: Validate composer
         run: composer validate --no-check-publish
+
+      - name: Audit PHP dependencies (security advisories)
+        run: composer audit --no-interaction
 
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
@@ -37,6 +40,9 @@ jobs:
 
       - name: Install JS dependencies
         run: PUPPETEER_SKIP_DOWNLOAD=true npm install --no-audit --no-fund
+
+      - name: Audit JS dependencies (security advisories)
+        run: npm audit --audit-level=high
 
       - name: Lint JS
         run: npm run lint
@@ -51,7 +57,7 @@ jobs:
         run: |
           cp .env.example .env
           php artisan key:generate --force
-          php artisan test --compact
+          php artisan test --parallel --compact
         env:
           DB_CONNECTION: sqlite
           DB_DATABASE: ":memory:"

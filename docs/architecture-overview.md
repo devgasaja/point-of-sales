@@ -5,8 +5,10 @@ Kembali ke indeks dokumentasi: `docs/README.md`
 ## Stack
 
 - **Backend:** Laravel 13 (PHP 8.3+)
-- **Frontend:** Inertia.js 3 + React 19, Vite 5
+- **Frontend:** Inertia.js 3 + React 19, Vite 8
 - **Styling:** Tailwind CSS 3 (custom theme in `tailwind.config.js`)
+- **Testing:** PHPUnit 12 + Paratest (`composer test:parallel`, ~70s), Vitest 4 + Testing Library
+- **Linting:** Pint (PHP), ESLint 10 flat config (`eslint.config.js`)
 - **Auth/RBAC:** Spatie Laravel Permission + Laravel Breeze
 - **DB:** MySQL (default); SQLite in-memory untuk testing
 - **Payment Gateways:** Midtrans, Xendit
@@ -128,6 +130,7 @@ karena enum di-serialize ke backing value, dan array output memakai `->value`.
 | Service | Fungsi |
 |---------|--------|
 | `CheckoutService` | Checkout POS: pricing, stok, profit, receivable, kitchen ticket |
+| `CartService` | Lifecycle keranjang POS: tambah/ubah/hapus baris + payload state untuk XHR (lihat ADR 0005) |
 | `AuditLogService` | Catat perubahan penting dengan before/after snapshot |
 | `CashierShiftService` | Lifecycle shift: open, close, force-close, summary |
 | `StockMutationService` | Catat semua perubahan stok dengan audit trail |

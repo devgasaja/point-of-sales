@@ -115,9 +115,11 @@ After seeding, a default `PUSAT` warehouse is created and existing product stock
 - **Charts**: `chart.js`
 - **Routing**: Ziggy `route()` helper available
 - **Offline mode**: `resources/js/Utils/offlineDb.js` (IndexedDB via `idb`) queues transactions when offline, flushes on reconnect; idempotent via `client_uuid` — server price wins
+- **POS cart mutations**: always through `resources/js/Services/transactions.js` (`addToCart`/`updateCart`/`destroyCart`), **never** `router.post`. Those endpoints answer with the new cart state over XHR, so a scan costs one request instead of a full Inertia visit. Enforced by `architecture.test.js`; rationale in `docs/adr/0005-pos-cart-xhr-mutations.md`.
 - **ESC/POS printing**: `resources/js/Utils/escpos.js` (WebUSB, Chromium-only; fallback `window.print()`)
 - **Tailwind tokens**: `primary` (indigo), `accent` (cyan), `success` (emerald), `warning` (amber), `danger` (rose)
-- **i18n**: Indonesian (`id.json`) and English (`en.json`) in `resources/js/i18n/locales`
+- **i18n**: Indonesian (`id.json`) and English (`en.json`) in `resources/js/i18n/locales`. The `landing` namespace (`landing-id.json`, `landing-en.json`) is **lazy-loaded** via `loadLandingNamespace()` — it is only used by public pages, so it is kept out of the app entry bundle. Do not import `landing-*.json` directly.
+- **Bundle budget**: entry (`app.js`) must stay under ~600 KB raw / ~175 KB gzip. Vite's default per-page chunking is already optimal here — do **not** add `manualChunks` (measured to make things worse: it merged page code into a shared vendor chunk every page downloaded). Use `npx vite-bundle-visualizer` before changing anything.
 
 ## Docs
 
@@ -195,12 +197,25 @@ Existing plans and specs live in `docs/superpowers/plans/` and `docs/superpowers
 `.github/workflows/deploy.yml` runs on push/PR to `main`, in this order:
 
 1. `composer validate --no-check-publish`
-2. `composer install --no-interaction --prefer-dist --no-progress`
-3. `vendor/bin/pint --test`
-4. `PUPPETEER_SKIP_DOWNLOAD=true npm install --no-audit --no-fund`
-5. `npm run lint` (with `--max-warnings=0`)
-6. `npm run test` (Vitest)
-7. `npm run build`
-8. `php artisan test --compact` with `DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`, `SESSION_DRIVER=array`, `CACHE_STORE=array`
+2. `composer audit --no-interaction` — fails on known security advisories
+3. `composer install --no-interaction --prefer-dist --no-progress`
+4. `vendor/bin/pint --test`
+5. `PUPPETEER_SKIP_DOWNLOAD=true npm install --no-audit --no-fund`
+6. `npm audit --audit-level=high` — fails on high/critical advisories
+7. `npm run lint` (with `--max-warnings=0`)
+8. `npm run test` (Vitest)
+9. `npm run build`
+10. `php artisan test --parallel --compact` with `DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`, `SESSION_DRIVER=array`, `CACHE_STORE=array`
+
+Paratest runs the suite across CPU cores (~70s vs ~250s serially). Run it locally with `composer test:parallel`; use `composer test` when you need serial output for debugging (a stack trace across workers is harder to read).
 
 CI runs on PHP 8.4 and Node 22. Anything CI fails on is a hard gate — run the same commands locally before claiming a task is done.
+
+## Dependency updates
+
+`.github/dependabot.yml` opens grouped PRs weekly for **patch + minor** updates (composer, npm) and monthly for GitHub Actions / Docker.
+
+- **Major** versions are deliberately **not** automated — they need a compatibility pass (Vite, Tailwind, ESLint, Vitest and PHPUnit majors have all needed manual migration work in this project's history).
+- Security advisories are covered by `composer audit` / `npm audit` in CI, so a vulnerable dependency fails the build rather than waiting for a weekly PR.
+- Keep `composer.lock` / `package-lock.json` committed; CI installs from the lockfile.
+

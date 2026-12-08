@@ -1,0 +1,76 @@
+version: 2
+
+# Keeps dependencies fresh automatically so the project never again drifts
+# 2-3 major versions behind (the main long-term maintenance risk).
+#
+# Strategy:
+#  - patch + minor updates: grouped per ecosystem, auto-PR weekly
+#  - major updates: NOT automated, they need human review (breaking changes)
+#  - security advisories: handled by `composer audit` / `npm audit` in CI
+
+updates:
+  - package-ecosystem: composer
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    labels:
+      - dependencies
+      - php
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      php-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    labels:
+      - dependencies
+      - javascript
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      js-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    labels:
+      - dependencies
+      - ci
+    commit-message:
+      prefix: "chore(ci)"
+
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+    labels:
+      - dependencies
+      - docker
+    commit-message:
+      prefix: "chore(docker)"
+    ignore:
+      # PHP major upgrades need a deliberate compatibility pass.
+      - dependency-name: "php"
+        update-types: ["version-update:semver-major"]
