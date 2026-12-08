@@ -50,7 +50,7 @@ export default function DineOrderStatus({ order, table, storeName }) {
                         }
                     }
                     setRefreshing(false);
-                } catch (_) {
+                } catch {
                     setRefreshing(false);
                 }
             }, 5000);

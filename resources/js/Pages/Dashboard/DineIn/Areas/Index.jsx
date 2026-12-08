@@ -106,7 +106,7 @@ export default function Index({ areas }) {
                                     className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                                     key={area.id}
                                 >
-                                    <Table.Td className="text-center">{++i}</Table.Td>
+                                    <Table.Td className="text-center">{i + 1}</Table.Td>
                                     <Table.Td>
                                         <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
                                             {area.name}

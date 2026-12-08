@@ -251,7 +251,7 @@ export default function Index({ customers }) {
                                         key={customer.id}
                                     >
                                         <Table.Td className="text-center">
-                                            {++i +
+                                            {i + 1 +
                                                 (customers.current_page - 1) * customers.per_page}
                                         </Table.Td>
                                         <Table.Td>

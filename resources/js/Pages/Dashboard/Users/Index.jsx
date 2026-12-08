@@ -298,7 +298,7 @@ export default function Index() {
                                             )}
                                         </Table.Td>
                                         <Table.Td className={'text-center'}>
-                                            {++i + (users.current_page - 1) * users.per_page}
+                                            {i + 1 + (users.current_page - 1) * users.per_page}
                                         </Table.Td>
                                         <Table.Td>
                                             <div className="flex items-center gap-3">

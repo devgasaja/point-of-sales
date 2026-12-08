@@ -5,6 +5,7 @@ import Card from '@/Components/UI/Card';
 import Button, { IconButton } from '@/Components/UI/Button';
 import ConfirmDialog from '@/Components/UI/ConfirmDialog';
 import SearchInput from '@/Components/UI/SearchInput';
+import Select from '@/Components/UI/Select';
 import PageHeader from '@/Components/UI/PageHeader';
 import Table from '@/Components/UI/Table';
 import EmptyState from '@/Components/UI/EmptyState';
@@ -82,8 +83,8 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                                 placeholder="Cari nama, kode, telepon, atau email..."
                             />
                         </form>
-                        <select
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 sm:w-48 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        <Select
+                            className="sm:w-48"
                             value={status}
                             onChange={(e) => {
                                 setStatus(e.target.value);
@@ -97,7 +98,7 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                             <option value="">Semua status</option>
                             <option value="active">Aktif</option>
                             <option value="inactive">Nonaktif</option>
-                        </select>
+                        </Select>
                     </div>
 
                     <Card bodyClassName="!p-0">
@@ -121,7 +122,7 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                                         className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                                     >
                                         <Table.Td className="text-center">
-                                            {++i + (salesmen.current_page - 1) * salesmen.per_page}
+                                            {i + 1 + (salesmen.current_page - 1) * salesmen.per_page}
                                         </Table.Td>
                                         <Table.Td>
                                             <div className="flex items-center gap-3">

@@ -1,8 +1,8 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import Card from '@/Components/UI/Card';
-import Button, { IconButton, buttonStyles } from '@/Components/UI/Button';
+import Button, { IconButton } from '@/Components/UI/Button';
 import Field from '@/Components/UI/Field';
 import Input from '@/Components/UI/Input';
 import SearchInput from '@/Components/UI/SearchInput';
@@ -101,7 +101,7 @@ export default function Create({ warehouses, products }) {
                                     <option value="">Pilih Gudang</option>
                                     {warehouses.map((w) => (
                                         <option key={w.id} value={w.id}>
-                                            {w.code} â€” {w.name}
+                                            {w.code} — {w.name}
                                         </option>
                                     ))}
                                 </Select>
@@ -119,7 +119,7 @@ export default function Create({ warehouses, products }) {
                                     <option value="">Pilih Gudang</option>
                                     {warehousesExcept(data.source_warehouse_id).map((w) => (
                                         <option key={w.id} value={w.id}>
-                                            {w.code} â€” {w.name}
+                                            {w.code} — {w.name}
                                         </option>
                                     ))}
                                 </Select>

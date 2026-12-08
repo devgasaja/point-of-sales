@@ -6,6 +6,7 @@ import Badge from '@/Components/UI/Badge';
 import Card from '@/Components/UI/Card';
 import Table from '@/Components/UI/Table';
 import SearchInput from '@/Components/UI/SearchInput';
+import Select from '@/Components/UI/Select';
 import PageHeader from '@/Components/UI/PageHeader';
 import {
     actionMeta,
@@ -94,10 +95,10 @@ export default function Index({ permissions = [], filters = {} }) {
 
                 <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
                     <span className="shrink-0">Dipakai oleh</span>
-                    <select
+                    <Select
+                        className="w-48"
                         value={roleFilter}
                         onChange={(event) => setRoleFilter(event.target.value)}
-                        className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
                         <option value="">Semua peran</option>
                         {availableRoles.map((role) => (
@@ -105,12 +106,12 @@ export default function Index({ permissions = [], filters = {} }) {
                                 {role.label}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </label>
             </div>
 
             {groups.length > 0 ? (
-                <div className="space-y-5">
+                <div className="space-y-4">
                     {groups.map((group) => (
                         <Table.Card
                             key={group.module}

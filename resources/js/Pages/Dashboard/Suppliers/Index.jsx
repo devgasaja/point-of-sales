@@ -97,7 +97,7 @@ export default function SuppliersIndex({ suppliers, filters = {} }) {
                                         className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                                     >
                                         <Table.Td className="text-center">
-                                            {++i + (suppliers.current_page - 1) * suppliers.per_page}
+                                            {i + 1 + (suppliers.current_page - 1) * suppliers.per_page}
                                         </Table.Td>
                                         <Table.Td>
                                             <div className="flex items-center gap-3">

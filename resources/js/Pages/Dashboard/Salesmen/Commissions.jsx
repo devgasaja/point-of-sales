@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Card from '@/Components/UI/Card';
+import Checkbox from '@/Components/UI/Checkbox';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
 import Button from '@/Components/UI/Button';
 import PageHeader from '@/Components/UI/PageHeader';
 import Table from '@/Components/UI/Table';
@@ -126,17 +129,17 @@ export default function SalesmenCommissions({ commissions, salesmen = [], filter
             </div>
 
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <input
+                <Input
                     type="month"
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    className="sm:w-48"
                     value={period}
                     onChange={(e) => {
                         setPeriod(e.target.value);
                         reload({ period: e.target.value });
                     }}
                 />
-                <select
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                <Select
+                    className="sm:w-56"
                     value={salesmanId}
                     onChange={(e) => {
                         setSalesmanId(e.target.value);
@@ -149,9 +152,9 @@ export default function SalesmenCommissions({ commissions, salesmen = [], filter
                             {s.name}
                         </option>
                     ))}
-                </select>
-                <select
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                </Select>
+                <Select
+                    className="sm:w-48"
                     value={status}
                     onChange={(e) => {
                         setStatus(e.target.value);
@@ -164,7 +167,7 @@ export default function SalesmenCommissions({ commissions, salesmen = [], filter
                             {label}
                         </option>
                     ))}
-                </select>
+                </Select>
             </div>
 
             {rows.length > 0 ? (
@@ -174,11 +177,10 @@ export default function SalesmenCommissions({ commissions, salesmen = [], filter
                             <Table.Thead>
                                 <Table.Tr>
                                     <Table.Th className="w-10">
-                                        <input
-                                            type="checkbox"
-                                            className="h-4 w-4 rounded border-slate-300 text-primary-600"
+                                        <Checkbox
                                             checked={selectable.length > 0 && selected.length === selectable.length}
                                             onChange={(e) => toggleAll(e.target.checked)}
+                                            aria-label="Pilih semua komisi"
                                         />
                                     </Table.Th>
                                     <Table.Th>Salesman</Table.Th>
@@ -196,12 +198,12 @@ export default function SalesmenCommissions({ commissions, salesmen = [], filter
                                     return (
                                         <Table.Tr key={row.id}>
                                             <Table.Td>
-                                                <input
-                                                    type="checkbox"
-                                                    className="h-4 w-4 rounded border-slate-300 text-primary-600 disabled:opacity-40"
+                                                <Checkbox
+                                                    className="disabled:opacity-40"
                                                     disabled={locked}
                                                     checked={selected.includes(row.id)}
                                                     onChange={() => toggle(row.id)}
+                                                    aria-label={`Pilih komisi ${row.id}`}
                                                 />
                                             </Table.Td>
                                             <Table.Td className="text-sm text-slate-700 dark:text-slate-300">

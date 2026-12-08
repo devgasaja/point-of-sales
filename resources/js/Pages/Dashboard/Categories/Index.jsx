@@ -199,7 +199,7 @@ export default function Index({ categories }) {
                                         key={category.id}
                                     >
                                         <Table.Td className="text-center">
-                                            {++i +
+                                            {i + 1 +
                                                 (categories.current_page - 1) * categories.per_page}
                                         </Table.Td>
                                         <Table.Td>

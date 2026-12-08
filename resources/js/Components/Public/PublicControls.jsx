@@ -80,24 +80,22 @@ export function LanguageMenu() {
                 <Menu.Items className="absolute right-0 mt-2 w-44 origin-top-right rounded-xl bg-white dark:bg-slate-800 shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 focus:outline-none overflow-hidden p-1 z-50">
                     {LANGUAGES.map((lang) => (
                         <Menu.Item key={lang.code} as={Fragment}>
-                            {({ active }) => (
-                                <Menu.Item
-                                    as={Button}
-                                    onClick={() => applyLanguage(i18n, lang.code)}
-                                    variant="ghost"
-                                    fullWidth
-                                    className={`h-auto justify-between gap-3 px-3 py-2 text-sm font-normal ${
-                                        current.code === lang.code
-                                            ? "font-semibold text-primary-600 dark:text-primary-400"
-                                            : "text-slate-700 dark:text-slate-200"
-                                    }`}
-                                >
-                                    <span>{lang.label}</span>
-                                    {current.code === lang.code && (
-                                        <IconCheck size={14} strokeWidth={2} />
-                                    )}
-                                </Menu.Item>
-                            )}
+                            <Button
+                                as="button"
+                                onClick={() => applyLanguage(i18n, lang.code)}
+                                variant="ghost"
+                                fullWidth
+                                className={`h-auto justify-between gap-3 px-3 py-2 text-sm font-normal ${
+                                    current.code === lang.code
+                                        ? "font-semibold text-primary-600 dark:text-primary-400"
+                                        : "text-slate-700 dark:text-slate-200"
+                                }`}
+                            >
+                                <span>{lang.label}</span>
+                                {current.code === lang.code && (
+                                    <IconCheck size={14} strokeWidth={2} />
+                                )}
+                            </Button>
                         </Menu.Item>
                     ))}
                 </Menu.Items>

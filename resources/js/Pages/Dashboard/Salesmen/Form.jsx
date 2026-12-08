@@ -2,16 +2,15 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import Card from '@/Components/UI/Card';
 import FormActions from '@/Components/UI/FormActions';
 import Button from '@/Components/UI/Button';
+import Checkbox from '@/Components/UI/Checkbox';
 import Field from '@/Components/UI/Field';
 import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
 import Textarea from '@/Components/UI/Textarea';
 import PageHeader from '@/Components/UI/PageHeader';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { IconDeviceFloppy, IconArrowLeft } from '@tabler/icons-react';
-
-const selectClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200';
 
 /**
  * Form bersama untuk Create & Edit salesman.
@@ -130,10 +129,10 @@ export default function SalesmanForm({ salesman = null, outlets = [], users = []
                                     />
                                 </Field>
                                 <Field label="Outlet" error={errors.outlet_id} hint="Kosongkan untuk semua outlet.">
-                                    <select
-                                        className={selectClass}
+                                    <Select
                                         value={data.outlet_id ?? ''}
                                         onChange={(e) => setData('outlet_id', e.target.value)}
+                                        invalid={Boolean(errors.outlet_id)}
                                     >
                                         <option value="">Semua outlet</option>
                                         {outlets.map((outlet) => (
@@ -141,7 +140,7 @@ export default function SalesmanForm({ salesman = null, outlets = [], users = []
                                                 {outlet.name}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </Field>
                             </div>
 
@@ -150,10 +149,10 @@ export default function SalesmanForm({ salesman = null, outlets = [], users = []
                                 error={errors.user_id}
                                 hint="Hubungkan bila salesman juga login ke aplikasi."
                             >
-                                <select
-                                    className={selectClass}
+                                <Select
                                     value={data.user_id ?? ''}
                                     onChange={(e) => setData('user_id', e.target.value)}
+                                    invalid={Boolean(errors.user_id)}
                                 >
                                     <option value="">Tanpa akun login</option>
                                     {users.map((user) => (
@@ -161,7 +160,7 @@ export default function SalesmanForm({ salesman = null, outlets = [], users = []
                                             {user.name}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </Field>
 
                             <Field label="Catatan (opsional)" error={errors.notes}>
@@ -174,9 +173,7 @@ export default function SalesmanForm({ salesman = null, outlets = [], users = []
                             </Field>
 
                             <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-                                <input
-                                    type="checkbox"
-                                    className="h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500"
+                                <Checkbox
                                     checked={Boolean(data.is_active)}
                                     onChange={(e) => setData('is_active', e.target.checked)}
                                 />

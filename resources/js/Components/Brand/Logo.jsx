@@ -111,7 +111,7 @@ export function BrandLogo({
     variant = "full",
     className = "",
 }) {
-    const { name, logo } = useStoreProfile();
+    const { name } = useStoreProfile();
     const colors = TONES[tone] ?? TONES.brand;
 
     if (variant === "mark") {

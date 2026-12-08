@@ -422,7 +422,7 @@ export default function Index({ products }) {
                                             key={product.id}
                                         >
                                             <Table.Td className="text-center">
-                                                {++i +
+                                                {i + 1 +
                                                     (products.current_page -
                                                         1) *
                                                         products.per_page}

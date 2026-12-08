@@ -1,4 +1,6 @@
 import { IconUserStar, IconX } from "@tabler/icons-react";
+import { IconButton } from "@/Components/UI/Button";
+import Select from "@/Components/UI/Select";
 
 /**
  * Pemilih salesman untuk layar kasir.
@@ -23,17 +25,15 @@ export default function SalesmanSelect({
                 <div className="relative min-w-0 flex-1">
                     <IconUserStar
                         size={16}
-                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                        className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-slate-400"
                     />
-                    <select
-                        className={`h-10 w-full appearance-none rounded-lg border bg-white pl-9 pr-8 text-sm text-slate-800 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:bg-slate-900 dark:text-slate-200 ${
-                            error
-                                ? "border-danger-500"
-                                : "border-slate-200 dark:border-slate-700"
-                        }`}
+                    <Select
+                        className="pl-9"
+                        size="md"
+                        invalid={Boolean(error)}
                         value={selected?.id ?? ""}
-                        onChange={(e) => {
-                            const id = Number(e.target.value);
+                        onChange={(event) => {
+                            const id = Number(event.target.value);
                             const found =
                                 salesmen.find((s) => s.id === id) ?? null;
                             onSelect(found);
@@ -46,18 +46,19 @@ export default function SalesmanSelect({
                                 {salesman.name} ({salesman.code})
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
 
                 {selected && (
-                    <button
-                        type="button"
+                    <IconButton
+                        label="Kosongkan salesman"
+                        variant="secondary"
+                        size="lg"
                         onClick={() => onSelect(null)}
-                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         title="Kosongkan salesman"
                     >
                         <IconX size={16} />
-                    </button>
+                    </IconButton>
                 )}
             </div>
 

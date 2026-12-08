@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Card from '@/Components/UI/Card';
+import Input from '@/Components/UI/Input';
+import Select from '@/Components/UI/Select';
 import Button from '@/Components/UI/Button';
 import PageHeader from '@/Components/UI/PageHeader';
 import Table from '@/Components/UI/Table';
@@ -49,17 +51,17 @@ export default function SalesmenReport({ rows = [], salesmen = [], filters = {},
             />
 
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <input
+                <Input
                     type="month"
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    className="sm:w-48"
                     value={period}
                     onChange={(e) => {
                         setPeriod(e.target.value);
                         reload({ period: e.target.value });
                     }}
                 />
-                <select
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                <Select
+                    className="sm:w-56"
                     value={salesmanId}
                     onChange={(e) => {
                         setSalesmanId(e.target.value);
@@ -72,7 +74,7 @@ export default function SalesmenReport({ rows = [], salesmen = [], filters = {},
                             {s.name}
                         </option>
                     ))}
-                </select>
+                </Select>
             </div>
 
             <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-4">
