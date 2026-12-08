@@ -28,6 +28,7 @@ class Transaction extends Model
         'cashier_shift_id',
         'warehouse_id',
         'customer_id',
+        'salesman_id',
         'invoice',
         'client_uuid',
         'sync_fingerprint',
@@ -64,6 +65,7 @@ class Transaction extends Model
         'cashier_id' => 'integer',
         'cashier_shift_id' => 'integer',
         'customer_id' => 'integer',
+        'salesman_id' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'cash' => 'integer',
@@ -111,6 +113,19 @@ class Transaction extends Model
     public function cashierShift()
     {
         return $this->belongsTo(CashierShift::class);
+    }
+
+    /**
+     * Salesman yang membawa order (null untuk penjualan langsung di kasir).
+     */
+    public function salesman()
+    {
+        return $this->belongsTo(Salesman::class);
+    }
+
+    public function salesmanCommissions()
+    {
+        return $this->hasMany(SalesmanCommission::class);
     }
 
     public function warehouse()

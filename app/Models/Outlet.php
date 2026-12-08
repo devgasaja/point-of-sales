@@ -40,6 +40,11 @@ class Outlet extends Model
         return $this->belongsToMany(User::class, 'user_outlets')->withPivot('is_default')->withTimestamps();
     }
 
+    public function salesmen(): HasMany
+    {
+        return $this->hasMany(Salesman::class);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

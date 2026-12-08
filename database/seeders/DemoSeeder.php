@@ -26,6 +26,7 @@ class DemoSeeder extends Seeder
             OperationalCoreSeeder::class,
             FeatureCoverageSeeder::class,
             FeatureDemoSeeder::class,
+            SalesmanDemoSeeder::class,
         ]);
 
         Setting::set('app_setup_completed', true);
@@ -35,8 +36,9 @@ class DemoSeeder extends Seeder
 
         $this->command?->info('Demo data seeder completed.');
         $this->command?->info('Admin   : arya@gmail.com / password (super-admin, semua outlet)');
-        $this->command?->info('Manager : manager@gmail.com / password (Tajurhalang + Cibinong)');
-        $this->command?->info('Kasir   : cashier@gmail.com / password (Tajurhalang)');
-        $this->command?->info('Barista : barista@gmail.com / barista2@gmail.com / password (Cibinong, Bogor Tengah)');
+        $this->command?->info('Manager : manager@gmail.com / password (Grosir Tajurhalang + Cibinong)');
+        $this->command?->info('Kasir   : cashier@gmail.com / password (Grosir Tajurhalang)');
+        $this->command?->info('Kasir 2 : barista@gmail.com / barista2@gmail.com / password (Grosir Cibinong, Bogor Tengah)');
+        $this->command?->info('Sales   : sales1..sales5@gmail.com / password (5 salesman aktif grosir snack)');
     }
 }

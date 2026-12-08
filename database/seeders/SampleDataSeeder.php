@@ -45,7 +45,7 @@ class SampleDataSeeder extends Seeder
 
         $this->prepareStorage();
 
-        $this->command?->info('Seeding Cafeatrya menu, customers, and transactions...');
+        $this->command?->info('Seeding katalog grosir snack, pelanggan, dan transaksi...');
 
         $customers = $this->seedCustomers();
         $suppliers = $this->seedSuppliers();
@@ -60,7 +60,7 @@ class SampleDataSeeder extends Seeder
         $this->seedReceivables($customers);
         $this->seedPayables($suppliers);
 
-        $this->command?->info('  - Menu: '.$products->count().' produk, '.$categories->count().' kategori F&B.');
+        $this->command?->info('  - Katalog: '.$products->count().' produk, '.$categories->count().' kategori grosir snack.');
     }
 
     private function prepareStorage(): void
@@ -94,16 +94,16 @@ class SampleDataSeeder extends Seeder
     private function seedCustomers()
     {
         $rows = [
-            ['name' => 'Andi Nugraha', 'no_telp' => '081234567801', 'address' => 'Jl. Raya Tajurhalang No. 8, Bogor', 'member' => true, 'tier' => 'gold', 'points' => 320, 'spent' => 2400000, 'count' => 26],
-            ['name' => 'Bunga Maharani', 'no_telp' => '081234567802', 'address' => 'Jl. Mayor Oking No. 45, Cibinong, Bogor', 'member' => true, 'tier' => 'silver', 'points' => 140, 'spent' => 980000, 'count' => 12],
-            ['name' => 'Cici Amelia', 'no_telp' => '081234567803', 'address' => 'Jl. Pajajaran No. 12, Bogor Tengah', 'member' => true, 'tier' => 'regular', 'points' => 35, 'spent' => 310000, 'count' => 5],
-            ['name' => 'Davin Pradipta', 'no_telp' => '081234567804', 'address' => 'Jl. Tegar Beriman, Cibinong, Bogor', 'member' => true, 'tier' => 'silver', 'points' => 95, 'spent' => 720000, 'count' => 9],
-            ['name' => 'Eko Saputra', 'no_telp' => '081234567805', 'address' => 'Jl. Raya Jakarta-Bogor KM 45, Cibinong', 'member' => true, 'tier' => 'gold', 'points' => 260, 'spent' => 1850000, 'count' => 21],
-            ['name' => 'Fitri Lestari', 'no_telp' => '081234567806', 'address' => 'Perumahan Tajurhalang Makmur Blok C2, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
-            ['name' => 'Gina Putri', 'no_telp' => '081234567807', 'address' => 'Jl. Suryakencana No. 77, Bogor Tengah', 'member' => true, 'tier' => 'platinum', 'points' => 610, 'spent' => 4300000, 'count' => 44],
-            ['name' => 'Hendra Wijaya', 'no_telp' => '081234567808', 'address' => 'Jl. Raya Cibinong No. 120, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
-            ['name' => 'PT Sentul Teknologi', 'no_telp' => '02187901234', 'address' => 'Kawasan Industri Sentul, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
-            ['name' => 'Kantor Kecamatan Cibinong', 'no_telp' => '02187654321', 'address' => 'Jl. KSR Dadi Kusmayadi, Cibinong, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
+            ['name' => 'Warung Bu Andi', 'no_telp' => '081234567801', 'address' => 'Jl. Raya Tajurhalang No. 8, Bogor', 'member' => true, 'tier' => 'gold', 'points' => 320, 'spent' => 2400000, 'count' => 26],
+            ['name' => 'Toko Bunga Snack', 'no_telp' => '081234567802', 'address' => 'Jl. Mayor Oking No. 45, Cibinong, Bogor', 'member' => true, 'tier' => 'silver', 'points' => 140, 'spent' => 980000, 'count' => 12],
+            ['name' => 'Kios Cici Jajan', 'no_telp' => '081234567803', 'address' => 'Jl. Pajajaran No. 12, Bogor Tengah', 'member' => true, 'tier' => 'regular', 'points' => 35, 'spent' => 310000, 'count' => 5],
+            ['name' => 'Warung Davin Jaya', 'no_telp' => '081234567804', 'address' => 'Jl. Tegar Beriman, Cibinong, Bogor', 'member' => true, 'tier' => 'silver', 'points' => 95, 'spent' => 720000, 'count' => 9],
+            ['name' => 'Toko Eko Grosir', 'no_telp' => '081234567805', 'address' => 'Jl. Raya Jakarta-Bogor KM 45, Cibinong', 'member' => true, 'tier' => 'gold', 'points' => 260, 'spent' => 1850000, 'count' => 21],
+            ['name' => 'Warung Fitri Snack', 'no_telp' => '081234567806', 'address' => 'Perumahan Tajurhalang Makmur Blok C2, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
+            ['name' => 'CV Gina Snack Distribusi', 'no_telp' => '081234567807', 'address' => 'Jl. Suryakencana No. 77, Bogor Tengah', 'member' => true, 'tier' => 'platinum', 'points' => 610, 'spent' => 4300000, 'count' => 44],
+            ['name' => 'Toko Hendra Sembako', 'no_telp' => '081234567808', 'address' => 'Jl. Raya Cibinong No. 120, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
+            ['name' => 'Minimarket Sentul Jaya', 'no_telp' => '02187901234', 'address' => 'Kawasan Industri Sentul, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
+            ['name' => 'Koperasi Karyawan Cibinong', 'no_telp' => '02187654321', 'address' => 'Jl. KSR Dadi Kusmayadi, Cibinong, Bogor', 'member' => false, 'tier' => null, 'points' => 0, 'spent' => 0, 'count' => 0],
         ];
 
         foreach ($rows as $index => $row) {
@@ -130,11 +130,11 @@ class SampleDataSeeder extends Seeder
     private function seedSuppliers()
     {
         $rows = [
-            ['name' => 'PT Kopi Nusantara', 'phone' => '02177881234', 'email' => 'sales@kopinusantara.test', 'address' => 'Jl. Raya Bogor KM 30, Jakarta Timur'],
-            ['name' => 'CV Susu Segar Puncak', 'phone' => '02518331122', 'email' => 'order@sususegarpuncak.test', 'address' => 'Jl. Raya Puncak KM 12, Cisarua, Bogor'],
-            ['name' => 'PT Kemasan Andalan', 'phone' => '02187905678', 'email' => 'halo@kemasanandalan.test', 'address' => 'Kawasan Industri Sentul, Bogor'],
-            ['name' => 'UD Sayur & Daging Puncak', 'phone' => '02518339900', 'email' => 'admin@sayurdagingpuncak.test', 'address' => 'Pasar Induk Caringin, Bogor'],
-            ['name' => 'Bogor Bakery Supply', 'phone' => '02518345566', 'email' => 'sales@bogorbakery.test', 'address' => 'Jl. Pajajaran No. 210, Bogor'],
+            ['name' => 'PT Kemasan Andalan', 'phone' => '02177881234', 'email' => 'sales@kemasanandalan.test', 'address' => 'Jl. Raya Bogor KM 30, Jakarta Timur'],
+            ['name' => 'CV Pangan Segar Puncak', 'phone' => '02518331122', 'email' => 'order@pangansegarpuncak.test', 'address' => 'Jl. Raya Puncak KM 12, Cisarua, Bogor'],
+            ['name' => 'PT Snack Nusantara Distribusi', 'phone' => '02187905678', 'email' => 'halo@snacknusantara.test', 'address' => 'Kawasan Industri Sentul, Bogor'],
+            ['name' => 'UD Sembako Puncak', 'phone' => '02518339900', 'email' => 'admin@sembakopuncak.test', 'address' => 'Pasar Induk Caringin, Bogor'],
+            ['name' => 'Bogor Snack Supply', 'phone' => '02518345566', 'email' => 'sales@bogorsnack.test', 'address' => 'Jl. Pajajaran No. 210, Bogor'],
         ];
 
         foreach ($rows as $row) {
@@ -150,13 +150,13 @@ class SampleDataSeeder extends Seeder
     private function seedCategories()
     {
         $rows = [
-            'coffee' => ['name' => 'Coffee', 'description' => 'Espresso based dan manual brew dari biji arabika Gayo serta robusta Puncak.'],
-            'non-coffee' => ['name' => 'Non-Coffee', 'description' => 'Matcha, cokelat, teh, dan minuman segar tanpa kopi.'],
-            'makanan-ringan' => ['name' => 'Makanan Ringan', 'description' => 'Pastry, gorengan, dan camilan pendamping kopi.'],
-            'makanan-berat' => ['name' => 'Makanan Berat', 'description' => 'Nasi, mie, ayam, pasta, dan sandwich porsi kenyang.'],
-            'dessert' => ['name' => 'Dessert', 'description' => 'Kue dan hidangan penutup rumahan.'],
-            'bahan-baku' => ['name' => 'Bahan Baku', 'description' => 'Biji kopi, susu, sirup, bahan dapur, dan kemasan operasional.'],
-            'retail' => ['name' => 'Retail', 'description' => 'Produk siap bawa pulang: biji kopi, tumbler, dan merchandise.'],
+            'coffee' => ['name' => 'Snack', 'description' => 'Keripik, ekstrusi, dan snack rasa gurih manis.', 'image' => 'cat2-snack'],
+            'non-coffee' => ['name' => 'Minuman', 'description' => 'Air mineral, teh, kopi sachet, dan isotonik.', 'image' => 'cat2-minuman'],
+            'makanan-ringan' => ['name' => 'Biskuit & Wafer', 'description' => 'Biskuit, wafer, dan cookies kemasan.', 'image' => 'cat2-biskuit-wafer'],
+            'makanan-berat' => ['name' => 'Camilan Tradisional', 'description' => 'Kerupuk, makaroni, dan camilan pasar.', 'image' => 'cat2-camilan-tradisional'],
+            'dessert' => ['name' => 'Permen & Jelly', 'description' => 'Permen, jelly, dan cokelat batang.', 'image' => 'cat2-permen-jelly'],
+            'bahan-baku' => ['name' => 'Kemasan & Bahan Baku', 'description' => 'Kardus, plastik, lakban, dan kebutuhan gudang.', 'image' => 'cat2-kemasan'],
+            'retail' => ['name' => 'Sembako & Paket', 'description' => 'Sembako kiloan dan paket grosir siap jual.', 'image' => 'cat2-sembako-paket'],
         ];
 
         $categories = collect();
@@ -165,7 +165,7 @@ class SampleDataSeeder extends Seeder
             $categories->put($slug, Category::create([
                 'name' => $row['name'],
                 'description' => $row['description'],
-                'image' => $this->copyPhoto('category', 'cat-'.$slug),
+                'image' => $this->copyPhoto('category', $row['image'] ?? 'cat-'.$slug),
             ]));
         }
 
@@ -179,59 +179,59 @@ class SampleDataSeeder extends Seeder
     private function seedProducts($categories)
     {
         $rows = [
-            ['KOP-0001', 'coffee', 'Espresso', 'Satu shot espresso dari house blend arabika Gayo dan robusta Puncak.', 4500, 18000, 120],
-            ['KOP-0002', 'coffee', 'Americano', 'Espresso dengan air panas atau es, pilihan ukuran regular.', 5000, 20000, 120],
-            ['KOP-0003', 'coffee', 'Kopi Susu Gula Aren', 'Best seller: espresso, susu segar, dan gula aren cair khas Puncak.', 8000, 24000, 100],
-            ['KOP-0004', 'coffee', 'Cappuccino', 'Espresso dengan microfoam tebal dan latte art.', 9000, 26000, 90],
-            ['KOP-0005', 'coffee', 'Caffe Latte', 'Espresso dengan susu steamed, lembut dan creamy.', 9000, 26000, 90],
-            ['KOP-0006', 'coffee', 'Caramel Macchiato', 'Latte dengan sirup vanila dan saus karamel.', 11000, 30000, 80],
-            ['KOP-0007', 'coffee', 'V60 Single Origin', 'Manual brew V60, biji single origin Gayo, diseduh per gelas.', 12000, 32000, 60],
-            ['KOP-0008', 'coffee', 'Cold Brew', 'Kopi seduh dingin 18 jam, disajikan dengan es batu.', 9000, 28000, 70],
-            ['KOP-0009', 'coffee', 'Affogato', 'Es krim vanila disiram satu shot espresso panas.', 12000, 30000, 50],
+            ['KOP-0001', 'coffee', 'Chitato Sapi Panggang 68g', 'Keripik kentang bergelombang rasa sapi panggang, kemasan 68 g.', 8500, 11000, 240],
+            ['KOP-0002', 'coffee', 'Lays Rumput Laut 68g', 'Keripik kentang rasa rumput laut, kemasan 68 g.', 8500, 11000, 240],
+            ['KOP-0003', 'coffee', 'Taro Net 60g', 'Snack ekstrusi taro renyah, best seller warung.', 6500, 9000, 300],
+            ['KOP-0004', 'coffee', 'Cheetos Jagung Bakar 75g', 'Snack jagung rasa bakar, kemasan 75 g.', 7500, 10000, 240],
+            ['KOP-0005', 'coffee', 'Krip-Krip Jagung Manis 60g', 'Snack ekstrusi jagung manis, favorit anak sekolah.', 5500, 8000, 300],
+            ['KOP-0006', 'coffee', 'Qtela Singkong Balado 60g', 'Keripik singkong rasa balado, kemasan 60 g.', 6000, 8500, 260],
+            ['KOP-0007', 'coffee', 'Pringles Original 107g', 'Keripik kentang kemasan tabung, rasa original.', 22000, 29000, 120],
+            ['KOP-0008', 'coffee', 'Tic Tac Toe Keju 80g', 'Snack ekstrusi rasa keju, kemasan 80 g.', 7000, 9500, 240],
+            ['KOP-0009', 'coffee', 'Kusuka Kentang Keriting 60g', 'Keripik kentang keriting rasa asin gurih.', 6000, 8500, 240],
 
-            ['NCP-0001', 'non-coffee', 'Matcha Latte', 'Matcha grade premium dengan susu segar.', 11000, 28000, 70],
-            ['NCP-0002', 'non-coffee', 'Chocolate', 'Cokelat hitam lokal dengan susu steamed.', 9000, 26000, 80],
-            ['NCP-0003', 'non-coffee', 'Teh Tarik', 'Teh hitam kental dengan susu, ditarik sampai berbusa.', 6000, 22000, 90],
-            ['NCP-0004', 'non-coffee', 'Lemon Tea', 'Teh hitam dingin dengan perasan lemon segar.', 5000, 20000, 100],
-            ['NCP-0005', 'non-coffee', 'Strawberry Squash', 'Soda dengan sirup stroberi dan potongan buah segar.', 7000, 24000, 80],
-            ['NCP-0006', 'non-coffee', 'Air Mineral', 'Air mineral botol 600 ml.', 3000, 8000, 240],
+            ['NCP-0001', 'non-coffee', 'Aqua Air Mineral 600ml', 'Air mineral botol 600 ml, dijual per dus isi 24.', 38000, 48000, 360],
+            ['NCP-0002', 'non-coffee', 'Teh Pucuk Harum 350ml', 'Teh melati kemasan botol 350 ml, per dus isi 24.', 52000, 65000, 300],
+            ['NCP-0003', 'non-coffee', 'Teh Kotak Sosro 200ml', 'Teh kotak 200 ml, per dus isi 24.', 42000, 52000, 240],
+            ['NCP-0004', 'non-coffee', 'Kopi Kapal Api Special 165g', 'Kopi bubuk sachet, per renceng isi 10 sachet.', 13000, 17000, 300],
+            ['NCP-0005', 'non-coffee', 'Mizone Isotonik 500ml', 'Minuman isotonik 500 ml, per dus isi 12.', 48000, 60000, 180],
+            ['NCP-0006', 'non-coffee', 'Air Mineral 600ml', 'Air mineral botol 600 ml, dijual per pcs.', 2600, 4000, 1200],
 
-            ['SNK-0001', 'makanan-ringan', 'Croissant Butter', 'Croissant butter panggang, renyah di luar dan lembut di dalam.', 9000, 22000, 40],
-            ['SNK-0002', 'makanan-ringan', 'Pain au Chocolat', 'Pastry berlapis dengan isian cokelat batang.', 10000, 24000, 36],
-            ['SNK-0003', 'makanan-ringan', 'Cinnamon Roll', 'Roti gulung kayu manis dengan cream cheese glaze.', 8000, 22000, 40],
-            ['SNK-0004', 'makanan-ringan', 'French Fries', 'Kentang goreng renyah dengan saus mayo dan sambal.', 8000, 25000, 60],
-            ['SNK-0005', 'makanan-ringan', 'Pisang Goreng Keju', 'Pisang goreng hangat dengan keju parut dan susu kental.', 7000, 24000, 50],
-            ['SNK-0006', 'makanan-ringan', 'Tahu Crispy', 'Tahu goreng crispy dengan sambal kecap.', 6000, 20000, 50],
+            ['SNK-0001', 'makanan-ringan', 'Roma Kelapa Biskuit 300g', 'Biskuit kelapa kaleng, per pcs 300 g.', 18000, 24000, 144],
+            ['SNK-0002', 'makanan-ringan', 'Tango Wafer Vanilla 110g', 'Wafer krim vanila, per dus isi 10 pcs.', 42000, 53000, 120],
+            ['SNK-0003', 'makanan-ringan', 'Oreo Original 133g', 'Biskuit sandwich cokelat, per dus isi 12 pcs.', 96000, 118000, 96],
+            ['SNK-0004', 'makanan-ringan', 'Nabati Wafer Keju 100g', 'Wafer keju, per dus isi 10 pcs.', 60000, 74000, 144],
+            ['SNK-0005', 'makanan-ringan', 'Khong Guan Marie Susu 200g', 'Biskuit marie susu, per dus isi 12 pcs.', 78000, 96000, 96],
+            ['SNK-0006', 'makanan-ringan', 'Better Cookies Cokelat 100g', 'Cookies cokelat kemasan 100 g, per dus isi 12.', 84000, 102000, 96],
 
-            ['MKN-0001', 'makanan-berat', 'Nasi Goreng Kampung', 'Nasi goreng dengan telur, ayam suwir, dan kerupuk.', 14000, 38000, 45],
-            ['MKN-0002', 'makanan-berat', 'Mie Goreng Jawa', 'Mie goreng bumbu Jawa dengan ayam dan telur.', 12000, 36000, 45],
-            ['MKN-0003', 'makanan-berat', 'Ayam Geprek Sambal Matah', 'Ayam crispy digeprek sambal matah Bali, dengan nasi.', 16000, 42000, 40],
-            ['MKN-0004', 'makanan-berat', 'Rice Bowl Chicken Katsu', 'Nasi dengan chicken katsu dan saus teriyaki.', 17000, 45000, 40],
-            ['MKN-0005', 'makanan-berat', 'Spaghetti Aglio Olio', 'Spaghetti dengan bawang putih, cabai, dan olive oil.', 14000, 42000, 30],
-            ['MKN-0006', 'makanan-berat', 'Chicken Steak', 'Steak ayam dengan saus lada hitam, kentang, dan sayur.', 22000, 55000, 25],
-            ['MKN-0007', 'makanan-berat', 'Club Sandwich', 'Triple decker dengan ayam, telur, dan sayur, plus kentang.', 15000, 40000, 30],
+            ['MKN-0001', 'makanan-berat', 'Kerupuk Udang Mentah 500g', 'Kerupuk udang mentah siap goreng, kemasan 500 g.', 16000, 21000, 240],
+            ['MKN-0002', 'makanan-berat', 'Kerupuk Bawang 250g', 'Kerupuk bawang putih, kemasan 250 g.', 8500, 12000, 240],
+            ['MKN-0003', 'makanan-berat', 'Makaroni Goreng Pedas 1kg', 'Makaroni mentah siap goreng, kemasan 1 kg.', 32000, 42000, 180],
+            ['MKN-0004', 'makanan-berat', 'Keripik Singkong Balado 1kg', 'Keripik singkong siap jual, kemasan 1 kg.', 45000, 58000, 120],
+            ['MKN-0005', 'makanan-berat', 'Basreng Pedas Daun Jeruk 200g', 'Baso goreng pedas daun jeruk, kemasan 200 g.', 12000, 16000, 180],
+            ['MKN-0006', 'makanan-berat', 'Kacang Mete Bawang 250g', 'Kacang mete goreng bawang, kemasan 250 g.', 42000, 54000, 96],
+            ['MKN-0007', 'makanan-berat', 'Emping Melinjo 250g', 'Emping melinjo mentah pilihan, kemasan 250 g.', 22000, 29000, 120],
 
-            ['DSR-0001', 'dessert', 'Cheesecake Slice', 'Cheesecake panggang dengan selai stroberi.', 12000, 32000, 24],
-            ['DSR-0002', 'dessert', 'Brownies Fudge', 'Brownies cokelat pekat dengan topping kacang.', 10000, 28000, 30],
-            ['DSR-0003', 'dessert', 'Banana Split', 'Pisang, es krim vanila, cokelat, dan kacang.', 10000, 30000, 20],
-            ['DSR-0004', 'dessert', 'Panna Cotta', 'Panna cotta susu dengan saus markisa.', 11000, 30000, 20],
+            ['DSR-0001', 'dessert', 'Kopiko Permen Kopi 750g', 'Permen kopi sachet, per bag isi 750 g.', 42000, 53000, 120],
+            ['DSR-0002', 'dessert', 'Relaxa Permen Mint 500g', 'Permen mint, per bag isi 500 g.', 28000, 36000, 120],
+            ['DSR-0003', 'dessert', 'Yupi Gummy Bear 800g', 'Jelly gummy per bag isi 800 g.', 55000, 70000, 96],
+            ['DSR-0004', 'dessert', 'Silverqueen Almond 65g', 'Cokelat batang dengan almond, 65 g.', 24000, 32000, 144],
 
-            ['BBK-0001', 'bahan-baku', 'Biji Kopi Arabika Gayo 1kg', 'Green bean arabika Gayo, medium roast, kemasan 1 kg.', 150000, 180000, 24],
-            ['BBK-0002', 'bahan-baku', 'Biji Kopi Robusta Puncak 1kg', 'Robusta Puncak Bogor, dark roast, kemasan 1 kg.', 95000, 120000, 24],
-            ['BBK-0003', 'bahan-baku', 'Susu UHT Full Cream 1L', 'Susu UHT full cream untuk latte dan kopi susu.', 17000, 20000, 96],
-            ['BBK-0004', 'bahan-baku', 'Oat Milk 1L', 'Susu oat untuk pelanggan plant based.', 38000, 45000, 48],
-            ['BBK-0005', 'bahan-baku', 'Gula Aren 1kg', 'Gula aren asli Puncak, dipakai untuk kopi susu.', 28000, 35000, 30],
-            ['BBK-0006', 'bahan-baku', 'Sirup Vanila 750ml', 'Sirup vanila untuk caramel macchiato dan latte.', 45000, 55000, 24],
-            ['BBK-0007', 'bahan-baku', 'Beras Premium 5kg', 'Beras premium untuk nasi goreng dan rice bowl.', 62000, 75000, 30],
-            ['BBK-0008', 'bahan-baku', 'Telur Ayam 1kg', 'Telur ayam segar dari peternak Cisarua.', 26000, 30000, 40],
-            ['BBK-0009', 'bahan-baku', 'Minyak Goreng 2L', 'Minyak goreng untuk ayam crispy dan gorengan.', 33000, 38000, 36],
-            ['BBK-0010', 'bahan-baku', 'Cup Plastik 16oz', 'Cup plastik 16oz untuk minuman dingin, per pcs.', 550, 800, 2000],
-            ['BBK-0011', 'bahan-baku', 'Cup Kertas 8oz', 'Cup kertas 8oz untuk minuman panas, per pcs.', 600, 900, 2000],
-            ['BBK-0012', 'bahan-baku', 'Paper Bag', 'Paper bag untuk takeaway, per pcs.', 320, 500, 1500],
+            ['BBK-0001', 'bahan-baku', 'Kardus Box Snack Polos', 'Kardus karton gelombang untuk packing pesanan grosir.', 4200, 6000, 600],
+            ['BBK-0002', 'bahan-baku', 'Lakban Bening 2 inch', 'Lakban bening untuk segel kardus pengiriman.', 6000, 8500, 240],
+            ['BBK-0003', 'bahan-baku', 'Plastik OPP 25x35', 'Plastik OPP untuk pengemasan ulang snack, per pack isi 100.', 15000, 21000, 300],
+            ['BBK-0004', 'bahan-baku', 'Bubble Wrap Roll 50m', 'Bubble wrap roll 50 m untuk produk rentan.', 65000, 82000, 60],
+            ['BBK-0005', 'bahan-baku', 'Gula Pasir Kemasan 1kg', 'Gula pasir kemasan 1 kg, kebutuhan tambahan toko.', 15000, 18500, 240],
+            ['BBK-0006', 'bahan-baku', 'Minyak Goreng Kemasan 2L', 'Minyak goreng pouch 2 L untuk reseller gorengan.', 32000, 38000, 180],
+            ['BBK-0007', 'bahan-baku', 'Beras Premium 5kg', 'Beras premium kemasan 5 kg, stok sembako outlet.', 62000, 74000, 120],
+            ['BBK-0008', 'bahan-baku', 'Telur Ayam 1kg', 'Telur ayam segar per kg.', 26000, 31500, 180],
+            ['BBK-0009', 'bahan-baku', 'Karung Packing 50kg', 'Karung plastik packing untuk order partai besar.', 2800, 4500, 900],
+            ['BBK-0010', 'bahan-baku', 'Paper Bag Snack', 'Paper bag untuk pembungkus belanjaan grosir, per pcs.', 320, 500, 2000],
+            ['BBK-0011', 'bahan-baku', 'Stiker Label Harga', 'Stiker label harga untuk penandaan produk, per lembar.', 600, 900, 2000],
+            ['BBK-0012', 'bahan-baku', 'Tali Strapping Roll', 'Tali strapping untuk mengikat dus sebelum kirim.', 35000, 45000, 120],
 
-            ['RTL-0001', 'retail', 'House Blend 250g', 'House blend Cafeatrya, roasted weekly, kemasan 250 g.', 45000, 65000, 40],
-            ['RTL-0002', 'retail', 'Tumbler Cafeatrya', 'Tumbler stainless 500 ml dengan logo Cafeatrya.', 95000, 150000, 30],
-            ['RTL-0003', 'retail', 'Tote Bag Cafeatrya', 'Tote bag kanvas untuk belanja dan merchandise.', 42000, 75000, 25],
+            ['RTL-0001', 'retail', 'Paket Snack Hemat A', 'Paket isi 10 snack campur siap jual warung.', 75000, 95000, 120],
+            ['RTL-0002', 'retail', 'Paket Snack Hemat B', 'Paket isi 20 snack campur untuk reseller.', 145000, 178000, 80],
+            ['RTL-0003', 'retail', 'Paket Minuman Grosir', 'Paket 3 dus minuman campur (air mineral, teh, isotonik).', 128000, 158000, 60],
         ];
 
         $products = collect();
@@ -299,9 +299,9 @@ class SampleDataSeeder extends Seeder
     private function seedCustomerVouchers($customers)
     {
         $rows = [
-            ['VCR-ANDI10', 'Andi Nugraha', 'Diskon 10% Member Andi', 'percentage', 10, 50000, now()->addMonths(2)],
-            ['VCR-BUNGA5', 'Bunga Maharani', 'Potongan Rp5.000 Bunga', 'fixed_amount', 5000, 30000, now()->addWeeks(3)],
-            ['VCR-EKO25', 'Eko Saputra', 'Potongan Rp25.000 Eko', 'fixed_amount', 25000, 150000, now()->addMonth()],
+            ['VCR-ANDI10', 'Warung Bu Andi', 'Diskon 10% Warung Bu Andi', 'percentage', 10, 50000, now()->addMonths(2)],
+            ['VCR-BUNGA5', 'Toko Bunga Snack', 'Potongan Rp5.000 Toko Bunga', 'fixed_amount', 5000, 30000, now()->addWeeks(3)],
+            ['VCR-EKO25', 'Toko Eko Grosir', 'Potongan Rp25.000 Toko Eko', 'fixed_amount', 25000, 150000, now()->addMonth()],
         ];
 
         $vouchers = collect();
@@ -362,7 +362,7 @@ class SampleDataSeeder extends Seeder
         $this->createTransaction(
             cashier: $cashier,
             warehouse: $warehouses->get('WH-TJH'),
-            customer: $customers->get('Andi Nugraha'),
+            customer: $customers->get('Warung Bu Andi'),
             lines: [['KOP-0004', 1], ['MKN-0001', 1]],
             paymentMethod: 'qris',
             orderType: 'in_store',
@@ -387,7 +387,7 @@ class SampleDataSeeder extends Seeder
         $this->createTransaction(
             cashier: $cashier,
             warehouse: $warehouses->get('WH-TJH'),
-            customer: $customers->get('Gina Putri'),
+            customer: $customers->get('CV Gina Snack Distribusi'),
             lines: [['MKN-0006', 1], ['NCP-0004', 1]],
             paymentMethod: 'bank_transfer',
             orderType: 'in_store',
@@ -423,7 +423,7 @@ class SampleDataSeeder extends Seeder
         $this->createTransaction(
             cashier: $barista,
             warehouse: $warehouses->get('WH-CBN'),
-            customer: $customers->get('Bunga Maharani'),
+            customer: $customers->get('Toko Bunga Snack'),
             lines: [['MKN-0004', 2], ['NCP-0006', 2]],
             paymentMethod: 'qris',
             orderType: 'in_store',
@@ -484,7 +484,7 @@ class SampleDataSeeder extends Seeder
         $this->createTransaction(
             cashier: $barista2,
             warehouse: $warehouses->get('WH-BGT'),
-            customer: $customers->get('Cici Amelia'),
+            customer: $customers->get('Kios Cici Jajan'),
             lines: [['MKN-0007', 1], ['NCP-0004', 2]],
             paymentMethod: 'cash',
             orderType: 'takeaway',
@@ -496,7 +496,7 @@ class SampleDataSeeder extends Seeder
         $this->createTransaction(
             cashier: $barista,
             warehouse: $warehouses->get('WH-CBN'),
-            customer: $customers->get('Kantor Kecamatan Cibinong'),
+            customer: $customers->get('Koperasi Karyawan Cibinong'),
             lines: [['MKN-0001', 30], ['KOP-0003', 30], ['NCP-0006', 30]],
             paymentMethod: 'bank_transfer',
             orderType: 'delivery',
@@ -509,7 +509,7 @@ class SampleDataSeeder extends Seeder
         $this->createTransaction(
             cashier: $barista,
             warehouse: $warehouses->get('WH-CBN'),
-            customer: $customers->get('PT Sentul Teknologi'),
+            customer: $customers->get('Minimarket Sentul Jaya'),
             lines: [['MKN-0004', 20], ['NCP-0004', 20], ['DSR-0001', 10]],
             paymentMethod: 'bank_transfer',
             orderType: 'delivery',
@@ -664,7 +664,7 @@ class SampleDataSeeder extends Seeder
     private function seedPayables($suppliers): void
     {
         $admin = User::where('email', 'arya@gmail.com')->first();
-        $supplier = $suppliers->get('CV Susu Segar Puncak');
+        $supplier = $suppliers->get('CV Pangan Segar Puncak');
 
         if (! $supplier) {
             return;

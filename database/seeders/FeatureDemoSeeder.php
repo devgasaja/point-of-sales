@@ -269,7 +269,7 @@ class FeatureDemoSeeder extends Seeder
             }
         }
 
-        $this->command?->info('  - Warehouses ready (PUSAT + 3 cafe outlets).');
+        $this->command?->info('  - Warehouses ready (PUSAT + 3 outlet grosir).');
 
         return [
             'pusat' => $pusat,
@@ -320,16 +320,16 @@ class FeatureDemoSeeder extends Seeder
             ]);
         }
 
-        $this->command?->info('  - Units attached (cup per box, susu per karton).');
+        $this->command?->info('  - Units attached (pcs per dus, karton per bal).');
     }
 
     private function seedProductBatches(Collection $products, array $warehouses): void
     {
         $targets = [
-            'BBK-0001' => ['BATCH-GAYO-001', now()->addMonths(6)->toDateString()],
-            'BBK-0003' => ['BATCH-SUSU-001', now()->addDays(10)->toDateString()],
-            'BBK-0004' => ['BATCH-OAT-001', now()->addDays(20)->toDateString()],
-            'SNK-0001' => ['BATCH-CROISSANT-001', now()->addDays(2)->toDateString()],
+            'BBK-0006' => ['BATCH-MINYAK-001', now()->addMonths(8)->toDateString()],
+            'BBK-0008' => ['BATCH-TELUR-001', now()->addDays(10)->toDateString()],
+            'BBK-0007' => ['BATCH-BERAS-001', now()->addMonths(6)->toDateString()],
+            'SNK-0001' => ['BATCH-BISKUIT-001', now()->addDays(20)->toDateString()],
         ];
 
         foreach ($targets as $barcode => [$batchNumber, $expiredAt]) {
@@ -349,29 +349,29 @@ class FeatureDemoSeeder extends Seeder
             ]);
         }
 
-        $this->command?->info('  - Product batches seeded (incl. susu & pastry expiring soon).');
+        $this->command?->info('  - Product batches seeded (incl. telur & biskuit expiring soon).');
     }
 
     private function seedCompositeProduct(Collection $products): void
     {
-        $nasiGoreng = $products->get('MKN-0001');
-        $beras = $products->get('BBK-0007');
-        $telur = $products->get('BBK-0008');
-        $minyak = $products->get('BBK-0009');
+        $paketSnack = $products->get('RTL-0001');
+        $kardus = $products->get('BBK-0001');
+        $paperBag = $products->get('BBK-0010');
+        $stiker = $products->get('BBK-0011');
 
-        if (! $nasiGoreng || ! $beras || ! $telur || ! $minyak) {
+        if (! $paketSnack || ! $kardus || ! $paperBag || ! $stiker) {
             return;
         }
 
-        $nasiGoreng->update(['is_composite' => true]);
+        $paketSnack->update(['is_composite' => true]);
 
-        $nasiGoreng->components()->sync([
-            $beras->id => ['qty' => 1],
-            $telur->id => ['qty' => 1],
-            $minyak->id => ['qty' => 1],
+        $paketSnack->components()->sync([
+            $kardus->id => ['qty' => 1],
+            $paperBag->id => ['qty' => 10],
+            $stiker->id => ['qty' => 10],
         ]);
 
-        $this->command?->info('  - Composite product (Nasi Goreng Kampung) created.');
+        $this->command?->info('  - Composite product (Paket Snack Hemat A) created.');
     }
 
     /**
@@ -385,72 +385,72 @@ class FeatureDemoSeeder extends Seeder
 
         $definitions = [
             [
-                'name' => 'Ukuran',
+                'name' => 'Ukuran Kemasan',
                 'selection_type' => ModifierGroup::SELECTION_SINGLE,
                 'min_select' => 1,
                 'max_select' => 1,
                 'sort_order' => 1,
                 'items' => [
-                    ['Regular', 0, true],
-                    ['Large', 6000, false],
+                    ['Satuan', 0, true],
+                    ['Dus Besar', 6000, false],
                 ],
             ],
             [
-                'name' => 'Suhu',
+                'name' => 'Suhu Penyajian',
                 'selection_type' => ModifierGroup::SELECTION_SINGLE,
                 'min_select' => 1,
                 'max_select' => 1,
                 'sort_order' => 2,
                 'items' => [
-                    ['Panas', 0, true],
+                    ['Suhu Ruang', 0, true],
                     ['Dingin', 2000, false],
                 ],
             ],
             [
-                'name' => 'Level Gula',
+                'name' => 'Varian Rasa',
                 'selection_type' => ModifierGroup::SELECTION_SINGLE,
                 'min_select' => 0,
                 'max_select' => 1,
                 'sort_order' => 3,
                 'items' => [
-                    ['Normal', 0, true],
-                    ['Less Sugar', 0, false],
-                    ['No Sugar', 0, false],
+                    ['Original', 0, true],
+                    ['Pedas', 0, false],
+                    ['Keju', 0, false],
                 ],
             ],
             [
-                'name' => 'Pilihan Susu',
+                'name' => 'Pilihan Kemasan Ekstra',
                 'selection_type' => ModifierGroup::SELECTION_SINGLE,
                 'min_select' => 0,
                 'max_select' => 1,
                 'sort_order' => 4,
                 'items' => [
-                    ['Susu Segar', 0, true],
-                    ['Oat Milk', 8000, false],
-                    ['Susu Almond', 8000, false],
+                    ['Tanpa Kemasan', 0, true],
+                    ['Tambah Kardus', 6000, false],
+                    ['Tambah Bubble Wrap', 5000, false],
                 ],
             ],
             [
-                'name' => 'Extra Shot',
+                'name' => 'Tipe Grosir',
                 'selection_type' => ModifierGroup::SELECTION_MULTIPLE,
                 'min_select' => 0,
                 'max_select' => 2,
                 'sort_order' => 5,
                 'items' => [
-                    ['Extra Espresso', 7000, false],
-                    ['Extra Vanilla Syrup', 5000, false],
+                    ['Harga Warung', 0, false],
+                    ['Harga Reseller', 0, false],
                 ],
             ],
             [
-                'name' => 'Topping',
+                'name' => 'Bonus Grosir',
                 'selection_type' => ModifierGroup::SELECTION_MULTIPLE,
                 'min_select' => 0,
                 'max_select' => 3,
                 'sort_order' => 6,
                 'items' => [
-                    ['Whipped Cream', 5000, false],
-                    ['Boba', 6000, false],
-                    ['Cinnamon', 3000, false],
+                    ['Bonus 1 pcs', 0, false],
+                    ['Bonus Stiker Toko', 1000, false],
+                    ['Bonus Paper Bag', 500, false],
                 ],
             ],
         ];
@@ -488,9 +488,9 @@ class FeatureDemoSeeder extends Seeder
         }
 
         $categorySlugs = [
-            'Coffee' => ['Ukuran', 'Suhu', 'Level Gula', 'Pilihan Susu', 'Extra Shot'],
-            'Non-Coffee' => ['Ukuran', 'Suhu', 'Level Gula', 'Pilihan Susu', 'Topping'],
-            'Dessert' => ['Topping'],
+            'Snack' => ['Ukuran Kemasan', 'Varian Rasa', 'Pilihan Kemasan Ekstra'],
+            'Minuman' => ['Ukuran Kemasan', 'Suhu Penyajian', 'Varian Rasa', 'Pilihan Kemasan Ekstra'],
+            'Permen & Jelly' => ['Bonus Grosir', 'Tipe Grosir'],
         ];
 
         $categoryNames = Category::pluck('name', 'id');
@@ -518,18 +518,18 @@ class FeatureDemoSeeder extends Seeder
             }
         }
 
-        // Oat milk is charged a little more on the signature gula aren latte.
+        // Kardus tambahan dikenakan biaya lebih untuk snack ukuran besar.
         $signature = $products->get('KOP-0003');
-        $oatMilk = $items['Oat Milk'] ?? null;
+        $kardus = $items['Tambah Kardus'] ?? null;
 
-        if ($signature && $oatMilk && Schema::hasTable('product_modifier_overrides')) {
+        if ($signature && $kardus && Schema::hasTable('product_modifier_overrides')) {
             ProductModifierOverride::updateOrCreate(
-                ['product_id' => $signature->id, 'modifier_id' => $oatMilk->id],
-                ['price_delta' => 9000, 'is_active' => true]
+                ['product_id' => $signature->id, 'modifier_id' => $kardus->id],
+                ['price_delta' => 7000, 'is_active' => true]
             );
         }
 
-        $this->command?->info('  - Modifier groups seeded (ukuran, suhu, gula, susu, extra shot, topping).');
+        $this->command?->info('  - Modifier groups seeded (ukuran kemasan, suhu, rasa, kemasan ekstra, bonus, tipe grosir).');
 
         return ['groups' => $groups, 'items' => $items];
     }
@@ -547,16 +547,18 @@ class FeatureDemoSeeder extends Seeder
             return;
         }
 
-        $stationSort = ['Bar' => 1, 'Hot Kitchen' => 2, 'Pastry' => 3];
+        $stationSort = ['Packing' => 1, 'Gudang Kering' => 2, 'Minuman' => 3];
 
         $categoryNames = Category::pluck('id', 'name');
 
         $routes = [
-            'Coffee' => 'Bar',
-            'Non-Coffee' => 'Bar',
-            'Makanan Ringan' => 'Pastry',
-            'Dessert' => 'Pastry',
-            'Makanan Berat' => 'Hot Kitchen',
+            'Snack' => 'Gudang Kering',
+            'Biskuit & Wafer' => 'Gudang Kering',
+            'Camilan Tradisional' => 'Gudang Kering',
+            'Sembako & Paket' => 'Packing',
+            'Kemasan & Bahan Baku' => 'Packing',
+            'Minuman' => 'Minuman',
+            'Permen & Jelly' => 'Gudang Kering',
         ];
 
         foreach ($outlets as $outlet) {
@@ -586,7 +588,7 @@ class FeatureDemoSeeder extends Seeder
             }
         }
 
-        $this->command?->info('  - Kitchen stations seeded (Bar, Hot Kitchen, Pastry per outlet).');
+        $this->command?->info('  - Kitchen stations seeded (Packing, Gudang Kering, Minuman per outlet).');
     }
 
     private function seedPricingRules(Collection $products): void
@@ -596,7 +598,7 @@ class FeatureDemoSeeder extends Seeder
 
         if ($signature) {
             PricingRule::create([
-                'name' => 'Ngopi Pagi 10%',
+                'name' => 'Promo Snack Pagi 10%',
                 'kind' => PricingRule::KIND_STANDARD_DISCOUNT,
                 'is_active' => true,
                 'priority' => 10,
@@ -610,14 +612,14 @@ class FeatureDemoSeeder extends Seeder
                 'starts_at' => now()->subDay(),
                 'ends_at' => now()->addMonths(3),
                 'preview_quantity_multiplier' => 1,
-                'notes' => 'Demo: diskon kopi susu gula aren sebelum jam 10.',
+                'notes' => 'Demo: diskon snack taro net untuk pembelian pagi.',
                 'created_by' => auth()->id(),
             ]);
         }
 
         if ($croissant) {
             $rule = PricingRule::create([
-                'name' => 'Beli 3 Pastry Lebih Hemat',
+                'name' => 'Beli 3 Biskuit Lebih Hemat',
                 'kind' => PricingRule::KIND_QTY_BREAK,
                 'is_active' => true,
                 'priority' => 20,
@@ -631,7 +633,7 @@ class FeatureDemoSeeder extends Seeder
                 'starts_at' => now()->subDay(),
                 'ends_at' => now()->addMonths(3),
                 'preview_quantity_multiplier' => 1,
-                'notes' => 'Demo: qty break pastry untuk sharing.',
+                'notes' => 'Demo: qty break biskuit kelapa untuk reseller.',
                 'created_by' => auth()->id(),
             ]);
 
@@ -643,7 +645,7 @@ class FeatureDemoSeeder extends Seeder
 
         if ($signature && $croissant) {
             $rule = PricingRule::create([
-                'name' => 'Bundle Kopi Susu + Croissant',
+                'name' => 'Paket Grosir Snack + Biskuit',
                 'kind' => PricingRule::KIND_BUNDLE_PRICE,
                 'is_active' => true,
                 'priority' => 30,
@@ -653,11 +655,11 @@ class FeatureDemoSeeder extends Seeder
                 'customer_scope' => PricingRule::SCOPE_ALL,
                 'eligible_loyalty_tiers' => null,
                 'discount_type' => PricingRule::TYPE_FIXED_PRICE,
-                'discount_value' => 42000,
+                'discount_value' => 30000,
                 'starts_at' => now()->subDay(),
                 'ends_at' => now()->addMonths(3),
                 'preview_quantity_multiplier' => 1,
-                'notes' => 'Demo: paket sarapan kopi susu dan croissant.',
+                'notes' => 'Demo: paket grosir snack taro net dan biskuit kelapa.',
                 'created_by' => auth()->id(),
             ]);
 
@@ -667,7 +669,7 @@ class FeatureDemoSeeder extends Seeder
             ]);
 
             $buyGet = PricingRule::create([
-                'name' => 'Beli 2 Kopi Susu Gratis Croissant',
+                'name' => 'Beli 2 Snack Gratis Biskuit',
                 'kind' => PricingRule::KIND_BUY_X_GET_Y,
                 'is_active' => true,
                 'priority' => 40,
@@ -681,7 +683,7 @@ class FeatureDemoSeeder extends Seeder
                 'starts_at' => now()->subDay(),
                 'ends_at' => now()->addMonths(3),
                 'preview_quantity_multiplier' => 1,
-                'notes' => 'Demo: buy x get y paket ngopi bareng.',
+                'notes' => 'Demo: buy x get y paket belanja warung.',
                 'created_by' => auth()->id(),
             ]);
 
@@ -691,19 +693,19 @@ class FeatureDemoSeeder extends Seeder
             ]);
         }
 
-        $this->command?->info('  - Pricing rules seeded (ngopi pagi, qty break, bundle, buy-get).');
+        $this->command?->info('  - Pricing rules seeded (promo pagi, qty break, bundle, buy-get).');
     }
 
     private function seedPriceLists(Collection $products): void
     {
         $list = PriceList::create([
-            'name' => 'Harga Reseller Biji Kopi',
-            'slug' => 'harga-reseller-biji-kopi',
+            'name' => 'Harga Reseller Snack',
+            'slug' => 'harga-reseller-snack',
             'customer_scope' => 'all',
             'customer_segment_id' => null,
             'is_active' => true,
             'priority' => 1,
-            'notes' => 'Demo: harga reseller untuk biji kopi dan house blend.',
+            'notes' => 'Demo: harga reseller untuk paket snack dan sembako.',
         ]);
 
         foreach (['RTL-0001', 'BBK-0001', 'BBK-0002'] as $barcode) {
@@ -719,17 +721,17 @@ class FeatureDemoSeeder extends Seeder
             ]);
         }
 
-        $this->command?->info('  - Price list seeded (harga reseller biji kopi).');
+        $this->command?->info('  - Price list seeded (harga reseller snack).');
     }
 
     private function seedCustomerSegments(Collection $customers): void
     {
         $regulars = CustomerSegment::create([
-            'name' => 'Langganan Ngopi',
-            'slug' => 'langganan-ngopi',
+            'name' => 'Warung Langganan',
+            'slug' => 'warung-langganan',
             'type' => CustomerSegment::TYPE_MANUAL,
             'is_active' => true,
-            'description' => 'Demo: segmen manual pelanggan langganan harian.',
+            'description' => 'Demo: segmen manual warung langganan kulakan harian.',
             'auto_rule_type' => null,
             'rule_config' => [],
         ]);
@@ -744,8 +746,8 @@ class FeatureDemoSeeder extends Seeder
             'rule_config' => ['min_total_spent' => 1000000],
         ]);
 
-        $regularCustomer = $customers->get('Andi Nugraha');
-        $highSpenderCustomer = $customers->get('Gina Putri');
+        $regularCustomer = $customers->get('Warung Bu Andi');
+        $highSpenderCustomer = $customers->get('CV Gina Snack Distribusi');
 
         if ($regularCustomer) {
             CustomerSegmentMembership::create([
@@ -771,14 +773,14 @@ class FeatureDemoSeeder extends Seeder
     private function seedCustomerCampaigns(Collection $customers): void
     {
         $campaign = CustomerCampaign::create([
-            'name' => 'Promo Ngopi Sore',
+            'name' => 'Promo Kulakan Sore',
             'type' => CustomerCampaign::TYPE_PROMO_BROADCAST,
             'status' => CustomerCampaign::STATUS_READY,
             'channel' => CustomerCampaign::CHANNEL_INTERNAL,
-            'context_key' => 'promo-ngopi-sore-'.now()->format('Ymd'),
-            'audience_filters' => ['segment' => 'langganan-ngopi'],
+            'context_key' => 'promo-kulakan-sore-'.now()->format('Ymd'),
+            'audience_filters' => ['segment' => 'warung-langganan'],
             'audience_snapshot' => $customers->take(2)->pluck('id')->all(),
-            'message_template' => 'Halo {name}, ada promo ngopi sore di Cafeatrya. Tunjukkan pesan ini di kasir ya!',
+            'message_template' => 'Halo {name}, ada promo kulakan sore di Grosir Snack Nusantara. Tunjukkan pesan ini di kasir ya!',
             'processed_at' => null,
             'created_by' => auth()->id(),
         ]);
@@ -804,8 +806,8 @@ class FeatureDemoSeeder extends Seeder
         $service = app(StockTransferService::class);
 
         $targets = [
-            'BBK-0001' => 4,
-            'BBK-0003' => 24,
+            'KOP-0001' => 24,
+            'SNK-0003' => 12,
             'BBK-0010' => 500,
         ];
 
@@ -825,7 +827,7 @@ class FeatureDemoSeeder extends Seeder
         $transfer = $service->createDraft([
             'source_warehouse_id' => $warehouses['pusat']->id,
             'destination_warehouse_id' => $warehouses['cbn']->id,
-            'notes' => 'Demo: kiriman biji kopi, susu, dan cup ke Cafeatrya Cibinong.',
+            'notes' => 'Demo: kiriman snack, biskuit, dan minuman ke Grosir Snack Cibinong.',
         ], $items, $admin->id);
 
         $service->send($transfer, $admin->id);
@@ -872,9 +874,9 @@ class FeatureDemoSeeder extends Seeder
             ]);
         }
 
-        $customer = $customers->get('Andi Nugraha');
+        $customer = $customers->get('Warung Bu Andi');
         $signature = $products->get('KOP-0003');
-        $croissant = $products->get('SNK-0001');
+        $minuman = $products->get('NCP-0002');
         $table = $indoor[0] ?? null;
 
         if (! $table) {
@@ -885,7 +887,7 @@ class FeatureDemoSeeder extends Seeder
             'dine_table_id' => $table->id,
             'customer_id' => $customer?->id,
             'status' => DineOrder::STATUS_SUBMITTED,
-            'notes' => 'Demo: pesanan dine-in sore, es kopi susu dan croissant.',
+            'notes' => 'Demo: pesanan pickup sore, snack dan biskuit untuk warung.',
             'payment_option' => DineOrder::PAY_AT_COUNTER,
             'payment_method' => 'cash',
             'payment_status' => 'unpaid',
@@ -911,7 +913,7 @@ class FeatureDemoSeeder extends Seeder
                 'conversion_factor' => 1,
                 'qty' => 2,
                 'price' => (int) $signature->sell_price + $modifierDelta,
-                'note' => 'Es sedikit',
+                'note' => 'Dus besar, kirim sore',
             ]);
 
             if ($large && $sizeGroup) {
@@ -938,16 +940,16 @@ class FeatureDemoSeeder extends Seeder
             $count += 2;
         }
 
-        if ($croissant) {
+        if ($minuman) {
             $order->items()->create([
-                'product_id' => $croissant->id,
+                'product_id' => $minuman->id,
                 'unit_id' => null,
                 'conversion_factor' => 1,
                 'qty' => 1,
-                'price' => $croissant->sell_price,
+                'price' => $minuman->sell_price,
                 'note' => null,
             ]);
-            $subtotal += (int) $croissant->sell_price;
+            $subtotal += (int) $minuman->sell_price;
             $count += 1;
         }
 
@@ -1019,7 +1021,7 @@ class FeatureDemoSeeder extends Seeder
 
     private function seedLoyaltyPointHistory(Collection $customers): void
     {
-        $customer = $customers->get('Andi Nugraha');
+        $customer = $customers->get('Warung Bu Andi');
 
         if (! $customer) {
             return;

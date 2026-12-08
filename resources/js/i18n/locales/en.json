@@ -296,6 +296,8 @@
       "products": "Products",
       "customers": "Customers",
       "suppliers": "Suppliers",
+      "salesmen": "Salesmen",
+      "salesman_commissions": "Salesman Commissions",
       "transactions": "Transactions",
       "transactionHistory": "Transaction History",
       "salesReturns": "Sales Returns",

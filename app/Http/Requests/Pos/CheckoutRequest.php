@@ -21,6 +21,7 @@ class CheckoutRequest extends FormRequest
                 'required_if:payment_method,pay_later',
             ],
             'customer_voucher_id' => ['nullable', 'integer', 'exists:customer_vouchers,id'],
+            'salesman_id' => ['nullable', 'integer', 'exists:salesmen,id'],
             'discount' => ['nullable', 'integer', 'min:0'],
             'shipping_cost' => ['nullable', 'integer', 'min:0'],
             'redeem_points' => ['nullable', 'integer', 'min:0'],

@@ -296,6 +296,8 @@
       "products": "Produk",
       "customers": "Pelanggan",
       "suppliers": "Supplier",
+      "salesmen": "Salesman",
+      "salesman_commissions": "Komisi Salesman",
       "transactions": "Transaksi",
       "transactionHistory": "Riwayat Transaksi",
       "salesReturns": "Retur Penjualan",

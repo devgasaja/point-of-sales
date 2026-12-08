@@ -41,6 +41,7 @@ use App\Http\Controllers\Api\V1\StockMutationController as V1StockMutationContro
 use App\Http\Controllers\Api\V1\StockOpnameController as V1StockOpnameController;
 use App\Http\Controllers\Api\V1\StockTransferController as V1StockTransferController;
 use App\Http\Controllers\Api\V1\SupplierController;
+use App\Http\Controllers\Api\V1\SalesmanController as V1SalesmanController;
 use App\Http\Controllers\Api\V1\SupplierReturnController as V1SupplierReturnController;
 use App\Http\Controllers\Api\V1\TransactionController as V1TransactionController;
 use App\Http\Controllers\Api\V1\UnitController as V1UnitController;
@@ -152,6 +153,31 @@ Route::prefix('v1')->group(function () {
                 'update' => 'api.suppliers.update',
                 'destroy' => 'api.suppliers.destroy',
             ]);
+
+        // Salesmen, komisi & target
+        Route::apiResource('salesmen', V1SalesmanController::class)
+            ->middlewareFor(['index', 'show'], 'abilities:salesmen-access')
+            ->middlewareFor('store', 'abilities:salesmen-create')
+            ->middlewareFor('update', 'abilities:salesmen-edit')
+            ->middlewareFor('destroy', 'abilities:salesmen-delete')
+            ->names([
+                'index' => 'api.salesmen.index',
+                'store' => 'api.salesmen.store',
+                'show' => 'api.salesmen.show',
+                'update' => 'api.salesmen.update',
+                'destroy' => 'api.salesmen.destroy',
+            ]);
+
+        Route::get('/salesmen/{salesman}/summary', [V1SalesmanController::class, 'summary'])
+            ->middleware('abilities:salesman-commissions-access')->name('api.salesmen.summary');
+        Route::put('/salesmen/{salesman}/targets', [V1SalesmanController::class, 'storeTarget'])
+            ->middleware('abilities:salesman-targets-manage')->name('api.salesmen.targets.store');
+        Route::get('/salesman-commissions', [V1SalesmanController::class, 'commissions'])
+            ->middleware('abilities:salesman-commissions-access')->name('api.salesman-commissions.index');
+        Route::post('/salesman-commissions/approve', [V1SalesmanController::class, 'approveCommissions'])
+            ->middleware('abilities:salesman-commissions-approve')->name('api.salesman-commissions.approve');
+        Route::post('/salesman-commissions/pay', [V1SalesmanController::class, 'payCommissions'])
+            ->middleware('abilities:salesman-commissions-pay')->name('api.salesman-commissions.pay');
 
         // POS (mobile kasir) — requires the pos-access ability
         Route::prefix('pos')->middleware('abilities:pos-access')->group(function () {

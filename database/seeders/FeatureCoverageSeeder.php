@@ -157,12 +157,12 @@ class FeatureCoverageSeeder extends Seeder
     {
         $settings = [
             'monthly_sales_target' => ['value' => '15000000', 'description' => 'Target penjualan bulanan'],
-            'store_name' => ['value' => 'Cafeatrya', 'description' => 'Nama toko'],
+            'store_name' => ['value' => 'Grosir Snack Nusantara', 'description' => 'Nama toko'],
             'store_logo' => ['value' => null, 'description' => 'Logo toko'],
             'store_address' => ['value' => 'Jl. Raya Tajurhalang No. 21, Tajurhalang, Kabupaten Bogor', 'description' => 'Alamat lengkap toko'],
             'store_phone' => ['value' => '0251-8765432', 'description' => 'Nomor telepon toko'],
-            'store_email' => ['value' => 'hello@cafeatrya.id', 'description' => 'Email toko'],
-            'store_website' => ['value' => 'https://cafeatrya.id', 'description' => 'Website atau sosial media'],
+            'store_email' => ['value' => 'hello@grosirsnacknusantara.id', 'description' => 'Email toko'],
+            'store_website' => ['value' => 'https://grosirsnacknusantara.id', 'description' => 'Website atau sosial media'],
             'store_city' => ['value' => 'Kabupaten Bogor', 'description' => 'Kota/Kabupaten toko'],
             'store_npwp' => ['value' => '09.345.678.9-404.000', 'description' => 'NPWP toko'],
             'store_nib' => ['value' => '1234567890123', 'description' => 'NIB toko'],
@@ -202,21 +202,21 @@ class FeatureCoverageSeeder extends Seeder
             [
                 'bank_name' => 'BCA',
                 'account_number' => '0149988776',
-                'account_name' => 'PT Cafeatrya Bogor',
+                'account_name' => 'PT Grosir Snack Nusantara',
                 'is_active' => true,
                 'sort_order' => 0,
             ],
             [
                 'bank_name' => 'Mandiri',
                 'account_number' => '1370012345678',
-                'account_name' => 'PT Cafeatrya Bogor',
+                'account_name' => 'PT Grosir Snack Nusantara',
                 'is_active' => true,
                 'sort_order' => 1,
             ],
             [
                 'bank_name' => 'BRI',
                 'account_number' => '002401998877503',
-                'account_name' => 'PT Cafeatrya Bogor',
+                'account_name' => 'PT Grosir Snack Nusantara',
                 'is_active' => false,
                 'sort_order' => 2,
             ],
@@ -275,7 +275,7 @@ class FeatureCoverageSeeder extends Seeder
 
         $draftOrder = $purchaseOrderService->createOrder(
             [
-                'supplier_id' => $suppliers->get('PT Kemasan Andalan')?->id,
+                'supplier_id' => $suppliers->get('PT Snack Nusantara Distribusi')?->id,
                 'warehouse_id' => $warehouseId,
                 'notes' => 'Draft PO kemasan cup dan paper bag untuk minggu depan.',
             ],
@@ -301,9 +301,9 @@ class FeatureCoverageSeeder extends Seeder
 
         $cancelledOrder = $purchaseOrderService->createOrder(
             [
-                'supplier_id' => $suppliers->get('Bogor Bakery Supply')?->id,
+                'supplier_id' => $suppliers->get('Bogor Snack Supply')?->id,
                 'warehouse_id' => $warehouseId,
-                'notes' => 'PO pastry dibatalkan karena supplier tutup sementara.',
+                'notes' => 'PO biskuit dibatalkan karena supplier tutup sementara.',
             ],
             [
                 [
@@ -330,9 +330,9 @@ class FeatureCoverageSeeder extends Seeder
 
         $partialOrder = $purchaseOrderService->createOrder(
             [
-                'supplier_id' => $suppliers->get('PT Kopi Nusantara')?->id,
+                'supplier_id' => $suppliers->get('UD Sembako Puncak')?->id,
                 'warehouse_id' => $warehouseId,
-                'notes' => 'PO biji kopi untuk restock roasted beans mingguan.',
+                'notes' => 'PO snack gurih untuk restock mingguan gudang pusat.',
             ],
             [
                 [
@@ -362,7 +362,7 @@ class FeatureCoverageSeeder extends Seeder
                 [
                     'purchase_order_item_id' => $partialOrder->items[0]->id,
                     'qty_received' => 10,
-                    'notes' => 'Sebagian arabika Gayo diterima lebih awal.',
+                    'notes' => 'Sebagian snack gurih diterima lebih awal.',
                 ],
                 [
                     'purchase_order_item_id' => $partialOrder->items[1]->id,
@@ -370,7 +370,7 @@ class FeatureCoverageSeeder extends Seeder
                     'notes' => 'Sebagian robusta diterima sesuai surat jalan pertama.',
                 ],
             ],
-            'Penerimaan pertama untuk PO restock biji kopi mingguan.',
+            'Penerimaan pertama untuk PO restock snack mingguan.',
             $cashier->id,
         );
 
@@ -387,9 +387,9 @@ class FeatureCoverageSeeder extends Seeder
 
         $completedOrder = $purchaseOrderService->createOrder(
             [
-                'supplier_id' => $suppliers->get('CV Susu Segar Puncak')?->id,
+                'supplier_id' => $suppliers->get('PT Snack Nusantara Distribusi')?->id,
                 'warehouse_id' => $warehouseId,
-                'notes' => 'PO lengkap susu, oat milk, dan gula aren untuk bar.',
+                'notes' => 'PO lengkap minuman kemasan, biskuit, dan wafer untuk gudang.',
             ],
             [
                 [
@@ -459,7 +459,7 @@ class FeatureCoverageSeeder extends Seeder
                 'amount' => 1000000,
                 'method' => 'bank_transfer',
                 'user_id' => $admin->id,
-                'note' => 'Pembayaran termin pertama susu dan oat milk.',
+                'note' => 'Pembayaran termin pertama minuman dan biskuit.',
                 'created_at' => now()->subHours(12),
                 'updated_at' => now()->subHours(12),
             ]);
@@ -497,7 +497,7 @@ class FeatureCoverageSeeder extends Seeder
                 'supplier_id' => $completedOrder->supplier_id,
                 'goods_receiving_id' => $completedReceiving->id,
                 'payable_id' => $completedPayable?->id,
-                'notes' => 'Retur barang rusak dari batch susu dan oat milk.',
+                'notes' => 'Retur barang rusak dari batch minuman dan biskuit.',
             ],
             [
                 [
@@ -567,13 +567,13 @@ class FeatureCoverageSeeder extends Seeder
                 'product' => $products->get('BBK-0003'),
                 'physical_stock' => null,
                 'adjustment' => -2,
-                'reason' => 'Dua liter susu bocor saat bongkar muat.',
+                'reason' => 'Dua dus minuman bocor saat bongkar muat.',
             ],
             [
                 'product' => $products->get('BBK-0001'),
                 'physical_stock' => null,
                 'adjustment' => 1,
-                'reason' => 'Temuan biji kopi terselip di rak roasting.',
+                'reason' => 'Temuan snack terselip di rak gudang kering.',
             ],
             [
                 'product' => $products->get('BBK-0009'),

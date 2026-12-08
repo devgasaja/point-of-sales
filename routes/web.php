@@ -40,6 +40,7 @@ use App\Http\Controllers\Apps\StockMutationController;
 use App\Http\Controllers\Apps\StockOpnameController;
 use App\Http\Controllers\Apps\StockTransferController;
 use App\Http\Controllers\Apps\SupplierController;
+use App\Http\Controllers\Apps\SalesmanController;
 use App\Http\Controllers\Apps\SupplierReturnController;
 use App\Http\Controllers\Apps\System\DashboardController;
 use App\Http\Controllers\Apps\System\LanguageController;
@@ -330,6 +331,20 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth']], function () {
     Route::get('/suppliers/{supplier}/edit', [SupplierController::class, 'edit'])->middleware('permission:suppliers-access')->name('suppliers.edit');
     Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])->middleware('permission:suppliers-access')->name('suppliers.update');
     Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])->middleware('permission:suppliers-access')->name('suppliers.destroy');
+
+    // salesmen, komisi & target
+    Route::get('/salesmen', [SalesmanController::class, 'index'])->middleware('permission:salesmen-access')->name('salesmen.index');
+    Route::get('/salesmen/create', [SalesmanController::class, 'create'])->middleware('permission:salesmen-create')->name('salesmen.create');
+    Route::post('/salesmen', [SalesmanController::class, 'store'])->middleware('permission:salesmen-create')->name('salesmen.store');
+    Route::get('/salesmen/commissions', [SalesmanController::class, 'commissions'])->middleware('permission:salesman-commissions-access')->name('salesmen.commissions');
+    Route::post('/salesmen/commissions/approve', [SalesmanController::class, 'approveCommissions'])->middleware('permission:salesman-commissions-approve')->name('salesmen.commissions.approve');
+    Route::post('/salesmen/commissions/pay', [SalesmanController::class, 'payCommissions'])->middleware('permission:salesman-commissions-pay')->name('salesmen.commissions.pay');
+    Route::get('/salesmen/report', [SalesmanController::class, 'report'])->middleware('permission:salesman-commissions-access')->name('salesmen.report');
+    Route::get('/salesmen/{salesman}/edit', [SalesmanController::class, 'edit'])->middleware('permission:salesmen-edit')->name('salesmen.edit');
+    Route::put('/salesmen/{salesman}', [SalesmanController::class, 'update'])->middleware('permission:salesmen-edit')->name('salesmen.update');
+    Route::delete('/salesmen/{salesman}', [SalesmanController::class, 'destroy'])->middleware('permission:salesmen-delete')->name('salesmen.destroy');
+    Route::post('/salesmen/{salesman}/targets', [SalesmanController::class, 'storeTarget'])->middleware('permission:salesman-targets-manage')->name('salesmen.targets.store');
+    Route::delete('/salesmen/{salesman}/targets/{target}', [SalesmanController::class, 'destroyTarget'])->middleware('permission:salesman-targets-manage')->name('salesmen.targets.destroy');
     Route::get('/payables', [PayableController::class, 'index'])->middleware('permission:payables-access')->name('payables.index');
     Route::post('/payables', [PayableController::class, 'store'])->middleware('permission:payables-access')->name('payables.store');
     Route::get('/payables/supplier-statement', [PayableController::class, 'supplierStatement'])->middleware('permission:payables-access')->name('payables.supplier-statement');

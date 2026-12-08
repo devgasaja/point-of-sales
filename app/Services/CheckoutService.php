@@ -28,6 +28,7 @@ class CheckoutService
         private readonly TransactionTenderService $tenderService,
         private readonly StockMutationService $stockMutationService,
         private readonly KitchenTicketService $kitchenTicketService,
+        private readonly SalesmanCommissionService $salesmanCommissionService,
     ) {}
 
     public function execute(CheckoutContext $ctx): CheckoutResult
@@ -95,6 +96,7 @@ class CheckoutService
                 'cashier_shift_id' => $activeShift->id,
                 'warehouse_id' => $activeShift->warehouse_id,
                 'customer_id' => $ctx->customer?->id,
+                'salesman_id' => $ctx->salesmanId,
                 'invoice' => InvoiceNumber::generate(),
                 'cash' => $ctx->useTenders ? $tenderCash : $ctx->cashAmount,
                 'change' => $ctx->useTenders ? $tenderChange : max(0, $ctx->cashAmount - $grandTotal),
@@ -147,6 +149,10 @@ class CheckoutService
                     'status' => 'unpaid',
                 ]);
             }
+
+            // Komisi salesman dicatat di dalam transaksi DB yang sama: bila checkout
+            // gagal, komisi ikut dibatalkan sehingga tidak ada komisi tanpa penjualan.
+            $this->salesmanCommissionService->recordForTransaction($transaction);
 
             $needsDiscountApproval = $appliedManualDiscount > 0 && $transaction->needsDiscountApproval();
 

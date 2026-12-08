@@ -46,6 +46,7 @@ export default function usePosCheckout({
     const [selectedBankAccount, setSelectedBankAccount] = useState(null);
     const [splitMode, setSplitMode] = useState(false);
     const [splitTenders, setSplitTenders] = useState([{ ...emptyTender }, { ...emptyTender }]);
+    const [selectedSalesman, setSelectedSalesman] = useState(null);
 
     useEffect(() => {
         setPaymentMethod(defaultPaymentGateway ?? "cash");
@@ -201,6 +202,7 @@ export default function usePosCheckout({
             const payload = {
                 client_uuid: crypto.randomUUID(),
                 customer_id: selectedCustomer?.id ?? null,
+                salesman_id: selectedSalesman?.id ?? null,
                 discount,
                 redeem_points: Number(redeemPointsInput || 0),
                 customer_voucher_id: selectedVoucherId || null,
@@ -239,6 +241,7 @@ export default function usePosCheckout({
             route("transactions.store"),
             {
                 customer_id: selectedCustomer?.id ?? null,
+                salesman_id: selectedSalesman?.id ?? null,
                 discount,
                 redeem_points: Number(redeemPointsInput || 0),
                 customer_voucher_id: selectedVoucherId || null,
@@ -282,6 +285,7 @@ export default function usePosCheckout({
                     setCashInput("");
                     setShippingInput("");
                     setSelectedCustomer(null);
+                    setSelectedSalesman(null);
                     setSelectedBankAccount(null);
                     resetSplitTenders();
                     setSelectedVoucherId("");
@@ -398,6 +402,8 @@ export default function usePosCheckout({
         setSplitMode,
         splitTenders,
         setSplitTenders,
+        selectedSalesman,
+        setSelectedSalesman,
         updateSplitTender,
         resetSplitTenders,
         toggleSplit,

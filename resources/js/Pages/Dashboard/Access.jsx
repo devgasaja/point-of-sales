@@ -9,6 +9,8 @@ import {
     IconCurrencyDollar,
     IconBuildingWarehouse,
     IconChartArrowsVertical,
+    IconUserStar,
+    IconReceipt2,
 } from '@tabler/icons-react';
 import hasAnyPermission from '@/Utils/Permission';
 
@@ -47,6 +49,20 @@ const cards = [
         icon: <IconBuildingWarehouse size={22} />,
         route: 'suppliers.index',
         perms: ['suppliers-access'],
+    },
+    {
+        title: 'Salesman',
+        desc: 'Kelola salesman & komisi',
+        icon: <IconUserStar size={22} />,
+        route: 'salesmen.index',
+        perms: ['salesmen-access'],
+    },
+    {
+        title: 'Komisi Salesman',
+        desc: 'Setujui & bayar komisi',
+        icon: <IconReceipt2 size={22} />,
+        route: 'salesmen.commissions',
+        perms: ['salesman-commissions-access'],
     },
     {
         title: 'Laporan',

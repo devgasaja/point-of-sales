@@ -47,7 +47,7 @@ class UserSeeder extends Seeder
         $manager = User::updateOrCreate(
             ['email' => 'manager@gmail.com'],
             [
-                'name' => 'Manager Bogor',
+                'name' => 'Manager Grosir Bogor',
                 'password' => Hash::make('password'),
             ]
         );
@@ -71,9 +71,9 @@ class UserSeeder extends Seeder
         $transactionsPermission = Permission::where('name', 'transactions-access')->first();
 
         $staff = [
-            ['email' => 'cashier@gmail.com', 'name' => 'Kasir Tajurhalang', 'outlet' => 'TJH'],
-            ['email' => 'barista@gmail.com', 'name' => 'Barista Cibinong', 'outlet' => 'CBN'],
-            ['email' => 'barista2@gmail.com', 'name' => 'Barista Bogor Tengah', 'outlet' => 'BGT'],
+            ['email' => 'cashier@gmail.com', 'name' => 'Kasir Grosir Tajurhalang', 'outlet' => 'TJH'],
+            ['email' => 'barista@gmail.com', 'name' => 'Kasir Grosir Cibinong', 'outlet' => 'CBN'],
+            ['email' => 'barista2@gmail.com', 'name' => 'Kasir Grosir Bogor Tengah', 'outlet' => 'BGT'],
         ];
 
         foreach ($staff as $row) {

@@ -7,6 +7,7 @@ use App\Models\BankAccount;
 use App\Models\Cart;
 use App\Models\Category;
 use App\Models\Customer;
+use App\Models\Salesman;
 use App\Models\DineSession;
 use App\Models\DiningTable;
 use App\Models\Outlet;
@@ -70,6 +71,12 @@ class TransactionIndexQuery
             ->values();
 
         $customers = Customer::latest()->get();
+
+        $salesmen = Salesman::query()
+            ->active()
+            ->forOutlet($outlet?->id)
+            ->orderBy('name')
+            ->get(['id', 'code', 'name', 'commission_percent']);
 
         $products = Product::with(['category:id,name', 'units', 'modifierGroups.modifiers', 'modifierOverrides'])
             ->select('id', 'barcode', 'title', 'description', 'image', 'buy_price', 'sell_price', 'stock', 'category_id', 'is_composite', 'track_stock')
@@ -159,6 +166,7 @@ class TransactionIndexQuery
             'carts_total' => $carts_total,
             'heldCarts' => $heldCarts,
             'customers' => $customers,
+            'salesmen' => $salesmen,
             'products' => $products,
             'categories' => $categories,
             'initialPricingPreview' => $initialPricingPreview,

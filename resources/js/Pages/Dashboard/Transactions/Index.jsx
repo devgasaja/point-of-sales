@@ -6,6 +6,7 @@ import POSLayout from "@/Layouts/POSLayout";
 import ProductGrid from "@/Components/POS/ProductGrid";
 import ModifierModal from "@/Components/POS/ModifierModal";
 import CustomerSelect from "@/Components/POS/CustomerSelect";
+import SalesmanSelect from "@/Components/POS/SalesmanSelect";
 import NumpadModal from "@/Components/POS/NumpadModal";
 import TableSelector from "@/Components/POS/TableSelector";
 import HeldTransactions from "@/Components/POS/HeldTransactions";
@@ -28,6 +29,7 @@ export default function Index({
     carts_total = 0,
     heldCarts = [],
     customers = [],
+    salesmen = [],
     products = [],
     categories = [],
     initialPricingPreview = { items: [], summary: {} },
@@ -220,6 +222,15 @@ export default function Index({
                             error={errors?.customer_id}
                             label="Pelanggan"
                             tierOptions={loyaltyTierOptions}
+                        />
+                    </div>
+
+                    <div className="min-w-0 flex-shrink-0 border-b border-slate-200 p-3 dark:border-slate-800">
+                        <SalesmanSelect
+                            salesmen={salesmen}
+                            selected={checkout.selectedSalesman}
+                            onSelect={checkout.setSelectedSalesman}
+                            error={errors?.salesman_id}
                         />
                     </div>
 

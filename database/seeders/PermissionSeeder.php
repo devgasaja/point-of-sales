@@ -87,6 +87,16 @@ class PermissionSeeder extends Seeder
         $create('payables-pay');
         $create('suppliers-access');
 
+        // permission salesmen
+        $create('salesmen-access');
+        $create('salesmen-create');
+        $create('salesmen-edit');
+        $create('salesmen-delete');
+        $create('salesman-commissions-access');
+        $create('salesman-commissions-approve');
+        $create('salesman-commissions-pay');
+        $create('salesman-targets-manage');
+
         // permission reports
         $create('reports-access');
         $create('profits-access');
