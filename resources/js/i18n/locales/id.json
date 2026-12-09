@@ -79,7 +79,8 @@
       "cash": "Tunai",
       "noteOptional": "Catatan (opsional)",
       "transfer": "Transfer",
-      "general": "Umum"
+      "general": "Umum",
+      "supplier": "Supplier"
     },
     "messages": {
       "confirmDelete": "Yakin ingin menghapus data ini?",
@@ -742,7 +743,20 @@
   "payables": {
     "title": "Hutang Supplier",
     "supplierStatement": "Statement Supplier",
-    "recordPayment": "Catat Pembayaran"
+    "recordPayment": "Catat Pembayaran",
+    "description": "Catat dan lacak pembayaran hutang ke supplier.",
+    "createTitle": "Catat Hutang Baru",
+    "listTitle": "Daftar Hutang",
+    "document": "Dokumen",
+    "documentNumber": "Nomor Dokumen",
+    "notePlaceholder": "Catatan tambahan (opsional)",
+    "searchPlaceholder": "Cari nomor dokumen",
+    "allSuppliers": "Semua Supplier",
+    "allStatuses": "Semua Status",
+    "apply": "Terapkan",
+    "empty": "Belum ada data hutang.",
+    "dueShort": "Jatuh tempo: {{date}}",
+    "remainingShort": "Sisa {{amount}}"
   },
   "pricingRules": {
     "title": "Aturan Harga",

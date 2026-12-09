@@ -14,10 +14,12 @@ import Textarea from '@/Components/UI/Textarea';
 import PageHeader from '@/Components/UI/PageHeader';
 import Table from '@/Components/UI/Table';
 import Badge from '@/Components/UI/Badge';
+import { useTranslation } from 'react-i18next';
 import { formatCurrency, formatDate } from '@/Utils/format';
 import { payableStatus, statusMeta } from '@/Utils/status';
 
 export default function PayablesIndex({ payables, filters = {}, suppliers = [] }) {
+    const { t } = useTranslation();
     const { flash } = usePage().props;
     const [search, setSearch] = useState(filters.invoice || '');
     const [status, setStatus] = useState(filters.status || '');
@@ -55,15 +57,15 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
 
     return (
         <>
-            <Head title="Hutang Supplier" />
+            <Head title={t('payables.title')} />
             <PageHeader
-                title="Hutang Supplier"
-                description="Catat dan lacak pembayaran hutang ke supplier."
+                title={t('payables.title')}
+                description={t('payables.description')}
             />
 
             {/* Create form */}
             <Card
-                title="Catat Hutang Baru"
+                title={t('payables.createTitle')}
                 icon={<IconPlus size={18} />}
                 bodyClassName="!p-0"
                 className="mb-4"
@@ -72,12 +74,12 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                     onSubmit={submitCreate}
                     className="grid grid-cols-1 items-end gap-3 px-4 py-4 md:grid-cols-4"
                 >
-                    <Field label="Supplier">
+                    <Field label={t('common.labels.supplier')}>
                         <Select
                             value={data.supplier_id}
                             onChange={(e) => setData('supplier_id', e.target.value)}
                         >
-                            <option value="">Umum</option>
+                            <option value="">{t('common.labels.general')}</option>
                             {suppliers.map((s) => (
                                 <option key={s.id} value={s.id}>
                                     {s.name}
@@ -85,14 +87,14 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                             ))}
                         </Select>
                     </Field>
-                    <Field label="Nomor Dokumen">
+                    <Field label={t('payables.documentNumber')}>
                         <Input
                             value={data.document_number}
                             onChange={(e) => setData('document_number', e.target.value)}
-                            placeholder="Opsional"
+                            placeholder={t('common.labels.optional')}
                         />
                     </Field>
-                    <Field label="Total" required error={errors.total}>
+                    <Field label={t('common.labels.total')} required error={errors.total}>
                         <Input
                             type="number"
                             min="1"
@@ -101,7 +103,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                             required
                         />
                     </Field>
-                    <Field label="Jatuh Tempo">
+                    <Field label={t('common.labels.dueDate')}>
                         <DateInput
                             value={data.due_date}
                             onChange={(e) => setData('due_date', e.target.value)}
@@ -110,15 +112,15 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                     <div className="flex items-start">
                         <Button type="submit" loading={processing} fullWidth>
                             <IconPlus size={16} />
-                            Simpan
+                            {t('common.buttons.save')}
                         </Button>
                     </div>
-                    <Field label="Catatan" className="md:col-span-4">
+                    <Field label={t('common.labels.note')} className="md:col-span-4">
                         <Textarea
                             rows={2}
                             value={data.note}
                             onChange={(e) => setData('note', e.target.value)}
-                            placeholder="Catatan tambahan (opsional)"
+                            placeholder={t('payables.notePlaceholder')}
                         />
                     </Field>
                 </form>
@@ -130,19 +132,19 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                     onSubmit={applyFilter}
                     className="grid grid-cols-1 items-end gap-3 px-4 py-4 sm:grid-cols-2 lg:grid-cols-4"
                 >
-                    <Field label="Pencarian">
+                    <Field label={t('common.labels.search')}>
                         <SearchInput
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Cari nomor dokumen"
+                            placeholder={t('payables.searchPlaceholder')}
                         />
                     </Field>
-                    <Field label="Supplier">
+                    <Field label={t('common.labels.supplier')}>
                         <Select
                             value={supplierId}
                             onChange={(e) => setSupplierId(e.target.value)}
                         >
-                            <option value="">Semua Supplier</option>
+                            <option value="">{t('payables.allSuppliers')}</option>
                             {suppliers.map((s) => (
                                 <option key={s.id} value={s.id}>
                                     {s.name}
@@ -150,32 +152,32 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                             ))}
                         </Select>
                     </Field>
-                    <Field label="Status">
+                    <Field label={t('common.labels.status')}>
                         <Select value={status} onChange={(e) => setStatus(e.target.value)}>
-                            <option value="">Semua Status</option>
-                            <option value="unpaid">Belum Lunas</option>
-                            <option value="partial">Parsial</option>
-                            <option value="paid">Lunas</option>
-                            <option value="overdue">Jatuh Tempo</option>
+                            <option value="">{t('payables.allStatuses')}</option>
+                            <option value="unpaid">{t('common.labels.unpaid')}</option>
+                            <option value="partial">{t('common.labels.partial')}</option>
+                            <option value="paid">{t('common.labels.paid')}</option>
+                            <option value="overdue">{t('common.labels.overdue')}</option>
                         </Select>
                     </Field>
                     <Button type="submit" fullWidth>
-                        Terapkan
+                        {t('payables.apply')}
                     </Button>
                 </form>
             </Card>
 
             <div className="hidden sm:block">
-                <Table.Card title="Daftar Hutang">
+                <Table.Card title={t('payables.listTitle')}>
                     <Table>
                         <Table.Thead>
                             <Table.Tr>
-                                <Table.Th>Dokumen</Table.Th>
-                                <Table.Th>Supplier</Table.Th>
-                                <Table.Th align="right">Total</Table.Th>
-                                <Table.Th align="right">Sisa</Table.Th>
-                                <Table.Th align="right">Jatuh Tempo</Table.Th>
-                                <Table.Th align="center">Status</Table.Th>
+                                <Table.Th>{t('payables.document')}</Table.Th>
+                                <Table.Th>{t('common.labels.supplier')}</Table.Th>
+                                <Table.Th align="right">{t('common.labels.total')}</Table.Th>
+                                <Table.Th align="right">{t('common.labels.remaining')}</Table.Th>
+                                <Table.Th align="right">{t('common.labels.dueDate')}</Table.Th>
+                                <Table.Th align="center">{t('common.labels.status')}</Table.Th>
                             </Table.Tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -214,7 +216,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                                     </Table.Tr>
                                 ))
                             ) : (
-                                <Table.Empty colSpan={6} message="Belum ada data hutang.">
+                                <Table.Empty colSpan={6} message={t('payables.empty')}>
                                     <IconAlertCircle
                                         size={32}
                                         className="mx-auto text-slate-400"
@@ -238,13 +240,13 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                             <div className="flex items-start justify-between">
                                 <div className="space-y-1">
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Dokumen
+                                        {t('payables.document')}
                                     </p>
                                     <p className="text-base font-semibold text-slate-900 dark:text-white">
                                         {item.document_number || '-'}
                                     </p>
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Jatuh tempo: {formatDate(item.due_date)}
+                                        {t('payables.dueShort', { date: formatDate(item.due_date) })}
                                     </p>
                                 </div>
                                 <div className="space-y-2 text-right">
@@ -255,20 +257,20 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                                         {formatCurrency(item.total)}
                                     </p>
                                     <p className="text-xs text-primary-600 dark:text-primary-400">
-                                        Sisa {formatCurrency(item.remaining)}
+                                        {t('payables.remainingShort', { amount: formatCurrency(item.remaining) })}
                                     </p>
                                 </div>
                             </div>
                             <div className="grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300">
                                 <div>
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Supplier
+                                        {t('common.labels.supplier')}
                                     </p>
                                     <p className="font-medium">{item.supplier?.name || '-'}</p>
                                 </div>
                                 <div className="text-center">
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Status
+                                        {t('common.labels.status')}
                                     </p>
                                     <p className="font-medium capitalize">{item.status}</p>
                                 </div>
@@ -278,7 +280,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                 ) : (
                     <Card className="text-center text-slate-500 dark:text-slate-400">
                         <IconAlertCircle size={28} className="mx-auto mb-2 text-slate-400" />
-                        Belum ada data hutang.
+                        {t('payables.empty')}
                     </Card>
                 )}
             </div>
