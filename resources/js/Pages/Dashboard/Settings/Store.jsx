@@ -1,4 +1,4 @@
-﻿import DashboardLayout from '@/Layouts/DashboardLayout';
+import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, useForm, router } from '@inertiajs/react';
 import { useState } from 'react';
 import Card from '@/Components/UI/Card';
@@ -77,7 +77,6 @@ export default function Store({ settings = {}, brand = null, fontOptions = {}, p
         show_demo_accounts: Number(settings.show_demo_accounts ?? 0),
 
         // Regional
-        locale: settings.locale || 'id',
         timezone: settings.timezone || 'Asia/Jakarta',
 
         // Legal & support

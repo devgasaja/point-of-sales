@@ -81,18 +81,31 @@
   --color-danger-800: 159 18 57;
   --color-danger-900: 136 19 55;
 
-  /* Neutral - Slate */
-  --color-slate-50: 248 250 252;
-  --color-slate-100: 241 245 249;
-  --color-slate-200: 226 232 240;
-  --color-slate-300: 203 213 225;
-  --color-slate-400: 148 163 184;
-  --color-slate-500: 100 116 139;
-  --color-slate-600: 71 85 105;
-  --color-slate-700: 51 65 85;
-  --color-slate-800: 30 41 59;
-  --color-slate-900: 15 23 42;
-  --color-slate-950: 2 6 23;
+  /*
+   * Netral (slate) SENGAJA tidak dideklarasikan di sini.
+   *
+   * `--color-slate-*` adalah nama milik Tailwind sendiri, dan v4 menyimpan
+   * token theme-nya di `@layer theme`. Aturan `:root` pada file ini ikut
+   * ter-emit ke `@layer utilities`, yang menang atas `@layer theme`, sehingga
+   * triplet mentah (`226 232 240`) menimpa nilai warna Tailwind
+   * (`oklch(...)`). Dua akibatnya, keduanya terbukti di browser:
+   *
+   *   - `bg-slate-200`     -> `background-color: 226 232 240` (bukan warna,
+   *                           tidak valid) -> latar jadi transparan.
+   *   - `border-slate-200` -> warnanya jatuh ke `--color-slate-900` ->
+   *                           garis nyaris hitam.
+   *
+   * Itulah sebabnya UI tampak "semua bergaris" setelah migrasi v4: panel abu
+   * kehilangan latarnya dan semua garis batas menggelap.
+   *
+   * Biarkan Tailwind yang menyediakan palet slate. Jangan menambahkan
+   * `--color-slate-*` kembali ke blok ini, kecuali benar-benar ingin
+   * meng-override Tailwind — dan kalau begitu tulis sebagai warna utuh,
+   * bukan triplet. Aturan yang sama berlaku untuk nama palet bawaan lain:
+   * slate, gray, zinc, neutral, stone, red, orange, amber, yellow, lime,
+   * green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia,
+   * pink, rose, white, black.
+   */
 
   /* === Typography === */
   --font-family-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;

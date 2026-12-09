@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, useForm, usePage, Link } from '@inertiajs/react';
 import Card from '@/Components/UI/Card';

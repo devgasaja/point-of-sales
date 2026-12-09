@@ -1,4 +1,4 @@
-﻿import { formatCurrency, formatDate, formatTime } from "@/Utils/format";
+import { formatCurrency, formatDate, formatTime } from "@/Utils/format";
 import { useBrand } from "@/Context/BrandContext";
 
 /**

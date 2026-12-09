@@ -64,10 +64,6 @@ class BackupDatabaseCommand extends Command
      * Prefer the native client (consistent snapshot, handles WAL) and fall back
      * to a PHP-level dump so the command still works on shared hosting.
      */
-    /**
-     * Prefer the native client (consistent snapshot, handles WAL) and fall back
-     * to a PHP-level dump so the command still works on shared hosting.
-     */
     private function dumpTo(string $path): void
     {
         $driver = DB::connection()->getDriverName();

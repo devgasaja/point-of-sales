@@ -1,4 +1,4 @@
-﻿import Card from '@/Components/UI/Card';
+import Card from '@/Components/UI/Card';
 import Button from '@/Components/UI/Button';
 import { IconChartInfographic } from '@tabler/icons-react';
 

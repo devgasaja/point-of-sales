@@ -35,3 +35,6 @@ bun.lock
 whatsapp-service/bun.lock
 /storage/pail
 /storage/app/backups
+
+# Scratch tooling for the i18n migration; not part of the app.
+/.tmp-i18n/

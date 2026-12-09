@@ -1,10 +1,165 @@
-/* Import design tokens first */
+/*
+ * Tailwind, then the design tokens.
+ *
+ * `design-tokens.css` seeds the fallback channel triplets
+ * (`--color-primary-500: 99 102 241`), which the runtime brand block in
+ * `app.blade.php` overrides. It is imported after `tailwindcss` to keep the
+ * same source order as the old v3 setup, where it came first.
+ */
+@import 'tailwindcss';
 @import './design-tokens.css';
 
-/* Tailwind directives */
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+/*
+ * v4 ignores `tailwind.config.js` for theme values, so every custom token the
+ * old config defined lives here instead. `darkMode: 'class'` maps to the
+ * `custom-variant` below; `@tailwindcss/forms` is now loaded as a plugin.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@plugin "@tailwindcss/forms";
+
+/* ---------------------------------------------------------------------------
+ * Theme tokens (ported 1:1 from the old tailwind.config.js)
+ * ------------------------------------------------------------------------ */
+
+/*
+ * The white-label brand ramp is injected at runtime as
+ * `--color-primary-500: 99 102 241` (space-separated RGB channels), because
+ * BrandService::cssVariables() writes channel triplets and design-tokens.css
+ * seeds the same format. v4 expects a *complete* colour value in a theme
+ * variable, so each one is wrapped in `rgb()` here.
+ *
+ * `inline` is required: without it Tailwind copies these declarations into
+ * `@layer theme { :root, :host { … } }`, where `--color-primary-600:
+ * rgb(var(--color-primary-600))` becomes self-referential and every brand
+ * utility resolves to nothing. With `inline`, the value is substituted into
+ * each utility as `background-color: rgb(var(--color-primary-600))`, so the
+ * runtime brand variables resolve at use time and opacity modifiers
+ * (`bg-primary-600/50`) keep working.
+ */
+@theme inline {
+    --color-primary-50: rgb(var(--color-primary-50));
+    --color-primary-100: rgb(var(--color-primary-100));
+    --color-primary-200: rgb(var(--color-primary-200));
+    --color-primary-300: rgb(var(--color-primary-300));
+    --color-primary-400: rgb(var(--color-primary-400));
+    --color-primary-500: rgb(var(--color-primary-500));
+    --color-primary-600: rgb(var(--color-primary-600));
+    --color-primary-700: rgb(var(--color-primary-700));
+    --color-primary-800: rgb(var(--color-primary-800));
+    --color-primary-900: rgb(var(--color-primary-900));
+    --color-primary-950: rgb(var(--color-primary-950));
+    --color-primary: rgb(var(--color-primary-500));
+    --color-primary-foreground: rgb(var(--color-on-primary));
+
+    --color-accent-50: rgb(var(--color-accent-50));
+    --color-accent-100: rgb(var(--color-accent-100));
+    --color-accent-200: rgb(var(--color-accent-200));
+    --color-accent-300: rgb(var(--color-accent-300));
+    --color-accent-400: rgb(var(--color-accent-400));
+    --color-accent-500: rgb(var(--color-accent-500));
+    --color-accent-600: rgb(var(--color-accent-600));
+    --color-accent-700: rgb(var(--color-accent-700));
+    --color-accent-800: rgb(var(--color-accent-800));
+    --color-accent-900: rgb(var(--color-accent-900));
+    --color-accent-950: rgb(var(--color-accent-950));
+    --color-accent: rgb(var(--color-accent-500));
+}
+
+/* Status colours, spacing, radii, shadows, animations */
+@theme inline {
+    /* Same `inline` reasoning as the brand ramp: design-tokens.css defines
+     * these names as channel triplets in `:root`, so storing a hex value here
+     * would leave the triplet winning and `rgb(var(--x))` useless. Inlined,
+     * the utility emits the original channel triplets again. */
+    --color-success-50: rgb(var(--color-success-50));
+    --color-success-100: rgb(var(--color-success-100));
+    --color-success-200: rgb(var(--color-success-200));
+    --color-success-300: rgb(var(--color-success-300));
+    --color-success-400: rgb(var(--color-success-400));
+    --color-success-500: rgb(var(--color-success-500));
+    --color-success-600: rgb(var(--color-success-600));
+    --color-success-700: rgb(var(--color-success-700));
+    --color-success-800: rgb(var(--color-success-800));
+    --color-success-900: rgb(var(--color-success-900));
+    --color-success-950: rgb(var(--color-success-950));
+
+    --color-warning-50: rgb(var(--color-warning-50));
+    --color-warning-100: rgb(var(--color-warning-100));
+    --color-warning-200: rgb(var(--color-warning-200));
+    --color-warning-300: rgb(var(--color-warning-300));
+    --color-warning-400: rgb(var(--color-warning-400));
+    --color-warning-500: rgb(var(--color-warning-500));
+    --color-warning-600: rgb(var(--color-warning-600));
+    --color-warning-700: rgb(var(--color-warning-700));
+    --color-warning-800: rgb(var(--color-warning-800));
+    --color-warning-900: rgb(var(--color-warning-900));
+    --color-warning-950: rgb(var(--color-warning-950));
+
+    --color-danger-50: rgb(var(--color-danger-50));
+    --color-danger-100: rgb(var(--color-danger-100));
+    --color-danger-200: rgb(var(--color-danger-200));
+    --color-danger-300: rgb(var(--color-danger-300));
+    --color-danger-400: rgb(var(--color-danger-400));
+    --color-danger-500: rgb(var(--color-danger-500));
+    --color-danger-600: rgb(var(--color-danger-600));
+    --color-danger-700: rgb(var(--color-danger-700));
+    --color-danger-800: rgb(var(--color-danger-800));
+    --color-danger-900: rgb(var(--color-danger-900));
+    --color-danger-950: rgb(var(--color-danger-950));
+
+    --spacing-18: 4.5rem;
+    --spacing-88: 22rem;
+    --spacing-100: 25rem;
+    --spacing-112: 28rem;
+    --spacing-128: 32rem;
+
+    /* 44px minimum touch target for POS screens */
+    --min-height-touch: 2.75rem;
+    --min-height-touch-lg: 3rem;
+    --min-width-touch: 2.75rem;
+    --min-width-touch-lg: 3rem;
+
+    --radius-4xl: 2rem;
+
+    --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+    --shadow-glow-lg: 0 0 40px rgba(99, 102, 241, 0.4);
+    --shadow-inner-lg: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+
+    /*
+     * Only `animate-slide-up` is used from this list; the others
+     * (`slide-in`, `pulse-subtle`, `count`) are hand-written in
+     * design-tokens.css and must not be redeclared here — v4 would emit a
+     * second, conflicting `.animate-*` rule whose winner depends on source
+     * order.
+     */
+    --animate-slide-up: slideUp 0.3s ease-out;
+
+    --blur-xs: 2px;
+
+    --font-sans:
+        'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono:
+        'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        'Liberation Mono', 'Courier New', monospace;
+}
+
+/* One-off duration that v4 does not expose as a theme token. */
+@utility duration-250 {
+    transition-duration: 250ms;
+}
+
+@keyframes slideUp {
+    0% {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 
 /* Google Fonts - loaded via HTML head for better performance */
 
@@ -26,4 +181,3 @@ input[type='search']::-webkit-search-decoration {
     -webkit-appearance: none;
     appearance: none;
 }
-

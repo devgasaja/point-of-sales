@@ -46,7 +46,6 @@ class UpdateStoreProfileRequest extends FormRequest
             'legal_company_name' => 'nullable|string|max:255',
             'legal_terms_url' => 'nullable|string|max:255',
             'legal_privacy_url' => 'nullable|string|max:255',
-            'locale' => 'nullable|in:id,en',
             'timezone' => 'nullable|in:Asia/Jakarta,Asia/Makassar,Asia/Jayapura,UTC',
             'date_format' => 'nullable|in:d/m/Y,d-m-Y,Y-m-d,d M Y',
 

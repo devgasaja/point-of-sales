@@ -30,11 +30,29 @@ berbahaya daripada tidak ada backup sama sekali.
 Backup yang belum pernah di-restore belum terbukti bisa dipakai:
 
 ```bash
-./deploy/restore-backup.sh storage/app/backups/backup-XXXX.sql.gz --yes
+SMOKE_URL=https://staging.example.com \
+  ./deploy/restore-backup.sh storage/app/backups/backup-XXXX.sql.gz --yes
 ```
 
 Uji di staging, **bukan** di produksi. Script ini membuat safety backup
 otomatis sebelum menimpa database.
+
+`SMOKE_URL` opsional; bila kosong dipakai `config('app.url')`.
+
+**Exit code** membedakan dua jenis kegagalan:
+
+| Exit | Arti | Tindakan |
+|---|---|---|
+| `0` | Restore sukses, situs menjawab | — |
+| `1` | Restore gagal (dump rusak / `mysql` error) | Situs sudah otomatis `up`. Pulihkan dari safety backup yang dicetak di log. |
+| `2` | Restore sukses, smoke check tidak bisa menghubungi situs | Periksa nginx/php-fpm; data sudah benar. |
+
+Script selalu menjalankan `php artisan up`, termasuk saat restore gagal, agar
+situs tidak tertinggal dalam maintenance mode.
+
+> ✅ **Sudah diuji** (2026-12-09) terhadap MySQL 8.4: restore dari backup nyata
+> memulihkan baris yang dihapus, aplikasi kembali live, dan ketiga exit code
+> (0/1/2) terverifikasi. Uji ulang di staging setelah perubahan skema besar.
 
 ---
 

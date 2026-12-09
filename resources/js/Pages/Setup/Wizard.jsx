@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
-import { Head, useForm, usePage } from "@inertiajs/react";
+import { useState } from "react";
+import { Head, useForm } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 import { BrandLogo } from "@/Components/Brand/Logo";
-import Button from "@/Components/UI/Button";
 import StepShell from "./Steps/StepShell";
 import StoreStep from "./Steps/StoreStep";
 import BusinessTypeStep from "./Steps/BusinessTypeStep";
@@ -25,23 +24,8 @@ const STEPS = [
 ];
 
 export default function Wizard({ businessTypes, primaryWarehouse }) {
-    const { t, i18n } = useTranslation();
-    const { props } = usePage();
-    const currentLocale = props.locale?.current;
+    const { t } = useTranslation();
     const [step, setStep] = useState(0);
-
-    useEffect(() => {
-        if (currentLocale && currentLocale !== i18n.language) {
-            i18n.changeLanguage(currentLocale);
-        }
-    }, [i18n, currentLocale]);
-
-    const changeLanguage = (locale) => {
-        i18n.changeLanguage(locale);
-        document.cookie = `locale=${locale}; path=/; max-age=${60 * 60 * 24 * 365}`;
-        window.localStorage.setItem("i18nextLng", locale);
-    };
-
     const {
         data,
         setData,
@@ -227,25 +211,6 @@ export default function Wizard({ businessTypes, primaryWarehouse }) {
                 <div className="w-full max-w-2xl">
                     <div className="flex items-center mb-8 justify-center">
                         <BrandLogo height={56} />
-                    </div>
-
-                    <div className="flex justify-center gap-1 mb-4">
-                        {["id", "en"].map((locale) => (
-                            <Button
-                                key={locale}
-                                type="button"
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => changeLanguage(locale)}
-                                className={`rounded-full ${
-                                    i18n.language.startsWith(locale)
-                                        ? "bg-primary-100 text-primary-700 dark:bg-primary-950/50 dark:text-primary-300"
-                                        : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
-                                }`}
-                            >
-                                {locale === "id" ? "Indonesia" : "English"}
-                            </Button>
-                        ))}
                     </div>
 
                     <StepShell

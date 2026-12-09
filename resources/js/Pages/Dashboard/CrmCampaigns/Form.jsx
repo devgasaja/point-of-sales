@@ -1,4 +1,4 @@
-﻿import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import Card from '@/Components/UI/Card';
 import FormActions from '@/Components/UI/FormActions';
 import Button from '@/Components/UI/Button';

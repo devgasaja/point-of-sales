@@ -43,7 +43,6 @@ use App\Http\Controllers\Apps\StockTransferController;
 use App\Http\Controllers\Apps\SupplierController;
 use App\Http\Controllers\Apps\SupplierReturnController;
 use App\Http\Controllers\Apps\System\DashboardController;
-use App\Http\Controllers\Apps\System\LanguageController;
 use App\Http\Controllers\Apps\System\NotificationController;
 use App\Http\Controllers\Apps\System\OutletContextController;
 use App\Http\Controllers\Apps\System\ProfileController;
@@ -115,9 +114,6 @@ Route::get('/portal/transactions/{invoice}', [PublicPortalController::class, 'sh
 Route::post('/portal/receivables/{receivable}/pay', [PublicPortalController::class, 'payReceivable'])
     ->middleware('throttle:5,1')
     ->name('portal.receivable.pay');
-
-// Language switch
-Route::post('/language/switch', [LanguageController::class, 'switch'])->name('language.switch');
 
 Route::group(['prefix' => 'dashboard', 'middleware' => ['auth']], function () {
     Route::post('/outlet', [OutletContextController::class, 'switch'])->name('outlet.switch');

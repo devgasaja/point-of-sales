@@ -181,18 +181,12 @@ describe('frontend architecture', () => {
         expect(violations).toEqual([]);
     });
 
-    it('keeps translation locales key-for-key aligned', () => {
-        const flatten = (value, prefix = '') =>
-            Object.entries(value).flatMap(([key, child]) => {
-                const path = prefix ? `${prefix}.${key}` : key;
-                return child && typeof child === 'object' && !Array.isArray(child)
-                    ? flatten(child, path)
-                    : [path];
-            });
-        const id = JSON.parse(readFileSync(join(sourceRoot, 'i18n/locales/id.json'), 'utf8'));
-        const en = JSON.parse(readFileSync(join(sourceRoot, 'i18n/locales/en.json'), 'utf8'));
+    it('ships a single translation locale', () => {
+        // The app is Bahasa Indonesia only. A stray second bundle would silently
+        // reintroduce the mixed-language screens the i18n lockdown removed.
+        const bundles = readdirSync(join(sourceRoot, 'i18n/locales')).sort();
 
-        expect(flatten(id).sort()).toEqual(flatten(en).sort());
+        expect(bundles).toEqual(['id.json', 'landing-id.json']);
     });
 
     it('does not use raw tables outside the UI layer and documented exceptions', () => {

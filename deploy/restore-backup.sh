@@ -48,22 +48,54 @@ echo "==> Putting the application into maintenance mode"
 php artisan down --render="errors::503" || true
 
 echo "==> Restoring into database: $DB_NAME @ $DB_HOST"
+
+# A failed restore must never leave the site stuck in maintenance mode, so the
+# rest of the run is guarded and `php artisan up` always executes.
+restore_failed=0
+trap 'restore_failed=1' ERR
+
+set +e
 MYSQL_PWD="$DB_PASS" mysql \
     --host="$DB_HOST" \
     --user="$DB_USER" \
     --default-character-set=utf8mb4 \
     "$DB_NAME" < <(gzip -dc "$BACKUP_FILE")
+rc=$?
+set -e
 
-echo "==> Running migrations (restore may be older than the current schema)"
-php artisan migrate --force
+if [[ $rc -ne 0 ]]; then
+    echo "    ERROR: mysql exited with code $rc"
+    restore_failed=1
+fi
+
+if [[ $restore_failed -eq 0 ]]; then
+    echo "==> Running migrations (restore may be older than the current schema)"
+    php artisan migrate --force || restore_failed=1
+fi
 
 echo "==> Clearing caches"
-php artisan optimize:clear
+php artisan optimize:clear || true
 
 echo "==> Bringing the application back up"
 php artisan up
 
+if [[ $restore_failed -ne 0 ]]; then
+    echo "Restore FAILED. The site is back online but the database may be incomplete."
+    echo "Re-run with the safety backup printed above."
+    exit 1
+fi
+
 echo "==> Smoke check"
-curl --silent --show-error --location --max-time 20 -o /dev/null -w "    / -> HTTP %{http_code}\n" https://ritel.edusuma.id/
+# Configurable so this can be pointed at staging instead of production.
+SMOKE_URL="${SMOKE_URL:-$(php artisan tinker --execute="echo config('app.url');" | tr -d '\r')}"
+
+# The restore itself already succeeded; a failing smoke check is reported
+# separately so the operator can tell "restore broke" from "site is down".
+if ! curl --silent --show-error --location --max-time 20 -o /dev/null \
+    -w "    ${SMOKE_URL} -> HTTP %{http_code}\n" "${SMOKE_URL%/}/"; then
+    echo "    WARNING: smoke check could not reach ${SMOKE_URL}."
+    echo "    The database restore itself completed; verify the site manually."
+    exit 2
+fi
 
 echo "Restore complete."

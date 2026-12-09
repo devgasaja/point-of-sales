@@ -3,7 +3,7 @@ import { Link } from "@inertiajs/react";
 import { Trans, useTranslation } from "react-i18next";
 import { IconBrandGithub, IconStar } from "@tabler/icons-react";
 import { BrandLogo } from "@/Components/Brand/Logo";
-import { LanguageMenu, ThemeToggle } from "@/Components/Public/PublicControls";
+import { ThemeToggle } from "@/Components/Public/PublicControls";
 
 const GITHUB_URL = "https://github.com/aryadwiputra/point-of-sales";
 
@@ -47,12 +47,12 @@ const FOOTER_COLUMNS = [
 const isInternal = (href) => href.startsWith("/") && !href.includes("#");
 
 export default function PublicLayout({ children, active = "" }) {
-    const { t, i18n } = useTranslation("landing");
-    const lang = (i18n.language || "id").split("-")[0];
+    const { t } = useTranslation("landing");
 
+    // The public site ships Bahasa Indonesia only.
     useEffect(() => {
-        document.documentElement.lang = lang;
-    }, [lang]);
+        document.documentElement.lang = "id";
+    }, []);
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
@@ -81,7 +81,6 @@ export default function PublicLayout({ children, active = "" }) {
                         </div>
 
                         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-                            <LanguageMenu />
                             <ThemeToggle />
                             <a
                                 href={GITHUB_URL}

@@ -79,16 +79,14 @@ class SharedProps
         ];
     }
 
+    /**
+     * The UI ships Bahasa Indonesia only, so the available/names maps that used
+     * to feed the language switcher are gone. `current` stays because the
+     * document lang attribute and date formatting read it.
+     */
     private function locale(): array
     {
-        return [
-            'current' => app()->getLocale(),
-            'available' => ['id', 'en'],
-            'names' => [
-                'id' => 'Indonesia',
-                'en' => 'English',
-            ],
-        ];
+        return ['current' => app()->getLocale()];
     }
 
     private function activeShift(User $user): ?CashierShift

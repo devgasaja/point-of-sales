@@ -9,12 +9,6 @@ import { IconWorld } from "@tabler/icons-react";
  */
 const TIMEZONES = ["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura", "UTC"];
 
-/** Locales shipped with the app. Keep in sync with `resources/js/i18n`. */
-const LOCALES = [
-    { code: "id", label: "Bahasa Indonesia" },
-    { code: "en", label: "English" },
-];
-
 /** Date formats. Labels use a fixed example date (31 Dec 2025). */
 const DATE_FORMATS = [
     { value: "d/m/Y", label: "d/m/Y - 31/12/2025" },
@@ -38,14 +32,12 @@ export default function BrandRegionalTab({ data, setData, errors }) {
             </h3>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Bahasa default">
-                    <Select value={data.locale || "id"} onChange={(e) => setData("locale", e.target.value)}>
-                        {LOCALES.map((l) => (
-                            <option key={l.code} value={l.code}>
-                                {l.label}
-                            </option>
-                        ))}
-                    </Select>
+                {/* The app ships Bahasa Indonesia only, so this is read-only
+                    context instead of a selector that silently did nothing. */}
+                <Field label="Bahasa">
+                    <div className="flex h-10 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        Bahasa Indonesia
+                    </div>
                 </Field>
 
                 <Field label="Zona waktu" error={errors.timezone}>

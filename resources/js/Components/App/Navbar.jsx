@@ -7,7 +7,6 @@ import {
     IconQuestionMark,
 } from "@tabler/icons-react";
 import AuthDropdown from "./AuthDropdown";
-import LanguageSwitcher from "./LanguageSwitcher";
 import OutletSwitcher from "./OutletSwitcher";
 import Menu from "@/Utils/Menu";
 import Notification from "./Notification";
@@ -98,9 +97,6 @@ export default function Navbar({ toggleSidebar, themeSwitcher, darkMode }) {
                 >
                     <IconQuestionMark size={20} strokeWidth={1.5} />
                 </IconButton>
-
-                {/* Language Switcher */}
-                <LanguageSwitcher />
 
                 {/* Theme Toggle */}
                 <IconButton

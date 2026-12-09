@@ -209,7 +209,6 @@ class SettingController extends Controller
             'legal_company_name',
             'legal_terms_url',
             'legal_privacy_url',
-            'locale',
             'timezone',
             'date_format',
             'theme_color',

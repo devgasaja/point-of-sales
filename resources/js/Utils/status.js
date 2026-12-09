@@ -144,6 +144,21 @@ export function statusMeta(statusMap, value, fallbackLabel = value) {
     return statusMap[value] ?? { label: fallbackLabel ?? '-', tone: 'slate' };
 }
 
+/**
+ * Returns the tone for a status value plus its translated label.
+ *
+ * Labels live in the `status` namespace of the locale file so a status reads
+ * the same everywhere. Falls back to the legacy label baked into status.js for
+ * values that have no translation yet, so partial migrations never render keys.
+ */
+export function translatedStatus(t, namespace, statusMap, value) {
+    const meta = statusMeta(statusMap, value);
+    return {
+        tone: meta.tone,
+        label: t(`status.${namespace}.${value}`, { defaultValue: meta.label }),
+    };
+}
+
 export function voucherStatus(voucher) {
     if (voucher.is_used) return { label: 'Sudah Dipakai', tone: 'slate' };
     if (!voucher.is_active) return { label: 'Nonaktif', tone: 'danger' };

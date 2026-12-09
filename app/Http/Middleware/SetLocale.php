@@ -6,37 +6,22 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Pins the application locale to Bahasa Indonesia.
+ *
+ * The app previously resolved a locale from the user record, session, cookie
+ * and Accept-Language header. That produced mixed-language screens, so the UI
+ * now ships a single language. The middleware is kept (rather than deleted) so
+ * the locale is decided in exactly one place if a second language is ever
+ * reintroduced.
+ */
 class SetLocale
 {
+    public const LOCALE = 'id';
+
     public function handle(Request $request, Closure $next): Response
     {
-        $availableLocales = ['id', 'en'];
-        $defaultLocale = 'id';
-
-        $locale = $defaultLocale;
-
-        if ($request->user() && $request->user()->locale) {
-            $locale = $request->user()->locale;
-        } elseif ($request->session()->has('locale')) {
-            $locale = $request->session()->get('locale');
-        } elseif ($request->cookie('locale')) {
-            $locale = $request->cookie('locale');
-        } elseif ($request->hasHeader('Accept-Language')) {
-            $acceptLanguage = $request->header('Accept-Language');
-            $preferredLocale = explode(',', $acceptLanguage)[0] ?? null;
-            if ($preferredLocale) {
-                $localeCode = explode('-', $preferredLocale)[0];
-                if (in_array($localeCode, $availableLocales)) {
-                    $locale = $localeCode;
-                }
-            }
-        }
-
-        if (! in_array($locale, $availableLocales)) {
-            $locale = $defaultLocale;
-        }
-
-        app()->setLocale($locale);
+        app()->setLocale(self::LOCALE);
 
         return $next($request);
     }
