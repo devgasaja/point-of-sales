@@ -7,9 +7,9 @@
       "save": "Simpan",
       "cancel": "Batal",
       "close": "Tutup",
-      "submit": "Submit",
+      "submit": "Kirim",
       "back": "Kembali",
-      "next": "Next",
+      "next": "Lanjut",
       "confirm": "Konfirmasi",
       "export": "Export",
       "import": "Import",
@@ -71,7 +71,15 @@
       "dueDate": "Jatuh Tempo",
       "paidDate": "Tanggal Bayar",
       "overdue": "Terlambat",
-      "days": "hari"
+      "days": "hari",
+      "fromDate": "Dari Tanggal",
+      "toDate": "Sampai Tanggal",
+      "invoice": "Invoice",
+      "customer": "Pelanggan",
+      "cash": "Tunai",
+      "noteOptional": "Catatan (opsional)",
+      "transfer": "Transfer",
+      "general": "Umum"
     },
     "messages": {
       "confirmDelete": "Yakin ingin menghapus data ini?",
@@ -559,7 +567,29 @@
       "days31to60": "31-60 Hari",
       "days61to90": "61-90 Hari",
       "over90": ">90 Hari"
-    }
+    },
+    "transactionId": "ID Transaksi",
+    "paymentAmount": "Jumlah Bayar",
+    "addPayment": "Tambah Pembayaran",
+    "savePayment": "Simpan Pembayaran",
+    "saveNotes": "Simpan Catatan",
+    "notesSaved": "Tersimpan!",
+    "collectionNotesPlaceholder": "Catatan proses penagihan...",
+    "paymentNotePlaceholder": "Catatan pembayaran",
+    "notesSavedToast": "Catatan penagihan berhasil disimpan",
+    "notesFailedToast": "Gagal menyimpan catatan penagihan",
+    "invoiceDetail": "Detail Nota",
+    "previewTitle": "Preview Nota Barang",
+    "noPayments": "Belum ada pembayaran.",
+    "paidAmount": "Terbayar",
+    "methodFallback": "metode",
+    "headTitle": "Nota {{invoice}}",
+    "shareText": "Invoice {{invoice}} - Total {{total}} - Sisa {{remaining}}",
+    "campaignWa": "Campaign WA",
+    "shareWhatsapp": "Share WhatsApp",
+    "pdfPrint": "PDF / Cetak",
+    "selectBank": "Pilih rekening",
+    "bankAccount": "Rekening"
   },
   "salesReturns": {
     "title": "Retur Penjualan",
@@ -586,7 +616,60 @@
     "totalCash": "Total Tunai",
     "totalNonCash": "Total Non-Tunai",
     "totalRefund": "Total Refund",
-    "selectWarehouse": "Pilih Gudang"
+    "selectWarehouse": "Pilih Gudang",
+    "activeShift": "Lihat Shift Aktif",
+    "openNewShift": "Buka Shift Baru",
+    "openShiftHint": "Shift aktif diperlukan sebelum kasir dapat memproses transaksi.",
+    "openingCash": "Modal Awal",
+    "warehouse": "Gudang / Cabang",
+    "notes": "Catatan",
+    "optional": "Opsional",
+    "historyTitle": "Histori Shift Kasir",
+    "cashIn": "Kas Masuk",
+    "cashOut": "Kas Keluar",
+    "recordCashIn": "Catat Kas Masuk",
+    "recordCashOut": "Catat Kas Keluar",
+    "amount": "Nominal",
+    "noteOptional": "Keterangan (opsional)",
+    "notePlaceholderIn": "Misal: setoran tambahan modal",
+    "notePlaceholderOut": "Misal: beli galon, kirim uang ke kasir pusat",
+    "cashier": "Kasir",
+    "openedAt": "Dibuka",
+    "closedAt": "Ditutup",
+    "action": "Aksi",
+    "viewShift": "Lihat shift",
+    "openingCashShort": "Modal",
+    "emptyHistory": "Belum ada histori shift kasir.",
+    "allCashiers": "Semua Kasir",
+    "allStatus": "Semua Status",
+    "headerDescription": "Buka shift, pantau shift aktif, dan review cash closing.",
+    "printReportX": "Cetak Laporan X",
+    "backToHistory": "Kembali ke histori shift",
+    "shiftHashTitle": "Shift #{{id}}",
+    "printReportZ": "Cetak Laporan Z",
+    "finalizeClosing": "Finalisasi Closing",
+    "shiftHeading": "Shift Kasir {{name}}",
+    "openedAtDescription": "Dibuka {{date}}",
+    "openedBy": "Dibuka Oleh",
+    "closedAtTime": "Waktu Tutup",
+    "closedBy": "Ditutup Oleh",
+    "totalTransactions": "Total Transaksi",
+    "totalReturns": "Total Retur",
+    "nonCashSales": "Penjualan Non Tunai",
+    "nonCashRefund": "Refund Non Tunai",
+    "shiftNotes": "Catatan Shift",
+    "noOpeningNotes": "Tidak ada catatan pembukaan.",
+    "closingNotes": "Catatan Closing",
+    "noClosingNotes": "Tidak ada catatan penutupan.",
+    "cashClosing": "Cash Closing",
+    "actualCash": "Kas Fisik Aktual",
+    "actualCashShort": "Actual Cash",
+    "closingDifference": "Selisih closing: {{amount}}",
+    "closeShiftTitle": "Tutup Shift",
+    "closeShiftHint": "Input kas fisik akhir untuk finalisasi cash closing.",
+    "cashSales": "Penjualan Tunai",
+    "cashRefund": "Refund Tunai",
+    "activeShiftLabel": "Shift Aktif"
   },
   "stock": {
     "opname": {
@@ -1062,6 +1145,131 @@
       "product": "Tambahkan produk pertama",
       "customer": "Daftarkan pelanggan pertama",
       "transaction": "Selesaikan transaksi pertama"
+    }
+  },
+  "salesmen": {
+    "title": "Salesman",
+    "registeredCount": "{{count}} salesman terdaftar",
+    "report": "Laporan",
+    "add": "Tambah Salesman",
+    "searchLabel": "Cari salesman",
+    "searchPlaceholder": "Cari nama, kode, telepon, atau email...",
+    "allStatus": "Semua status",
+    "active": "Aktif",
+    "inactive": "Nonaktif",
+    "name": "Salesman",
+    "code": "Kode",
+    "contact": "Kontak",
+    "outlet": "Outlet",
+    "commission": "Komisi",
+    "transactions": "Transaksi",
+    "status": "Status",
+    "emptyTitle": "Belum ada salesman",
+    "emptyDescription": "Tambahkan salesman untuk mulai mencatat penjualan dan komisinya.",
+    "deleteTitle": "Hapus salesman?",
+    "deleteMessage": "Salesman \"{{name}}\" akan dihapus. Salesman yang sudah punya transaksi tidak bisa dihapus."
+  },
+  "status": {
+    "payment": {
+      "paid": "Lunas",
+      "pending": "Menunggu",
+      "pending_approval": "Menunggu Approval",
+      "unpaid": "Belum Lunas",
+      "partial": "Parsial",
+      "overdue": "Jatuh Tempo",
+      "failed": "Gagal"
+    },
+    "purchaseOrder": {
+      "draft": "Draft",
+      "ordered": "Dipesan",
+      "partial_received": "Sebagian Diterima",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "supplierReturn": {
+      "draft": "Draft",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "stockTransfer": {
+      "draft": "Draft",
+      "in_transit": "Dalam Perjalanan",
+      "completed": "Selesai",
+      "cancelled": "Batal"
+    },
+    "crmCampaign": {
+      "draft": "Draft",
+      "ready": "Siap",
+      "processed": "Diproses",
+      "cancelled": "Dibatalkan"
+    },
+    "dineOrder": {
+      "submitted": "Menunggu",
+      "accepted": "Diterima",
+      "completed": "Selesai",
+      "rejected": "Ditolak",
+      "cancelled": "Dibatalkan"
+    },
+    "publicDineOrder": {
+      "submitted": "Menunggu Konfirmasi",
+      "accepted": "Diterima",
+      "completed": "Selesai",
+      "rejected": "Ditolak",
+      "cancelled": "Dibatalkan"
+    },
+    "dineBill": {
+      "open": "Terbuka",
+      "pending_approval": "Menunggu Approval",
+      "settled": "Lunas",
+      "void": "Dibatalkan"
+    },
+    "dineSession": {
+      "open": "Terbuka",
+      "closed": "Ditutup"
+    },
+    "kitchenTicket": {
+      "open": "Terbuka",
+      "ready": "Siap",
+      "cancelled": "Dibatalkan",
+      "closed": "Ditutup"
+    },
+    "kitchenItem": {
+      "queued": "Antrian",
+      "cooking": "Dimasak",
+      "ready": "Siap",
+      "cancelled": "Dibatalkan"
+    },
+    "salesReturn": {
+      "draft": "Draft",
+      "completed": "Selesai"
+    },
+    "salesReturnType": {
+      "refund_cash": "Refund Tunai",
+      "store_credit": "Kredit Toko"
+    },
+    "orderType": {
+      "in_store": "Di Toko",
+      "takeaway": "Bawa Pulang",
+      "delivery": "Dikirim",
+      "dine_in": "Dine In"
+    },
+    "cashierShift": {
+      "open": "Terbuka",
+      "closed": "Ditutup",
+      "force_closed": "Ditutup Paksa"
+    },
+    "cashierShiftDetail": {
+      "open": "Shift Aktif",
+      "closed": "Shift Ditutup",
+      "force_closed": "Ditutup Paksa"
+    },
+    "stockOpname": {
+      "draft": "Draft",
+      "finalized": "Final"
+    },
+    "agingBucket": {
+      "current": "Belum Jatuh Tempo",
+      "paid": "Lunas"
     }
   }
 }

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Card from '@/Components/UI/Card';
@@ -9,7 +10,7 @@ import Input from '@/Components/UI/Input';
 import Textarea from '@/Components/UI/Textarea';
 import Badge from '@/Components/UI/Badge';
 import StatCard from '@/Components/UI/StatCard';
-import { cashierShiftDetailStatus, statusMeta } from '@/Utils/status';
+import { cashierShiftDetailStatus, translatedStatus } from '@/Utils/status';
 import {
     IconArrowLeft,
     IconCashBanknote,
@@ -22,6 +23,7 @@ import { useAuthorization } from '@/Utils/authorization';
 import { formatCurrency, formatDateTime } from '@/Utils/format';
 
 export default function Show({ cashierShift, canForceClose = false }) {
+    const { t } = useTranslation();
     const { auth, errors } = usePage().props;
     const { can } = useAuthorization();
     const [actualCash, setActualCash] = useState(
@@ -60,7 +62,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
 
     return (
         <>
-            <Head title={`Shift #${cashierShift.id}`} />
+            <Head title={t('cashierShifts.shiftHashTitle', { id: cashierShift.id })} />
 
             <div className="space-y-4">
                 <Link
@@ -68,11 +70,15 @@ export default function Show({ cashierShift, canForceClose = false }) {
                     className={`mb-3 ${buttonStyles({ variant: 'ghost', size: 'sm' })}`}
                 >
                     <IconArrowLeft size={16} />
-                    <span>Kembali ke histori shift</span>
+                    <span>{t('cashierShifts.backToHistory')}</span>
                 </Link>
                 <PageHeader
-                    title={`Shift Kasir ${cashierShift.user?.name || '-'}`}
-                    description={`Dibuka ${formatDateTime(cashierShift.opened_at)}`}
+                    title={t('cashierShifts.shiftHeading', {
+                        name: cashierShift.user?.name || '-',
+                    })}
+                    description={t('cashierShifts.openedAtDescription', {
+                        date: formatDateTime(cashierShift.opened_at),
+                    })}
                     actions={
                         <>
                             {cashierShift.status !== 'open' && (
@@ -90,16 +96,28 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                     }
                                 >
                                     <IconPrinter size={18} />
-                                    <span>Cetak Laporan Z</span>
+                                    <span>{t('cashierShifts.printReportZ')}</span>
                                 </Button>
                             )}
                             <Badge
                                 tone={
-                                    statusMeta(cashierShiftDetailStatus, cashierShift.status).tone
+                                    translatedStatus(
+                                        t,
+                                        'cashierShiftDetail',
+                                        cashierShiftDetailStatus,
+                                        cashierShift.status,
+                                    ).tone
                                 }
                                 className="px-3 py-1.5 text-sm"
                             >
-                                {statusMeta(cashierShiftDetailStatus, cashierShift.status).label}
+                                {
+                                    translatedStatus(
+                                        t,
+                                        'cashierShiftDetail',
+                                        cashierShiftDetailStatus,
+                                        cashierShift.status,
+                                    ).label
+                                }
                             </Badge>
                         </>
                     }
@@ -107,28 +125,28 @@ export default function Show({ cashierShift, canForceClose = false }) {
 
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     <StatCard
-                        title="Modal Awal"
+                        title={t('cashierShifts.openingCash')}
                         value={formatCurrency(cashierShift.opening_cash)}
                         icon={IconWallet}
                         tone="slate"
                         className="dark:border-slate-800 dark:bg-slate-900"
                     />
                     <StatCard
-                        title="Expected Cash"
+                        title={t('cashierShifts.expectedCash')}
                         value={formatCurrency(cashierShift.expected_cash)}
                         icon={IconCashBanknote}
                         tone="slate"
                         className="dark:border-slate-800 dark:bg-slate-900"
                     />
                     <StatCard
-                        title="Penjualan Tunai"
+                        title={t('cashierShifts.cashSales')}
                         value={formatCurrency(cashierShift.cash_sales_total)}
                         icon={IconReceipt}
                         tone="slate"
                         className="dark:border-slate-800 dark:bg-slate-900"
                     />
                     <StatCard
-                        title="Refund Tunai"
+                        title={t('cashierShifts.cashRefund')}
                         value={formatCurrency(cashierShift.cash_refund_total)}
                         icon={IconRotateClockwise2}
                         tone="slate"
@@ -139,12 +157,12 @@ export default function Show({ cashierShift, canForceClose = false }) {
                 <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
                     <Card>
                         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                            Ringkasan Shift
+                            {t('cashierShifts.shiftSummary')}
                         </h2>
                         <div className="mt-5 grid gap-4 md:grid-cols-2">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Kasir
+                                    {t('cashierShifts.cashier')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {cashierShift.user?.name || '-'}
@@ -152,7 +170,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Gudang / Cabang
+                                    {t('cashierShifts.warehouse')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {cashierShift.warehouse?.name || '-'}
@@ -160,7 +178,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Dibuka Oleh
+                                    {t('cashierShifts.openedBy')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {cashierShift.opened_by?.name || '-'}
@@ -168,7 +186,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Waktu Tutup
+                                    {t('cashierShifts.closedAtTime')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {formatDateTime(cashierShift.closed_at)}
@@ -176,7 +194,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Ditutup Oleh
+                                    {t('cashierShifts.closedBy')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {cashierShift.closed_by?.name || '-'}
@@ -184,7 +202,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Total Transaksi
+                                    {t('cashierShifts.totalTransactions')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {cashierShift.transactions_count}
@@ -192,7 +210,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Total Retur
+                                    {t('cashierShifts.totalReturns')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {cashierShift.sales_returns_count}
@@ -200,7 +218,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Penjualan Non Tunai
+                                    {t('cashierShifts.nonCashSales')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {formatCurrency(cashierShift.non_cash_sales_total)}
@@ -208,7 +226,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                             </div>
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Refund Non Tunai
+                                    {t('cashierShifts.nonCashRefund')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {formatCurrency(cashierShift.non_cash_refund_total)}
@@ -219,18 +237,18 @@ export default function Show({ cashierShift, canForceClose = false }) {
                         <div className="mt-5 grid gap-4 md:grid-cols-2">
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Catatan Shift
+                                    {t('cashierShifts.shiftNotes')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-                                    {cashierShift.notes || 'Tidak ada catatan pembukaan.'}
+                                    {cashierShift.notes || t('cashierShifts.noOpeningNotes')}
                                 </p>
                             </div>
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Catatan Closing
+                                    {t('cashierShifts.closingNotes')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-                                    {cashierShift.close_notes || 'Tidak ada catatan penutupan.'}
+                                    {cashierShift.close_notes || t('cashierShifts.noClosingNotes')}
                                 </p>
                             </div>
                         </div>
@@ -239,12 +257,12 @@ export default function Show({ cashierShift, canForceClose = false }) {
                     <div className="space-y-4">
                         <Card>
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                Cash Closing
+                                {t('cashierShifts.cashClosing')}
                             </h2>
                             <div className="mt-4 space-y-3">
                                 <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800/60">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Expected Cash
+                                        {t('cashierShifts.expectedCash')}
                                     </span>
                                     <span className="font-semibold text-slate-900 dark:text-white">
                                         {formatCurrency(cashierShift.expected_cash)}
@@ -252,7 +270,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800/60">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Actual Cash
+                                        {t('cashierShifts.actualCashShort')}
                                     </span>
                                     <span className="font-semibold text-slate-900 dark:text-white">
                                         {cashierShift.actual_cash === null
@@ -262,7 +280,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800/60">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Selisih
+                                        {t('cashierShifts.difference')}
                                     </span>
                                     <span className="font-semibold text-slate-900 dark:text-white">
                                         {cashierShift.cash_difference === null
@@ -276,13 +294,16 @@ export default function Show({ cashierShift, canForceClose = false }) {
                         {canCloseShift && (
                             <Card>
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                    Tutup Shift
+                                    {t('cashierShifts.closeShiftTitle')}
                                 </h2>
                                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                                    Input kas fisik akhir untuk finalisasi cash closing.
+                                    {t('cashierShifts.closeShiftHint')}
                                 </p>
                                 <form onSubmit={handleCloseShift} className="mt-4 space-y-4">
-                                    <Field label="Kas Fisik Aktual" error={errors?.actual_cash}>
+                                    <Field
+                                        label={t('cashierShifts.actualCash')}
+                                        error={errors?.actual_cash}
+                                    >
                                         <Input
                                             type="number"
                                             min="0"
@@ -290,12 +311,12 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                             onChange={(event) => setActualCash(event.target.value)}
                                         />
                                     </Field>
-                                    <Field label="Catatan Closing">
+                                    <Field label={t('cashierShifts.closingNotes')}>
                                         <Textarea
                                             rows={4}
                                             value={closeNotes}
                                             onChange={(event) => setCloseNotes(event.target.value)}
-                                            placeholder="Opsional"
+                                            placeholder={t('common.labels.optional')}
                                         />
                                     </Field>
                                     {difference !== null && (
@@ -306,12 +327,14 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                                     : 'bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300'
                                             }`}
                                         >
-                                            Selisih closing: {formatCurrency(difference)}
+                                            {t('cashierShifts.closingDifference', {
+                                                amount: formatCurrency(difference),
+                                            })}
                                         </div>
                                     )}
                                     <Button type="submit">
                                         <IconCashBanknote size={18} />
-                                        <span>Finalisasi Closing</span>
+                                        <span>{t('cashierShifts.finalizeClosing')}</span>
                                     </Button>
                                 </form>
                             </Card>

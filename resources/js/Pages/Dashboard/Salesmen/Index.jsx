@@ -13,6 +13,7 @@ import Pagination from '@/Components/App/Pagination';
 import { IconPencilCog, IconTrash, IconCirclePlus, IconDatabaseOff, IconChartBar } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 import { useAuthorization } from '@/Utils/authorization';
+import { useTranslation } from 'react-i18next';
 
 function SalesmanAvatar({ name }) {
     return (
@@ -24,6 +25,7 @@ function SalesmanAvatar({ name }) {
 
 export default function SalesmenIndex({ salesmen, filters = {} }) {
     const { flash } = usePage().props;
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const [search, setSearch] = useState(filters.search ?? '');
     const [status, setStatus] = useState(filters.status ?? '');
@@ -51,21 +53,21 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
 
     return (
         <>
-            <Head title="Salesman" />
+            <Head title={t('salesmen.title')} />
 
             <PageHeader
-                title="Salesman"
-                description={`${total} salesman terdaftar`}
+                title={t('salesmen.title')}
+                description={t('salesmen.registeredCount', { count: total })}
                 actions={
                     <div className="flex flex-wrap items-center gap-2">
                         <Button as={Link} href={route('salesmen.report')} variant="outline">
                             <IconChartBar size={18} />
-                            Laporan
+                            {t('salesmen.report')}
                         </Button>
                         {can('salesmen-create') && (
                             <Button as={Link} href={route('salesmen.create')}>
                                 <IconCirclePlus size={18} />
-                                Tambah Salesman
+                                {t('salesmen.add')}
                             </Button>
                         )}
                     </div>
@@ -79,8 +81,8 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                             <SearchInput
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                label="Cari salesman"
-                                placeholder="Cari nama, kode, telepon, atau email..."
+                                label={t('salesmen.searchLabel')}
+                                placeholder={t('salesmen.searchPlaceholder')}
                             />
                         </form>
                         <Select
@@ -95,9 +97,9 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                                 );
                             }}
                         >
-                            <option value="">Semua status</option>
-                            <option value="active">Aktif</option>
-                            <option value="inactive">Nonaktif</option>
+                            <option value="">{t('salesmen.allStatus')}</option>
+                            <option value="active">{t('salesmen.active')}</option>
+                            <option value="inactive">{t('salesmen.inactive')}</option>
                         </Select>
                     </div>
 
@@ -106,12 +108,12 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                             <Table.Thead>
                                 <Table.Tr>
                                     <Table.Th className="w-10">No</Table.Th>
-                                    <Table.Th>Salesman</Table.Th>
-                                    <Table.Th>Kontak</Table.Th>
-                                    <Table.Th>Outlet</Table.Th>
-                                    <Table.Th className="text-center">Komisi</Table.Th>
-                                    <Table.Th className="text-center">Transaksi</Table.Th>
-                                    <Table.Th className="text-center">Status</Table.Th>
+                                    <Table.Th>{t('salesmen.name')}</Table.Th>
+                                    <Table.Th>{t('salesmen.contact')}</Table.Th>
+                                    <Table.Th>{t('salesmen.outlet')}</Table.Th>
+                                    <Table.Th className="text-center">{t('salesmen.commission')}</Table.Th>
+                                    <Table.Th className="text-center">{t('salesmen.transactions')}</Table.Th>
+                                    <Table.Th className="text-center">{t('salesmen.status')}</Table.Th>
                                     <Table.Th></Table.Th>
                                 </Table.Tr>
                             </Table.Thead>
@@ -168,7 +170,7 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                                                         : 'inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                                                 }
                                             >
-                                                {salesman.is_active ? 'Aktif' : 'Nonaktif'}
+                                                {salesman.is_active ? t('salesmen.active') : t('salesmen.inactive')}
                                             </span>
                                         </Table.Td>
                                         <Table.Td>
@@ -200,16 +202,16 @@ export default function SalesmenIndex({ salesmen, filters = {} }) {
                 </>
             ) : (
                 <EmptyState
-                    title="Belum ada salesman"
-                    description="Tambahkan salesman untuk mulai mencatat penjualan dan komisinya."
+                    title={t('salesmen.emptyTitle')}
+                    description={t('salesmen.emptyDescription')}
                     icon={<IconDatabaseOff size={48} />}
                 />
             )}
 
             <ConfirmDialog
                 open={Boolean(confirming)}
-                title="Hapus salesman?"
-                message={`Salesman "${confirming?.name ?? ''}" akan dihapus. Salesman yang sudah punya transaksi tidak bisa dihapus.`}
+                title={t('salesmen.deleteTitle')}
+                message={t('salesmen.deleteMessage', { name: confirming?.name ?? '' })}
                 onConfirm={remove}
                 onClose={() => setConfirming(null)}
             />

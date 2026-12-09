@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Card from '@/Components/UI/Card';
@@ -12,7 +13,7 @@ import DateInput from '@/Components/UI/DateInput';
 import Modal from '@/Components/UI/Modal';
 import Select from '@/Components/UI/Select';
 import Badge from '@/Components/UI/Badge';
-import { cashierShiftStatus, statusMeta } from '@/Utils/status';
+import { cashierShiftStatus, translatedStatus } from '@/Utils/status';
 import { useAuthorization } from '@/Utils/authorization';
 import { formatCurrency, formatDateTime } from '@/Utils/format';
 import {
@@ -30,6 +31,7 @@ export default function Index({
     activeShift = null,
     warehouses = [],
 }) {
+    const { t } = useTranslation();
     const { auth, errors } = usePage().props;
     const { can } = useAuthorization();
     const [openingCash, setOpeningCash] = useState('');
@@ -101,12 +103,12 @@ export default function Index({
 
     return (
         <>
-            <Head title="Shift Kasir" />
+            <Head title={t('cashierShifts.title')} />
 
             <div data-tour="shifts-header">
                 <PageHeader
-                    title="Shift Kasir"
-                    description="Buka shift, pantau shift aktif, dan review cash closing."
+                    title={t('cashierShifts.title')}
+                    description={t('cashierShifts.headerDescription')}
                     actions={
                         activeShift && (
                             <Link
@@ -114,7 +116,7 @@ export default function Index({
                                 className={buttonStyles({ variant: 'primary' })}
                             >
                                 <IconEye size={18} />
-                                <span>Lihat Shift Aktif</span>
+                                <span>{t('cashierShifts.activeShift')}</span>
                             </Link>
                         )
                     }
@@ -125,15 +127,15 @@ export default function Index({
                 <Card data-tour="shifts-open">
                     <div className="mb-4">
                         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                            Buka Shift Baru
+                            {t('cashierShifts.openNewShift')}
                         </h2>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Shift aktif diperlukan sebelum kasir dapat memproses transaksi.
+                            {t('cashierShifts.openShiftHint')}
                         </p>
                     </div>
 
                     <form onSubmit={handleOpenShift} className="grid gap-4 md:grid-cols-4">
-                        <Field label="Modal Awal" error={errors?.opening_cash}>
+                        <Field label={t('cashierShifts.openingCash')} error={errors?.opening_cash}>
                             <Input
                                 type="number"
                                 min="0"
@@ -142,7 +144,7 @@ export default function Index({
                                 placeholder="0"
                             />
                         </Field>
-                        <Field label="Gudang / Cabang">
+                        <Field label={t('cashierShifts.warehouse')}>
                             <Select
                                 value={warehouseId}
                                 onChange={(event) => setWarehouseId(event.target.value)}
@@ -154,18 +156,18 @@ export default function Index({
                                 ))}
                             </Select>
                         </Field>
-                        <Field label="Catatan" className="md:col-span-2">
+                        <Field label={t('cashierShifts.notes')} className="md:col-span-2">
                             <Input
                                 type="text"
                                 value={notes}
                                 onChange={(event) => setNotes(event.target.value)}
-                                placeholder="Opsional"
+                                placeholder={t('cashierShifts.optional')}
                             />
                         </Field>
                         <div className="md:col-span-4">
                             <Button type="submit">
                                 <IconCashBanknote size={18} />
-                                <span>Buka Shift</span>
+                                <span>{t('cashierShifts.openShift')}</span>
                             </Button>
                         </div>
                     </form>
@@ -176,7 +178,7 @@ export default function Index({
                 <div data-tour="shifts-active" className="grid gap-4 md:grid-cols-4">
                     <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30">
                         <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-                            Shift Aktif
+                            {t('cashierShifts.activeShiftLabel')}
                         </p>
                         <p className="mt-2 text-lg font-semibold text-emerald-900 dark:text-emerald-100">
                             {activeShift.user?.name}
@@ -196,7 +198,7 @@ export default function Index({
                     </div>
                     <Card>
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Modal Awal
+                            {t('cashierShifts.openingCash')}
                         </p>
                         <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
                             {formatCurrency(activeShift.opening_cash)}
@@ -204,7 +206,7 @@ export default function Index({
                     </Card>
                     <Card>
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Expected Cash
+                            {t('cashierShifts.expectedCash')}
                         </p>
                         <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
                             {formatCurrency(activeShift.expected_cash)}
@@ -212,7 +214,7 @@ export default function Index({
                     </Card>
                     <Card>
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Total Transaksi
+                            {t('cashierShifts.totalTransactions')}
                         </p>
                         <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
                             {activeShift.transactions_count}
@@ -232,7 +234,7 @@ export default function Index({
                             }
                         >
                             <IconPrinter size={18} />
-                            <span>Cetak Laporan X</span>
+                            <span>{t('cashierShifts.printReportX')}</span>
                         </Button>
                         <Button
                             variant="secondary"
@@ -240,7 +242,7 @@ export default function Index({
                             className="border-success-200 text-success-700 hover:bg-success-50 dark:border-success-900/50 dark:text-success-300 dark:hover:bg-success-950/30"
                         >
                             <IconCashBanknote size={18} />
-                            <span>Kas Masuk</span>
+                            <span>{t('cashierShifts.cashIn')}</span>
                         </Button>
                         <Button
                             variant="secondary"
@@ -248,7 +250,7 @@ export default function Index({
                             className="border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/30"
                         >
                             <IconCashBanknote size={18} />
-                            <span>Kas Keluar</span>
+                            <span>{t('cashierShifts.cashOut')}</span>
                         </Button>
                     </div>
                 </div>
@@ -258,12 +260,16 @@ export default function Index({
                 <Modal
                     open={Boolean(cashModal)}
                     onClose={() => setCashModal(null)}
-                    title={cashModal === 'in' ? 'Catat Kas Masuk' : 'Catat Kas Keluar'}
+                    title={
+                        cashModal === 'in'
+                            ? t('cashierShifts.recordCashIn')
+                            : t('cashierShifts.recordCashOut')
+                    }
                     size="sm"
                     initialFocus={cashAmountRef}
                 >
                     <form onSubmit={handleCashMovement} className="space-y-3">
-                        <Field label="Nominal" required>
+                        <Field label={t('cashierShifts.amount')} required>
                             <Input
                                 type="number"
                                 min="1"
@@ -274,15 +280,15 @@ export default function Index({
                                 ref={cashAmountRef}
                             />
                         </Field>
-                        <Field label="Keterangan (opsional)">
+                        <Field label={t('cashierShifts.noteOptional')}>
                             <Input
                                 type="text"
                                 value={cashNote}
                                 onChange={(event) => setCashNote(event.target.value)}
                                 placeholder={
                                     cashModal === 'in'
-                                        ? 'Misal: setoran tambahan modal'
-                                        : 'Misal: beli galon, kirim uang ke kasir pusat'
+                                        ? t('cashierShifts.notePlaceholderIn')
+                                        : t('cashierShifts.notePlaceholderOut')
                                 }
                                 maxLength={255}
                             />
@@ -294,7 +300,7 @@ export default function Index({
                                 fullWidth
                                 onClick={() => setCashModal(null)}
                             >
-                                Batal
+                                {t('common.buttons.cancel')}
                             </Button>
                             <Button
                                 type="submit"
@@ -305,7 +311,7 @@ export default function Index({
                                         : 'bg-danger-500 hover:bg-danger-600'
                                 }
                             >
-                                Simpan
+                                {t('common.buttons.save')}
                             </Button>
                         </div>
                     </form>
@@ -318,14 +324,14 @@ export default function Index({
                 bodyClassName="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-5"
             >
                 {cashiers.length > 1 ? (
-                    <Field label="Kasir">
+                    <Field label={t('cashierShifts.cashier')}>
                         <Select
                             value={currentFilters.cashier_id}
                             onChange={(event) =>
                                 handleFilterChange('cashier_id', event.target.value)
                             }
                         >
-                            <option value="">Semua Kasir</option>
+                            <option value="">{t('cashierShifts.allCashiers')}</option>
                             {cashiers.map((cashier) => (
                                 <option key={cashier.id} value={cashier.id}>
                                     {cashier.name}
@@ -339,18 +345,20 @@ export default function Index({
                         {cashiers[0]?.name || auth?.user?.name}
                     </div>
                 )}
-                <Field label="Status">
+                <Field label={t('common.labels.status')}>
                     <Select
                         value={currentFilters.status}
                         onChange={(event) => handleFilterChange('status', event.target.value)}
                     >
-                        <option value="">Semua Status</option>
-                        <option value="open">Open</option>
-                        <option value="closed">Closed</option>
-                        <option value="force_closed">Force Closed</option>
+                        <option value="">{t('cashierShifts.allStatus')}</option>
+                        <option value="open">{t('status.cashierShift.open')}</option>
+                        <option value="closed">{t('status.cashierShift.closed')}</option>
+                        <option value="force_closed">
+                            {t('status.cashierShift.force_closed')}
+                        </option>
                     </Select>
                 </Field>
-                <Field label="Dari Tanggal">
+                <Field label={t('common.labels.fromDate')}>
                     <DateInput
                         value={currentFilters.opened_from}
                         onChange={(event) =>
@@ -358,7 +366,7 @@ export default function Index({
                         }
                     />
                 </Field>
-                <Field label="Sampai Tanggal">
+                <Field label={t('common.labels.toDate')}>
                     <DateInput
                         value={currentFilters.opened_to}
                         onChange={(event) =>
@@ -369,17 +377,19 @@ export default function Index({
             </Card>
 
             <div data-tour="shifts-history">
-                <Table.Card title="Histori Shift Kasir">
+                <Table.Card title={t('cashierShifts.historyTitle')}>
                     <Table>
                         <Table.Thead>
                             <Table.Tr>
-                                <Table.Th>Kasir</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th>Buka</Table.Th>
-                                <Table.Th>Tutup</Table.Th>
-                                <Table.Th>Expected Cash</Table.Th>
-                                <Table.Th>Selisih</Table.Th>
-                                <Table.Th className="w-24 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('cashierShifts.cashier')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th>{t('cashierShifts.openedAt')}</Table.Th>
+                                <Table.Th>{t('cashierShifts.closedAt')}</Table.Th>
+                                <Table.Th>{t('cashierShifts.expectedCash')}</Table.Th>
+                                <Table.Th>{t('cashierShifts.difference')}</Table.Th>
+                                <Table.Th className="w-24 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </Table.Tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -395,20 +405,29 @@ export default function Index({
                                                     {shift.user?.name || '-'}
                                                 </p>
                                                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                    Modal {formatCurrency(shift.opening_cash)}
+                                                    {t('cashierShifts.openingCashShort')}{' '}
+                                                    {formatCurrency(shift.opening_cash)}
                                                 </p>
                                             </div>
                                         </Table.Td>
                                         <Table.Td>
                                             <Badge
                                                 tone={
-                                                    statusMeta(cashierShiftStatus, shift.status)
-                                                        .tone
+                                                    translatedStatus(
+                                                        t,
+                                                        'cashierShift',
+                                                        cashierShiftStatus,
+                                                        shift.status,
+                                                    ).tone
                                                 }
                                             >
                                                 {
-                                                    statusMeta(cashierShiftStatus, shift.status)
-                                                        .label
+                                                    translatedStatus(
+                                                        t,
+                                                        'cashierShift',
+                                                        cashierShiftStatus,
+                                                        shift.status,
+                                                    ).label
                                                 }
                                             </Badge>
                                         </Table.Td>
@@ -435,7 +454,7 @@ export default function Index({
                                         <Table.Td className="text-center">
                                             <Link
                                                 href={route('cashier-shifts.show', shift.id)}
-                                                aria-label="Lihat shift"
+                                                aria-label={t('cashierShifts.viewShift')}
                                                 className={buttonStyles({
                                                     variant: 'secondary',
                                                     size: 'sm',
@@ -452,7 +471,7 @@ export default function Index({
                                     colSpan={7}
                                     message={
                                         <div className="text-slate-500 dark:text-slate-400">
-                                            Belum ada histori shift kasir.
+                                            {t('cashierShifts.emptyHistory')}
                                         </div>
                                     }
                                 >
