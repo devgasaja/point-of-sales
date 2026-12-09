@@ -176,7 +176,7 @@ export default function SalesReturnForm({
                 </Link>
                 <PageHeader
                     title={title}
-                    description={`Invoice ${transaction.invoice} â€¢ ${formatDateTime(
+                    description={`Invoice ${transaction.invoice} • ${formatDateTime(
                         transaction.created_at,
                         {
                             dateStyle: 'medium',

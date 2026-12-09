@@ -249,7 +249,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                         </Badge>
                     </span>
                 }
-                description={`Dibuat oleh ${stockOpname.creator?.name || '-'} â€¢ ${formatDateTime(stockOpname.created_at, { dateStyle: 'medium', timeStyle: 'short' })}`}
+                description={`Dibuat oleh ${stockOpname.creator?.name || '-'} • ${formatDateTime(stockOpname.created_at, { dateStyle: 'medium', timeStyle: 'short' })}`}
                 actions={
                     isDraft &&
                     canFinalizeStockOpname && (
@@ -266,7 +266,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
             >
                 {!isDraft && (
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        Difinalisasi oleh {stockOpname.finalizer?.name || '-'} â€¢{' '}
+                        Difinalisasi oleh {stockOpname.finalizer?.name || '-'} •{' '}
                         {formatDateTime(stockOpname.finalized_at, {
                             dateStyle: 'medium',
                             timeStyle: 'short',
@@ -331,7 +331,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                                             {item.product.title}
                                                         </p>
                                                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                            {item.product.category?.name || '-'} â€¢{' '}
+                                                            {item.product.category?.name || '-'} •{' '}
                                                             {item.product.barcode ||
                                                                 item.product.sku ||
                                                                 '-'}
@@ -526,7 +526,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                                 {product.title}
                                             </p>
                                             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                                {product.category?.name || '-'} â€¢{' '}
+                                                {product.category?.name || '-'} •{' '}
                                                 {product.barcode || product.sku || '-'}
                                             </p>
                                             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
