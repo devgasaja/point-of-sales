@@ -80,7 +80,8 @@
       "noteOptional": "Catatan (opsional)",
       "transfer": "Transfer",
       "general": "Umum",
-      "supplier": "Supplier"
+      "supplier": "Supplier",
+      "product": "Produk"
     },
     "messages": {
       "confirmDelete": "Yakin ingin menghapus data ini?",
@@ -680,7 +681,55 @@
       "systemStock": "Stok Sistem",
       "actualStock": "Stok Aktual",
       "difference": "Selisih",
-      "adjustmentReason": "Alasan Penyesuaian"
+      "adjustmentReason": "Alasan Penyesuaian",
+      "backToList": "Kembali ke daftar stock opname",
+      "finalizeTitle": "Finalize Stock Opname",
+      "finalizeAction": "Finalize",
+      "finalizeConfirm": "Finalize sesi {{code}}? Stok akan disesuaikan.",
+      "createdBy": "Dibuat oleh {{name}} • {{date}}",
+      "finalizedBy": "Difinalisasi oleh {{name}} • {{date}}",
+      "addProduct": "Tambah Produk",
+      "reason": "Alasan",
+      "itemsTitle": "Item Stock Opname",
+      "noItems": "Belum ada produk pada sesi ini.",
+      "notCounted": "Belum dihitung",
+      "reasonRequired": "Wajib isi alasan",
+      "reasonNotNeeded": "Tidak perlu",
+      "saveItemLabel": "Simpan {{product}}",
+      "systemStockInline": "Stok sistem: {{stock}}",
+      "notesTitle": "Catatan Sesi",
+      "notesPlaceholder": "Catatan sesi stock opname",
+      "saveNotes": "Simpan Catatan",
+      "infoTitle": "Informasi Sesi",
+      "howTo": "Cara penggunaan",
+      "howToSteps": {
+        "add": "1. Tambahkan produk ke sesi stock opname.",
+        "input": "2. Input stok fisik hasil hitung lapangan.",
+        "reason": "3. Isi alasan jika terdapat selisih stok.",
+        "finalize": "4. Finalize setelah semua item valid."
+      },
+      "searchTitle": "Cari Produk untuk Stock Opname",
+      "searchLabel": "Cari Produk",
+      "searchPlaceholder": "Cari nama produk, barcode, atau SKU...",
+      "searchWaiting": "Menunggu input selesai, pencarian akan dijalankan dalam 1-2 detik.",
+      "searchEmpty": "Tidak ada produk yang cocok dengan kata kunci pencarian.",
+      "searchPrompt": "Ketik kata kunci, lalu tunggu sebentar untuk menampilkan hasil pencarian produk.",
+      "summary": {
+        "totalItems": "Total Item",
+        "matched": "Item Sesuai",
+        "different": "Item Selisih",
+        "totalAdjustment": "Total Adjustment"
+      },
+      "toasts": {
+        "notesSaved": "Catatan sesi diperbarui",
+        "notesFailed": "Gagal memperbarui catatan sesi",
+        "productAdded": "Produk ditambahkan ke sesi",
+        "productAddFailed": "Gagal menambahkan produk",
+        "itemSaved": "Item opname diperbarui",
+        "itemFailed": "Gagal memperbarui item opname",
+        "finalized": "Stock opname difinalisasi",
+        "finalizeFailed": "Gagal finalize. Periksa item yang belum valid."
+      }
     },
     "mutation": {
       "title": "Mutasi Stok",

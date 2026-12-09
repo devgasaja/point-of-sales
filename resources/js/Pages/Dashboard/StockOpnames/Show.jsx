@@ -23,6 +23,7 @@ import {
 import toast from 'react-hot-toast';
 import { useAuthorization } from '@/Utils/authorization';
 import { formatDateTime } from '@/Utils/format';
+import { useTranslation } from 'react-i18next';
 
 function SummaryCard({ label, value, tone = 'default' }) {
     const toneClasses = {
@@ -43,6 +44,7 @@ function SummaryCard({ label, value, tone = 'default' }) {
 }
 
 export default function Show({ stockOpname, availableProducts, productFilters }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canEditStockOpname = can('stock-opnames-create');
     const canFinalizeStockOpname = can('stock-opnames-finalize');
@@ -139,8 +141,8 @@ export default function Show({ stockOpname, availableProducts, productFilters })
 
         notesForm.patch(route('stock-opnames.update', stockOpname.id), {
             preserveScroll: true,
-            onSuccess: () => toast.success('Catatan sesi diperbarui'),
-            onError: () => toast.error('Gagal memperbarui catatan sesi'),
+            onSuccess: () => toast.success(t('stock.opname.toasts.notesSaved')),
+            onError: () => toast.error(t('stock.opname.toasts.notesFailed')),
         });
     };
 
@@ -152,9 +154,9 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                 preserveScroll: true,
                 onSuccess: () => {
                     setShowProductModal(false);
-                    toast.success('Produk ditambahkan ke sesi');
+                    toast.success(t('stock.opname.toasts.productAdded'));
                 },
-                onError: () => toast.error('Gagal menambahkan produk'),
+                onError: () => toast.error(t('stock.opname.toasts.productAddFailed')),
             },
         );
     };
@@ -209,8 +211,8 @@ export default function Show({ stockOpname, availableProducts, productFilters })
             },
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('Item opname diperbarui'),
-                onError: () => toast.error('Gagal memperbarui item opname'),
+                onSuccess: () => toast.success(t('stock.opname.toasts.itemSaved')),
+                onError: () => toast.error(t('stock.opname.toasts.itemFailed')),
                 onFinish: () => setSavingItemId(null),
             },
         );
@@ -222,8 +224,8 @@ export default function Show({ stockOpname, availableProducts, productFilters })
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('Stock opname difinalisasi'),
-                onError: () => toast.error('Gagal finalize. Periksa item yang belum valid.'),
+                onSuccess: () => toast.success(t('stock.opname.toasts.finalized')),
+                onError: () => toast.error(t('stock.opname.toasts.finalizeFailed')),
             },
         );
     };
@@ -237,7 +239,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                 className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
             >
                 <IconArrowLeft size={16} />
-                Kembali ke daftar stock opname
+                {t('stock.opname.backToList')}
             </Link>
 
             <PageHeader
@@ -249,7 +251,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                         </Badge>
                     </span>
                 }
-                description={`Dibuat oleh ${stockOpname.creator?.name || '-'} • ${formatDateTime(stockOpname.created_at, { dateStyle: 'medium', timeStyle: 'short' })}`}
+                description={t('stock.opname.createdBy', { name: stockOpname.creator?.name || '-', date: formatDateTime(stockOpname.created_at, { dateStyle: 'medium', timeStyle: 'short' }) })}
                 actions={
                     isDraft &&
                     canFinalizeStockOpname && (
@@ -259,28 +261,30 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                             disabled={localItems.length === 0 || summary.hasMissingReasons}
                         >
                             <IconCheck size={18} />
-                            Finalize Stock Opname
+                            {t('stock.opname.finalizeTitle')}
                         </Button>
                     )
                 }
             >
                 {!isDraft && (
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        Difinalisasi oleh {stockOpname.finalizer?.name || '-'} •{' '}
-                        {formatDateTime(stockOpname.finalized_at, {
-                            dateStyle: 'medium',
-                            timeStyle: 'short',
+                        {t('stock.opname.finalizedBy', {
+                            name: stockOpname.finalizer?.name || '-',
+                            date: formatDateTime(stockOpname.finalized_at, {
+                                dateStyle: 'medium',
+                                timeStyle: 'short',
+                            }),
                         })}
                     </p>
                 )}
             </PageHeader>
 
             <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <SummaryCard label="Total Item" value={summary.totalItems} />
-                <SummaryCard label="Item Sesuai" value={summary.matchedItems} tone="success" />
-                <SummaryCard label="Item Selisih" value={summary.differentItems} tone="warning" />
+                <SummaryCard label={t('stock.opname.summary.totalItems')} value={summary.totalItems} />
+                <SummaryCard label={t('stock.opname.summary.matched')} value={summary.matchedItems} tone="success" />
+                <SummaryCard label={t('stock.opname.summary.different')} value={summary.differentItems} tone="warning" />
                 <SummaryCard
-                    label="Total Adjustment"
+                    label={t('stock.opname.summary.totalAdjustment')}
                     value={
                         summary.totalAdjustment > 0
                             ? `+${summary.totalAdjustment}`
@@ -293,12 +297,12 @@ export default function Show({ stockOpname, availableProducts, productFilters })
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                 <div className="space-y-4">
                     <Table.Card
-                        title="Item Stock Opname"
+                        title={t('stock.opname.itemsTitle')}
                         actions={
                             canManageDraft && (
                                 <Button type="button" onClick={() => setShowProductModal(true)}>
                                     <IconPlus size={18} />
-                                    Tambah Produk
+                                    {t('stock.opname.addProduct')}
                                 </Button>
                             )
                         }
@@ -306,13 +310,13 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                         <Table density="sm">
                             <Table.Thead>
                                 <Table.Tr>
-                                    <Table.Th>Produk</Table.Th>
-                                    <Table.Th>Stok Sistem</Table.Th>
-                                    <Table.Th>Stok Fisik</Table.Th>
-                                    <Table.Th>Selisih</Table.Th>
-                                    <Table.Th>Alasan</Table.Th>
+                                    <Table.Th>{t('common.labels.product')}</Table.Th>
+                                    <Table.Th>{t('stock.opname.systemStock')}</Table.Th>
+                                    <Table.Th>{t('stock.opname.actualStock')}</Table.Th>
+                                    <Table.Th>{t('stock.opname.difference')}</Table.Th>
+                                    <Table.Th>{t('stock.opname.reason')}</Table.Th>
                                     <Table.Th align="center" className="w-24">
-                                        Simpan
+                                        {t('common.buttons.save')}
                                     </Table.Th>
                                 </Table.Tr>
                             </Table.Thead>
@@ -367,7 +371,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                                         }`}
                                                     >
                                                         {item.physical_stock === null
-                                                            ? 'Belum dihitung'
+                                                            ? t('stock.opname.notCounted')
                                                             : difference > 0
                                                               ? `+${difference}`
                                                               : difference}
@@ -388,8 +392,8 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                                         aria-label={`Alasan penyesuaian ${item.product.title}`}
                                                         placeholder={
                                                             isDifferent
-                                                                ? 'Wajib isi alasan'
-                                                                : 'Tidak perlu'
+                                                                ? t('stock.opname.reasonRequired')
+                                                                : t('stock.opname.reasonNotNeeded')
                                                         }
                                                         className="w-full min-w-48"
                                                     />
@@ -400,7 +404,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                                             type="button"
                                                             variant="secondary"
                                                             size="sm"
-                                                            label={`Simpan ${item.product.title}`}
+                                                            label={t('stock.opname.saveItemLabel', { product: item.product.title })}
                                                             onClick={() => persistItem(item)}
                                                             disabled={savingItemId === item.id}
                                                         >
@@ -418,7 +422,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                         colSpan={6}
                                         message={
                                             <div className="text-slate-500 dark:text-slate-400">
-                                                Belum ada produk pada sesi ini.
+                                                {t('stock.opname.noItems')}
                                             </div>
                                         }
                                     >
@@ -436,9 +440,9 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                     <Card>
                         <form onSubmit={saveNotes}>
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Catatan Sesi
+                                {t('stock.opname.notesTitle')}
                             </h2>
-                            <Field label="Catatan Sesi">
+                            <Field label={t('stock.opname.notesTitle')}>
                                 <Textarea
                                     value={notesForm.data.notes}
                                     disabled={!canManageDraft}
@@ -446,14 +450,14 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                         notesForm.setData('notes', event.target.value)
                                     }
                                     rows={4}
-                                    placeholder="Catatan sesi stock opname"
+                                    placeholder={t('stock.opname.notesPlaceholder')}
                                 />
                             </Field>
                             {canManageDraft && (
                                 <div className="mt-4 flex justify-end">
                                     <Button type="submit">
                                         <IconDeviceFloppy size={18} />
-                                        Simpan Catatan
+                                        {t('stock.opname.saveNotes')}
                                     </Button>
                                 </div>
                             )}
@@ -462,18 +466,18 @@ export default function Show({ stockOpname, availableProducts, productFilters })
 
                     <Card>
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Informasi Sesi
+                            {t('stock.opname.infoTitle')}
                         </h2>
                         <div className="space-y-3 text-sm text-slate-500 dark:text-slate-400">
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                 <p className="font-medium text-slate-700 dark:text-slate-200">
-                                    Cara penggunaan
+                                    {t('stock.opname.howTo')}
                                 </p>
                                 <ul className="mt-2 space-y-2">
-                                    <li>1. Tambahkan produk ke sesi stock opname.</li>
-                                    <li>2. Input stok fisik hasil hitung lapangan.</li>
-                                    <li>3. Isi alasan jika terdapat selisih stok.</li>
-                                    <li>4. Finalize setelah semua item valid.</li>
+                                    <li>{t('stock.opname.howToSteps.add')}</li>
+                                    <li>{t('stock.opname.howToSteps.input')}</li>
+                                    <li>{t('stock.opname.howToSteps.reason')}</li>
+                                    <li>{t('stock.opname.howToSteps.finalize')}</li>
                                 </ul>
                             </div>
                         </div>
@@ -487,27 +491,27 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                 title={
                     <span className="flex items-center gap-2">
                         <IconClipboardCheck size={18} />
-                        Cari Produk untuk Stock Opname
+                        {t('stock.opname.searchTitle')}
                     </span>
                 }
                 size="2xl"
                 initialFocus={productSearchRef}
             >
                 <div className="space-y-4">
-                    <Field label="Cari Produk">
+                    <Field label={t('stock.opname.searchLabel')}>
                         <Input
                             ref={productSearchRef}
                             type="text"
                             value={productSearchInput}
                             onChange={(event) => setProductSearchInput(event.target.value)}
-                            aria-label="Cari produk untuk stock opname"
-                            placeholder="Cari nama produk, barcode, atau SKU..."
+                            aria-label={t('stock.opname.searchLabel')}
+                            placeholder={t('stock.opname.searchPlaceholder')}
                         />
                     </Field>
 
                     {isWaitingSearch ? (
                         <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                            Menunggu input selesai, pencarian akan dijalankan dalam 1-2 detik.
+                            {t('stock.opname.searchWaiting')}
                         </div>
                     ) : filters.product_search ? (
                         availableProducts.length > 0 ? (
@@ -530,23 +534,23 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                                 {product.barcode || product.sku || '-'}
                                             </p>
                                             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                                Stok sistem: {product.stock}
+                                                {t('stock.opname.systemStockInline', { stock: product.stock })}
                                             </p>
                                         </div>
                                         <span className="inline-flex rounded-lg bg-primary-500 px-3 py-2 text-xs font-semibold text-white">
-                                            Tambah
+                                            {t('common.buttons.add')}
                                         </span>
                                     </Button>
                                 ))}
                             </div>
                         ) : (
                             <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                                Tidak ada produk yang cocok dengan kata kunci pencarian.
+                                {t('stock.opname.searchEmpty')}
                             </div>
                         )
                     ) : (
                         <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                            Ketik kata kunci, lalu tunggu sebentar untuk menampilkan hasil pencarian
+                            {t('stock.opname.searchPrompt')}
                             produk.
                         </div>
                     )}
@@ -560,9 +564,9 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                     setConfirmingFinalize(false);
                     finalize();
                 }}
-                title="Finalize Stock Opname"
-                description={`Finalize sesi ${stockOpname.code}? Stok akan disesuaikan.`}
-                confirmLabel="Finalize"
+                title={t('stock.opname.finalizeTitle')}
+                description={t('stock.opname.finalizeConfirm', { code: stockOpname.code })}
+                confirmLabel={t('stock.opname.finalizeAction')}
             />
         </>
     );
