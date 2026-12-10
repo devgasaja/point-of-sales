@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import POSLayout from "@/Layouts/POSLayout";
 import ProductGrid from "@/Components/POS/ProductGrid";
 import ModifierModal from "@/Components/POS/ModifierModal";
+import WeightCalculatorModal from "@/Components/POS/WeightCalculatorModal";
 import CustomerSelect from "@/Components/POS/CustomerSelect";
 import SalesmanSelect from "@/Components/POS/SalesmanSelect";
 import NumpadModal from "@/Components/POS/NumpadModal";
@@ -147,6 +148,10 @@ export default function Index({
         handleAddToCart,
         modifierTarget,
         setModifierTarget,
+        weightTarget,
+        setWeightTarget,
+        handleSelectWeight,
+        handleConfirmWeight,
         handleSelectModifiers,
         handleConfirmModifiers,
         handleEditModifiers,
@@ -224,6 +229,7 @@ export default function Index({
                         onSearchChange={setSearchQuery}
                         onAddToCart={handleAddToCart}
                         onSelectModifiers={handleSelectModifiers}
+                        onSelectWeight={handleSelectWeight}
                         addingProductId={addingProductId}
                         searchInputRef={searchInputRef}
                     />
@@ -342,6 +348,16 @@ export default function Index({
                 initialNote={modifierTarget?.note}
                 onClose={() => setModifierTarget(null)}
                 onConfirm={handleConfirmModifiers}
+            />
+
+            <WeightCalculatorModal
+                open={Boolean(weightTarget)}
+                product={weightTarget}
+                presets={weightTarget?.weight_presets ?? []}
+                pricePerKg={weightTarget?.sell_price ?? 0}
+                processing={addingProductId === weightTarget?.id}
+                onClose={() => setWeightTarget(null)}
+                onConfirm={handleConfirmWeight}
             />
 
             <PosShortcutModal

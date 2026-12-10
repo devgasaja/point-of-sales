@@ -14,11 +14,15 @@
  * a persisted line (the real line arrives with a numeric id).
  */
 export function optimisticLine({ product, unit, extras }, now = Date.now()) {
+    const qty = Number(extras?.qty ?? 1);
+
     return {
         id: `optimistic-${product.id}-${now}`,
         product,
         unit: unit ? { id: unit.unit_id, name: unit.code, symbol: unit.code } : null,
-        qty: 1,
+        qty,
+        // `price` adalah total baris. Server mengirim total yang sudah dihitung
+        // per gram untuk produk timbang, jadi jangan dikalikan qty di klien.
         price: Number(unit ? unit.sell_price : product.sell_price) || 0,
         note: extras?.note ?? null,
         modifiers: [],

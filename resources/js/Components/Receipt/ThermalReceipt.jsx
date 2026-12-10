@@ -1,4 +1,4 @@
-import { formatCurrency, formatDate, formatTime } from "@/Utils/format";
+import { formatCurrency, formatDate, formatQtyLabel, formatTime } from "@/Utils/format";
 import { useBrand } from "@/Context/BrandContext";
 
 /**
@@ -122,6 +122,7 @@ export default function ThermalReceipt({
             <div className="my-1">
                 {items.map((item, index) => {
                     const qty = Number(item.qty) || 1;
+                    const weighted = Boolean(item.is_weighted ?? item.product?.is_weighted);
                     const itemTotal = Number(item.price) || 0;
                     const unitPrice =
                         Number(item.unit_price || 0) || itemTotal / qty;
@@ -147,7 +148,7 @@ export default function ThermalReceipt({
                                 )}
                             <div className="flex justify-between">
                                 <span>
-                                    {qty}x @ {formatCurrency(unitPrice)}
+                                    {weighted ? formatQtyLabel(item) : `${qty}x`} @ {formatCurrency(unitPrice)}
                                 </span>
                                 <span>{formatCurrency(itemTotal)}</span>
                             </div>
@@ -352,7 +353,7 @@ export function ThermalReceipt58mm({
                             )}
                         <div className="flex justify-between">
                             <span>
-                                {item.qty}x @ {formatCurrency(unitPrice)}
+                                {item.is_weighted ? formatQtyLabel(item) : `${item.qty}x`} @ {formatCurrency(unitPrice)}
                             </span>
                             <span>{formatCurrency(item.price)}</span>
                         </div>

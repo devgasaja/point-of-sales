@@ -1,7 +1,7 @@
 import { Head } from "@inertiajs/react";
 import PublicLayout from "@/Layouts/PublicLayout";
 import Badge from "@/Components/UI/Badge";
-import { formatCurrency, formatDateTime } from "@/Utils/format";
+import { formatCurrency, formatDateTime, formatQtyLabel } from "@/Utils/format";
 import { paymentStatus, statusMeta } from "@/Utils/status";
 
 export default function TransactionDetail({ transaction, token }) {
@@ -27,7 +27,7 @@ export default function TransactionDetail({ transaction, token }) {
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Item</p>
                             {transaction.details.map((item, i) => (
                                 <div key={i} className="flex justify-between py-1.5 text-sm">
-                                    <span className="text-slate-700">{item.product_title} x{item.qty}</span>
+                                    <span className="text-slate-700">{item.product_title} {formatQtyLabel(item)}</span>
                                     <span className="font-medium">{formatCurrency(item.price)}</span>
                                 </div>
                             ))}

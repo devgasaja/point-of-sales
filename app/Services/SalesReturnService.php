@@ -58,14 +58,19 @@ class SalesReturnService
                     ]);
                 }
 
+                $lineQty = max(1, (int) $detail->qty);
+
                 return [
                     'transaction_detail_id' => $detail->id,
                     'product_id' => $detail->product_id,
                     'qty_sold' => (int) $detail->qty,
                     'qty_returned_before' => $qtyReturnedBefore,
                     'qty_return' => $qtyReturn,
-                    'unit_price' => (int) $detail->price,
-                    'subtotal' => $qtyReturn * (int) $detail->price,
+                    // detail.price menyimpan total baris (bukan harga satuan), jadi nilai
+                    // per unit diturunkan dari total baris / qty terjual. Untuk produk
+                    // curah qty dalam gram, sehingga retur sebagian tetap proporsional.
+                    'unit_price' => (int) round(((int) $detail->price) / $lineQty),
+                    'subtotal' => (int) round((int) $detail->price * $qtyReturn / $lineQty),
                     'return_reason' => trim($item->returnReason),
                     'restock_to_inventory' => $item->restockToInventory,
                 ];

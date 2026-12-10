@@ -33,7 +33,7 @@ export default function AuthDropdown({ auth, isMobile }) {
         <>
             {isMobile === false ? (
                 <Menu className="relative z-10" as="div">
-                    <Menu.Button className="flex items-center rounded-full">
+                    <Menu.Button className="flex items-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 hover:ring-2 hover:ring-slate-200 dark:hover:ring-slate-700">
                         {avatarUrl ? (
                             <img
                                 src={avatarUrl}
@@ -54,7 +54,7 @@ export default function AuthDropdown({ auth, isMobile }) {
                         leaveFrom="transform scale-100 opacity-100"
                         leaveTo="transform scale-95 opacity-0"
                     >
-                        <Menu.Items className="absolute rounded-lg w-48 border mt-2 py-2 right-0 z-[100] bg-white dark:bg-gray-950 dark:border-gray-900">
+                        <Menu.Items className="absolute rounded-lg w-48 border border-slate-200 mt-2 py-2 right-0 z-[100] bg-white shadow-lg dark:border-gray-900 dark:bg-gray-950">
                             <div className="flex flex-col gap-1.5 divide-y divide-gray-100 dark:divide-gray-900">
                                 <Menu.Item>
                                     <Button

@@ -43,7 +43,10 @@ class ThermalPrintService
         foreach ($transaction->details as $detail) {
             $title = mb_substr($detail->product?->title ?? 'Produk', 0, $maxWidth - 10);
             $linePrice = number_format((int) $detail->price, 0, ',', '.');
-            $lineTotal = "{$detail->qty}x @ ".number_format((int) ($detail->unit_price ?: $detail->price / max(1, $detail->qty)), 0, ',', '.');
+            $qtyLabel = $detail->product?->is_weighted
+                ? app(WeightedProductService::class)->formatWeight((int) $detail->qty)
+                : "{$detail->qty}x";
+            $lineTotal = "{$qtyLabel} @ ".number_format((int) ($detail->unit_price ?: $detail->price / max(1, $detail->qty)), 0, ',', '.');
             $lines[] = $this->left($title, $maxWidth);
 
             foreach ($detail->modifiers as $modifier) {

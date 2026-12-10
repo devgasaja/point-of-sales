@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import {
     IconBox,
+    IconStack2,
     IconChartArrowsVertical,
     IconChartBar,
     IconChartBarPopular,
@@ -74,6 +75,12 @@ export default function Menu() {
                     title: t("sidebar.items.products"),
                     href: route("products.index"),
                     icon: <IconBox size={20} strokeWidth={1.5} />,
+                    permissions: checkPermission(["products-access"]),
+                },
+                {
+                    title: t("sidebar.items.product_variants"),
+                    href: route("product-variants.index"),
+                    icon: <IconStack2 size={20} strokeWidth={1.5} />,
                     permissions: checkPermission(["products-access"]),
                 },
                 {

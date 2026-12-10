@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\WeightedProductService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -17,6 +18,8 @@ class CartResource extends JsonResource
                 'barcode' => $this->product->barcode,
                 'sku' => $this->product->sku,
                 'sell_price' => (float) $this->product->sell_price,
+                // POS perlu tahu ini produk curah: `qty` berarti gram.
+                'is_weighted' => (bool) $this->product->is_weighted,
                 'image' => $this->product->image
                     ? (str_starts_with($this->product->image, 'http') ? $this->product->image : url('storage/'.ltrim($this->product->image, '/')))
                     : null,
@@ -27,6 +30,10 @@ class CartResource extends JsonResource
                 'symbol' => $this->unit->symbol ?? $this->unit->name,
             ]),
             'qty' => (float) $this->qty,
+            // Label siap pakai untuk keranjang/struk ("250 g", "1,5 kg").
+            'qty_label' => $this->product?->is_weighted
+                ? app(WeightedProductService::class)->formatWeight((int) $this->qty)
+                : null,
             'conversion_factor' => (float) $this->conversion_factor,
             'price' => (float) $this->price,
             'note' => $this->note,

@@ -189,15 +189,22 @@ class PricingService
                 ? (int) round($cart->price / max(1, (int) $cart->qty))
                 : $this->basePriceFor($cart->product, $customer, $outlet) + $modifierDelta;
 
+            // Produk curah: `qty` adalah gram sementara harga satuan per kilogram,
+            // jadi total baris = harga/kg x gram/1000. Tanpa ini subtotal 1000x lipat.
+            $billableQty = $cart->product->is_weighted
+                ? (int) $cart->qty / WeightedProductService::GRAMS_PER_UNIT
+                : (int) $cart->qty;
+
             return [
                 'cart_id' => $cart->id,
                 'product_id' => $cart->product_id,
                 'product_title' => $cart->product?->title,
                 'qty' => (int) $cart->qty,
+                'billable_qty' => $billableQty,
                 'base_unit_price' => $baseUnitPrice,
                 'effective_unit_price' => $baseUnitPrice,
-                'line_base_total' => $baseUnitPrice * (int) $cart->qty,
-                'line_total' => $baseUnitPrice * (int) $cart->qty,
+                'line_base_total' => (int) round($baseUnitPrice * $billableQty),
+                'line_total' => (int) round($baseUnitPrice * $billableQty),
                 'line_discount_total' => 0,
                 'pricing_rule' => null,
                 'pricing_group_key' => null,
@@ -275,7 +282,9 @@ class PricingService
             $lineTotal = max(0, (int) $item['line_total']);
             $item['line_total'] = $lineTotal;
             $item['line_discount_total'] = max(0, (int) $item['line_discount_total']);
-            $item['effective_unit_price'] = (int) round($lineTotal / max(1, (int) $item['qty']));
+            // Harga satuan efektif selalu per satuan jual (per kg untuk curah).
+            $unitDivisor = max(1, (float) ($item['billable_qty'] ?? (int) $item['qty']));
+            $item['effective_unit_price'] = (int) round($lineTotal / $unitDivisor);
 
             return $item;
         })->values();

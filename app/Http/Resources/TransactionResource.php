@@ -47,6 +47,8 @@ class TransactionResource extends JsonResource
                 'id' => $d->id,
                 'product_id' => $d->product_id,
                 'product_name' => $d->product?->title,
+                // Produk curah: `qty` berarti gram, struk perlu label berat.
+                'is_weighted' => (bool) $d->product?->is_weighted,
                 'qty' => (float) $d->qty,
                 'unit_price' => (float) $d->unit_price,
                 'price' => (float) $d->price,

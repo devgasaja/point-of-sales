@@ -24,6 +24,10 @@ class Product extends Model
         'max_stock' => 'integer',
         'is_composite' => 'boolean',
         'track_stock' => 'boolean',
+        'is_variant_parent' => 'boolean',
+        'is_weighted' => 'boolean',
+        'weight_presets' => 'array',
+        'variant_sort' => 'integer',
     ];
 
     protected $fillable = [
@@ -42,11 +46,78 @@ class Product extends Model
         'max_stock',
         'is_composite',
         'track_stock',
+        'parent_id',
+        'variant_name',
+        'variant_sort',
+        'is_variant_parent',
+        'is_weighted',
+        'weight_presets',
     ];
 
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Produk induk dari sebuah varian (null bila produk tunggal).
+     */
+    public function parent()
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    /**
+     * Varian-varian milik produk induk.
+     */
+    public function variants()
+    {
+        return $this->hasMany(self::class, 'parent_id')->orderBy('variant_sort')->orderBy('title');
+    }
+
+    /**
+     * Hanya produk yang boleh muncul di katalog POS: induk varian tidak dijual
+     * langsung, jadi harus disaring agar kasir tidak menjual "wadah" kosong.
+     */
+    public function scopeSellable($query)
+    {
+        return $query->where('is_variant_parent', false)
+            ->where('is_composite', false);
+    }
+
+    public function scopeWeighted($query)
+    {
+        return $query->where('is_weighted', true);
+    }
+
+    public function isVariant(): bool
+    {
+        return $this->parent_id !== null;
+    }
+
+    /**
+     * Label tampil yang menggabungkan judul induk + nama varian.
+     */
+    public function displayTitle(): string
+    {
+        return $this->variant_name
+            ? $this->title.' — '.$this->variant_name
+            : $this->title;
+    }
+
+    /**
+     * Preset berat dalam gram yang siap dipakai kasir. Produk timbang tanpa
+     * preset tetap bisa dijual lewat input manual, jadi default dibuat umum.
+     */
+    public function weightPresetValues(): array
+    {
+        $presets = $this->weight_presets;
+
+        if (! is_array($presets) || $presets === []) {
+            return [250, 500, 1000];
+        }
+
+        return array_values(array_filter(array_map('intval', $presets), fn (int $g) => $g > 0));
     }
 
     public function warehouses(): BelongsToMany

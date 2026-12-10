@@ -32,6 +32,9 @@ class ProductResource extends JsonResource
             'tax_rate' => (float) $this->tax_rate,
             'is_composite' => (bool) $this->is_composite,
             'track_stock' => (bool) $this->tracksStock(),
+            // Produk curah: POS perlu tahu untuk membuka kalkulator berat.
+            'is_weighted' => (bool) $this->is_weighted,
+            'weight_presets' => $this->is_weighted ? $this->weightPresetValues() : [],
             'modifier_groups' => $this->whenLoaded('modifierGroups', fn () => app(ModifierService::class)
                 ->attachableGroups($this->resource)
                 ->map(fn ($group) => [

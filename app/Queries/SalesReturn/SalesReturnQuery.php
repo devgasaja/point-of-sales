@@ -130,6 +130,7 @@ class SalesReturnQuery
                         'barcode' => $detail->product->barcode,
                         'sku' => $detail->product->sku,
                     ] : null,
+                    'is_weighted' => (bool) $detail->product?->is_weighted,
                     'qty' => $qtySold,
                     'price' => (int) $detail->price,
                     'returned_completed_qty' => $completedReturnedQty,

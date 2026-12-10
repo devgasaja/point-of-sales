@@ -138,6 +138,47 @@ export function formatPercentage(value = 0) {
     });
 }
 
+/**
+ * Label berat untuk produk curah (timbang).
+ *
+ * `units.qty` menyimpan gram sebagai integer, jadi 250 -> "250 g" dan
+ * 1500 -> "1,5 kg". Dipakai di keranjang, struk layar, dan ESC/POS supaya
+ * kasir dan pelanggan melihat satuan yang masuk akal, bukan "250x".
+ *
+ * Nilai bukan-angka dikembalikan sebagai string kosong agar pemanggil bisa
+ * jatuh ke tampilan qty biasa.
+ */
+export function formatWeight(grams) {
+    const value = Math.round(Number(grams ?? 0));
+
+    if (!Number.isFinite(value) || value <= 0) return "";
+
+    if (value < 1000) return `${value} g`;
+
+    // Maksimal 3 desimal, lalu buang nol di belakang: 1500 -> "1,5", 2000 -> "2".
+    const kg = Number((value / 1000).toFixed(3));
+
+    return `${formatNumber(kg, { maximumFractionDigits: 3 })} kg`;
+}
+
+/**
+ * Qty satu baris untuk ditampilkan/dicetak.
+ *
+ * Memakai label berat bila item ditandai produk curah, selain itu angka qty
+ * apa adanya. `is_weighted` bisa datang dari relasi produk atau flag langsung.
+ */
+export function formatQtyLabel(item) {
+    if (!item) return "";
+
+    const weighted = item.is_weighted ?? item.product?.is_weighted;
+
+    if (weighted) {
+        return formatWeight(item.qty) || String(item.qty ?? "");
+    }
+
+    return String(item.qty ?? "");
+}
+
 export function formatDate(value, options = {}) {
     const date = toDate(value);
     if (!date) return "-";

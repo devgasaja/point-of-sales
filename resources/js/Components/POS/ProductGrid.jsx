@@ -7,7 +7,7 @@ import { getProductImageUrl } from "@/Utils/imageUrl";
 import { formatCurrency } from "@/Utils/format";
 
 // Single Product Card
-function ProductCard({ product, onAddToCart, onSelectModifiers, isAdding }) {
+function ProductCard({ product, onAddToCart, onSelectModifiers, onSelectWeight, isAdding }) {
     const { t } = useTranslation();
     const tracksStock = product.track_stock !== false;
     const hasStock = !tracksStock || Number(product.stock) > 0;
@@ -49,6 +49,11 @@ function ProductCard({ product, onAddToCart, onSelectModifiers, isAdding }) {
                     if (!hasStock || isAdding) return;
                     if (product.has_modifiers && onSelectModifiers) {
                         onSelectModifiers(product, selectedUnit);
+                        return;
+                    }
+                    // Produk curah ditimbang dulu; qty-nya gram, bukan pcs.
+                    if (product.is_weighted && onSelectWeight) {
+                        onSelectWeight(product);
                         return;
                     }
                     onAddToCart(product, selectedUnit);
@@ -229,6 +234,7 @@ export default function ProductGrid({
     onSearchChange,
     onAddToCart,
     onSelectModifiers,
+    onSelectWeight,
     addingProductId,
     searchInputRef,
 }) {
@@ -295,6 +301,7 @@ export default function ProductGrid({
                                 product={product}
                                 onAddToCart={onAddToCart}
                                 onSelectModifiers={onSelectModifiers}
+                                onSelectWeight={onSelectWeight}
                                 isAdding={addingProductId === product.id}
                             />
                         ))}

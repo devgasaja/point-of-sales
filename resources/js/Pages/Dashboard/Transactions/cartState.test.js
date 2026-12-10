@@ -23,6 +23,18 @@ describe('optimisticLine', () => {
         expect(line.price).toBe(95000);
         expect(line.unit).toEqual({ id: 3, name: 'BOX', symbol: 'BOX' });
     });
+
+    it('memakai gram utuh sebagai qty tanpa menskalakan harga di klien', () => {
+        const line = optimisticLine(
+            { product: { id: 9, title: 'Gula Curah', sell_price: 3750 }, extras: { qty: 250 } },
+            1000
+        );
+
+        // 250 gram dikirim apa adanya karena kolom qty bertipe INTEGER.
+        expect(line.qty).toBe(250);
+        // Harga baris dihitung server (per gram), bukan dikalikan ulang di klien.
+        expect(line.price).toBe(3750);
+    });
 });
 
 describe('applyCartAction', () => {

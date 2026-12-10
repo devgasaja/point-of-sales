@@ -113,3 +113,50 @@ describe.skipIf(!built)('built stylesheet', () => {
         expect(css).toContain('--border-default:var(--color-slate-200)');
     });
 });
+
+/*
+ * Regression: `border` without a colour class paints a black outline.
+ *
+ * v4's `border` utility only sets `border-width`; it does not default the
+ * colour the way v3's preflight did. An uncoloured `border` therefore resolves
+ * to `currentColor`, so any surface whose text inherits the document default
+ * (e.g. the navbar dropdowns) rendered a hard black ring — the exact symptom
+ * that showed up on the account and notification menus.
+ *
+ * This scans the source rather than the build, because the offending class can
+ * sit on either side of a template literal.
+ */
+describe('border utilities', () => {
+    const walk = (dir) =>
+        readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+            const path = `${dir}/${entry.name}`;
+            if (entry.isDirectory()) return walk(path);
+            return entry.name.endsWith('.jsx') ? [path] : [];
+        });
+
+    const colourClass =
+        /(?<!dark:)\bborder-(x|y|t|r|b|l|s|e)?-?(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black|transparent|current|primary|accent|danger|warning|success|info)\b|\$\{|tones\[/;
+
+    it('always pairs a border width with a colour', () => {
+        const offenders = [];
+
+        for (const file of walk('resources/js')) {
+            readFileSync(file, 'utf8')
+                .split('\n')
+                .forEach((line, index) => {
+                    if (!/className=/.test(line)) return;
+                    // `dark:`-only colours do not help the light theme, which is
+                    // where the black ring showed up, so they are stripped first.
+                    const light = line.replace(/dark:[\w:./[\]-]+/g, '');
+                    // A width utility on its own: `border`, `border-b`, `border-t`…
+                    if (!/(?<![\w-])border(-[trblxyse])?(?![\w-])/.test(light)) return;
+                    if (colourClass.test(light)) return;
+                    // `border-0` / `border-2` carry their own width, no colour needed.
+                    if (/(?<![\w-])border-\d/.test(light)) return;
+                    offenders.push(`${file}:${index + 1} ${line.trim()}`);
+                });
+        }
+
+        expect(offenders, offenders.join('\n')).toEqual([]);
+    });
+});

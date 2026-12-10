@@ -172,6 +172,8 @@ export default function Print({ transaction }) {
                 qty: Number(item.qty),
                 name: item.product?.title ?? item.product?.name ?? "Item",
                 price: Number(item.price),
+                // Produk curah: qty dalam gram, ESC/POS harus cetak "250 g".
+                is_weighted: Boolean(item.is_weighted ?? item.product?.is_weighted),
             })),
             money: formatCurrency,
             subtotal: baseSubtotal,

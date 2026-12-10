@@ -1,6 +1,8 @@
 // ponytail: raw ESC/POS byte generator — no heavy lib, 58mm/80mm + cutter + drawer kick
 // Upgrade path: image/logo support, codepage mapping if store sells non-ASCII heavy.
 
+import { formatQtyLabel } from "./format";
+
 const ESC = 0x1b;
 const GS = 0x1d;
 
@@ -43,7 +45,12 @@ function buildReceiptBytes(data, paperSize = "80mm") {
     line();
 
     for (const item of data.items || []) {
-        const name = `${item.qty}x ${item.name}`.slice(0, width);
+        // Produk curah menyimpan qty dalam gram: cetak "250 g", bukan "250x".
+        const qtyLabel = formatQtyLabel(item);
+        const qtyText = item.is_weighted || item.product?.is_weighted
+            ? qtyLabel
+            : `${qtyLabel}x`;
+        const name = `${qtyText} ${item.name}`.slice(0, width);
         bytes.push(...textBytes(name + "\n"));
         leftRight("", data.money(item.price));
     }

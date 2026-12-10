@@ -13,7 +13,7 @@ import PageHeader from '@/Components/UI/PageHeader';
 import { IconArrowLeft, IconCheck, IconDeviceFloppy } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 import Badge from '@/Components/UI/Badge';
-import { formatCurrency, formatDateTime } from '@/Utils/format';
+import { formatCurrency, formatDateTime, formatWeight } from '@/Utils/format';
 import { salesReturnStatus } from '@/Utils/status';
 import { useTranslation } from 'react-i18next';
 
@@ -70,7 +70,11 @@ export default function SalesReturnForm({
                 restock_to_inventory: true,
             };
             const qtyReturn = Number(current.qty_return || 0);
-            const subtotal = qtyReturn * Number(detail.price || 0);
+            // detail.price adalah total baris, bukan harga satuan.
+            const lineQty = Math.max(1, Number(detail.qty || 0));
+            const subtotal = Math.round(
+                (Number(detail.price || 0) * qtyReturn) / lineQty,
+            );
 
             return {
                 ...detail,
@@ -264,9 +268,19 @@ export default function SalesReturnForm({
                                                 </p>
                                             </div>
                                         </Table.Td>
-                                        <Table.Td>{item.qty}</Table.Td>
-                                        <Table.Td>{item.returned_completed_qty}</Table.Td>
-                                        <Table.Td>{item.remaining_returnable_qty}</Table.Td>
+                                        <Table.Td>
+                                            {item.is_weighted ? formatWeight(item.qty) : item.qty}
+                                        </Table.Td>
+                                        <Table.Td>
+                                            {item.is_weighted
+                                                ? formatWeight(item.returned_completed_qty)
+                                                : item.returned_completed_qty}
+                                        </Table.Td>
+                                        <Table.Td>
+                                            {item.is_weighted
+                                                ? formatWeight(item.remaining_returnable_qty)
+                                                : item.remaining_returnable_qty}
+                                        </Table.Td>
                                         <Table.Td>
                                             <Input
                                                 type="number"
@@ -284,6 +298,11 @@ export default function SalesReturnForm({
                                                 }
                                                 className="w-24"
                                             />
+                                            {item.is_weighted && (
+                                                <span className="ml-1 text-xs text-slate-500">
+                                                    gram
+                                                </span>
+                                            )}
                                         </Table.Td>
                                         <Table.Td>
                                             <Input

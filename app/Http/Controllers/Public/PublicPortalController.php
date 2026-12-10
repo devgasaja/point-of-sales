@@ -37,6 +37,7 @@ class PublicPortalController extends Controller
                     'product_title' => $d->product?->title ?? '-',
                     'qty' => $d->qty,
                     'price' => (int) $d->price,
+                    'is_weighted' => (bool) $d->product?->is_weighted,
                 ]),
                 'receivable' => $transaction->receivable ? [
                     'id' => $transaction->receivable->id,

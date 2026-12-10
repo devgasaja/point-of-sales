@@ -19,6 +19,7 @@ export default function usePosCart({ products, carts, onCartState, applyOptimist
     const [addingProductId, setAddingProductId] = useState(null);
     const [removingItemId, setRemovingItemId] = useState(null);
     const [modifierTarget, setModifierTarget] = useState(null);
+    const [weightTarget, setWeightTarget] = useState(null);
     const [updatingCartId, setUpdatingCartId] = useState(null);
     const [isHolding, setIsHolding] = useState(false);
 
@@ -56,6 +57,12 @@ export default function usePosCart({ products, carts, onCartState, applyOptimist
             return;
         }
 
+        // Produk curah: kasir menimbang dulu, bukan menambah 1 pcs.
+        if (product.is_weighted) {
+            handleSelectWeight(product);
+            return;
+        }
+
         // handleAddToCart already reports success/failure via toast.
         handleAddToCart(product);
     };
@@ -68,16 +75,18 @@ export default function usePosCart({ products, carts, onCartState, applyOptimist
     const handleAddToCart = async (product, unit = null, extras = {}) => {
         if (!product?.id) return;
 
+        const qty = extras.qty ?? 1;
+
         setAddingProductId(product.id);
 
         // Show the line immediately; the server response reconciles the total.
-        applyOptimistic?.({ type: "add", product, unit, extras });
+        applyOptimistic?.({ type: "add", product, unit, extras: { ...extras, qty } });
 
         try {
             const response = await addToCart({
                 product_id: product.id,
                 sell_price: unit ? unit.sell_price : product.sell_price,
-                qty: 1,
+                qty,
                 unit_id: unit ? unit.unit_id : undefined,
                 modifier_ids: extras.modifier_ids ?? [],
                 note: extras.note ?? null,
@@ -91,6 +100,20 @@ export default function usePosCart({ products, carts, onCartState, applyOptimist
         } finally {
             setAddingProductId(null);
         }
+    };
+
+    /**
+     * Produk curah dijual per berat, jadi kasir harus memasukkan gram dulu.
+     * Dipakai bersama oleh grid produk dan pemindaian barcode.
+     */
+    const handleSelectWeight = (product) => {
+        setWeightTarget(product);
+    };
+
+    const handleConfirmWeight = ({ product, grams }) => {
+        // Kirim gram utuh (integer) karena `carts.qty` bertipe INTEGER.
+        handleAddToCart(product, null, { qty: Math.round(grams) });
+        setWeightTarget(null);
     };
 
     const handleSelectModifiers = (product, unit = null) => {
@@ -206,6 +229,10 @@ export default function usePosCart({ products, carts, onCartState, applyOptimist
         handleAddToCart,
         modifierTarget,
         setModifierTarget,
+        weightTarget,
+        setWeightTarget,
+        handleSelectWeight,
+        handleConfirmWeight,
         handleSelectModifiers,
         handleConfirmModifiers,
         handleEditModifiers,

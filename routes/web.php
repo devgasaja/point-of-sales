@@ -32,6 +32,7 @@ use App\Http\Controllers\Apps\PaymentSettingController;
 use App\Http\Controllers\Apps\PriceListController;
 use App\Http\Controllers\Apps\PricingRuleController;
 use App\Http\Controllers\Apps\ProductController;
+use App\Http\Controllers\Apps\ProductVariantController;
 use App\Http\Controllers\Apps\PurchaseOrderController;
 use App\Http\Controllers\Apps\ReceivableController;
 use App\Http\Controllers\Apps\SalesmanController;
@@ -153,6 +154,18 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth']], function () {
         ->middlewareFor(['create', 'store'], 'permission:products-create')
         ->middlewareFor(['edit', 'update'], 'permission:products-edit')
         ->middlewareFor('destroy', 'permission:products-delete');
+
+    // varian produk & produk timbang (curah)
+    Route::get('/product-variants', [ProductVariantController::class, 'index'])
+        ->middleware('permission:products-access')->name('product-variants.index');
+    Route::post('/product-variants', [ProductVariantController::class, 'store'])
+        ->middleware('permission:products-create')->name('product-variants.store');
+    Route::put('/product-variants/{product}', [ProductVariantController::class, 'sync'])
+        ->middleware('permission:products-edit')->name('product-variants.sync');
+    Route::put('/product-variants/{product}/weight', [ProductVariantController::class, 'updateWeight'])
+        ->middleware('permission:products-edit')->name('product-variants.weight');
+    Route::get('/product-variants/{product}/calculator', [ProductVariantController::class, 'calculator'])
+        ->middleware('permission:products-access')->name('product-variants.calculator');
 
     // import/export
     Route::get('/export/products', [ImportExportController::class, 'exportProducts'])->middleware('permission:products-export')->name('export.products');

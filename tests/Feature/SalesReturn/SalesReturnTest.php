@@ -480,6 +480,41 @@ class SalesReturnTest extends TestCase
         ]);
     }
 
+    public function test_partial_return_of_weighted_product_is_prorated(): void
+    {
+        $user = $this->createUserWithPermissions([
+            'transactions-access',
+            'sales-returns-access',
+            'sales-returns-create',
+        ]);
+
+        // 1000 gram @ Rp 60/g = Rp 60.000 per baris.
+        [$transaction, $detail] = $this->createTransaction($user, qty: 1000);
+
+        $response = $this
+            ->actingAs($user)
+            ->post(route('sales-returns.store', $transaction), [
+                'return_type' => 'refund_cash',
+                'notes' => 'Retur sebagian timbangan',
+                'items' => [
+                    [
+                        'transaction_detail_id' => $detail->id,
+                        'qty_return' => 250,
+                        'return_reason' => 'Timbangan lebih',
+                        'restock_to_inventory' => true,
+                    ],
+                ],
+            ]);
+
+        $salesReturn = SalesReturn::firstOrFail();
+        $response->assertRedirect(route('sales-returns.show', $salesReturn));
+
+        // 250/1000 x 60.000 = 15.000, bukan 250 x 60.000.
+        $this->assertSame(15000, $salesReturn->total_return_amount);
+        $this->assertSame(15000, $salesReturn->refund_amount);
+        $this->assertSame(60, $salesReturn->items()->first()->unit_price);
+    }
+
     private function createUserWithPermissions(array $permissions): User
     {
         $user = User::factory()->create();

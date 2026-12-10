@@ -1,7 +1,7 @@
 import Button, { IconButton } from "@/Components/UI/Button";
 import { HoldButton } from "@/Components/POS/HeldTransactions";
 import { getProductImageUrl } from "@/Utils/imageUrl";
-import { formatCurrency } from "@/Utils/format";
+import { formatCurrency, formatQtyLabel } from "@/Utils/format";
 import { useTranslation } from "react-i18next";
 import { IconShoppingCart, IconTrash } from "@tabler/icons-react";
 
@@ -149,14 +149,14 @@ export default function PosCartTable({
                                                     {formatCurrency(
                                                         baseUnitPrice
                                                     )}{" "}
-                                                    × {item.qty}
+                                                    × {formatQtyLabel(item)}
                                                 </p>
                                             )}
                                         <p>
                                             {formatCurrency(
                                                 effectiveUnitPrice
                                             )}{" "}
-                                            × {item.qty}
+                                            × {formatQtyLabel(item)}
                                         </p>
                                         {pricingRule && (
                                             <p className="mt-0.5 text-[11px] font-medium text-rose-500">

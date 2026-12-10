@@ -161,6 +161,22 @@
     }
 }
 
+/*
+ * Buttons should read as clickable.
+ *
+ * `<button>` does not get the browser's hand cursor by default (unlike `<a>`),
+ * so every unstyled trigger — Headless UI's `Menu.Button`/`Listbox.Button`,
+ * native form controls, hand-rolled buttons — looked inert on hover while the
+ * shared `Button` did not. This restores the hand app-wide; disabled controls
+ * keep the "not allowed" cursor.
+ */
+@layer base {
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+}
+
 /* Google Fonts - loaded via HTML head for better performance */
 
 /* Smooth in-page anchor scrolling (chip nav on /fitur, roadmap jumps) */

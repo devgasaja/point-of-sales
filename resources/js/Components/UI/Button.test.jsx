@@ -51,6 +51,14 @@ describe('Button', () => {
         expect(link).toHaveClass('inline-flex');
     });
 
+    it('reads as clickable', () => {
+        // `<button>` has no hand cursor by default, so every shared Button must
+        // opt into one; disabled buttons keep the "not allowed" cursor.
+        render(<Button>Simpan</Button>);
+
+        expect(screen.getByRole('button', { name: 'Simpan' })).toHaveClass('cursor-pointer');
+    });
+
     it('keeps a disabled link out of the tab order', () => {
         render(
             <Button as="a" href="/kategori" disabled>

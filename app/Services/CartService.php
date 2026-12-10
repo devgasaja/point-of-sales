@@ -93,6 +93,7 @@ class CartService
         // Composite branch skips unit logic; a null unit_id is fine there.
         $unitId = null;
         $conversionFactor = 1;
+        $pricePerUnit = $qty;
 
         if ($product->is_composite) {
             $product->load('components');
@@ -109,6 +110,7 @@ class CartService
 
             // Composite price = sum of component prices.
             $sellPrice = (int) $product->components->sum(fn ($c) => $c->sell_price * (float) $c->pivot->qty);
+            $pricePerUnit = $qty;
         } else {
             $unitId = isset($data['unit_id']) ? (int) $data['unit_id'] : $product->baseUnit()?->id;
 
@@ -129,8 +131,21 @@ class CartService
                 }
             }
 
-            $sellPrice = $this->unitConversionService->getSellPrice($product, $unitId);
-            $conversionFactor = $product->units()->where('unit_id', $unitId)->first()?->pivot->conversion_factor ?? 1;
+            if ($product->is_weighted) {
+                // Produk curah: `qty` adalah gram utuh (integer) dan
+                // `products.sell_price` adalah harga per kilogram, sehingga
+                // harga baris harus dihitung per gram agar tidak 1000x lipat.
+                $qty = (int) round($qty);
+                app(WeightedProductService::class)->assertWeight($qty);
+
+                $sellPrice = (int) $product->sell_price;
+                $conversionFactor = 1;
+                $pricePerUnit = $qty / WeightedProductService::GRAMS_PER_UNIT;
+            } else {
+                $sellPrice = $this->unitConversionService->getSellPrice($product, $unitId);
+                $conversionFactor = $product->units()->where('unit_id', $unitId)->first()?->pivot->conversion_factor ?? 1;
+                $pricePerUnit = $qty;
+            }
         }
 
         $unitPrice = $sellPrice + $modifierDelta;
@@ -145,7 +160,15 @@ class CartService
 
         if ($cart) {
             $cart->increment('qty', $qty);
-            $cart->price = $unitPrice * $cart->qty;
+            $cart->refresh();
+
+            // Harga dihitung ulang dari total qty baris, bukan hanya penambahannya.
+            // Produk timbang memakai gram, jadi dibagi 1000 agar tetap per gram.
+            $totalUnits = $product->is_weighted
+                ? $cart->qty / WeightedProductService::GRAMS_PER_UNIT
+                : $cart->qty;
+
+            $cart->price = (int) round($unitPrice * $totalUnits);
             $cart->save();
 
             return $cart;
@@ -158,7 +181,7 @@ class CartService
             'unit_id' => $unitId,
             'conversion_factor' => $conversionFactor,
             'qty' => $qty,
-            'price' => $unitPrice * $qty,
+            'price' => (int) round($unitPrice * $pricePerUnit),
             'note' => $note,
             'line_signature' => $lineSignature,
         ]);

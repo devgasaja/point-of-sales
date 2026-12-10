@@ -4,7 +4,9 @@ import {
     formatDate,
     formatDateTime,
     formatNumber,
+    formatQtyLabel,
     formatTime,
+    formatWeight,
     getFormatContext,
     setFormatContext,
 } from "./format";
@@ -73,5 +75,31 @@ describe("format utilities", () => {
         expect(formatTime("2026-11-29T14:30:00", { hour: "2-digit" })).toMatch(
             /14/
         );
+    });
+
+    it("formats grams as a readable weight label", () => {
+        expect(formatWeight(250)).toBe("250 g");
+        expect(formatWeight(1)).toBe("1 g");
+        expect(formatWeight(1000)).toBe("1 kg");
+        expect(formatWeight(1500)).toBe("1,5 kg");
+        expect(formatWeight(2000)).toBe("2 kg");
+    });
+
+    it("returns an empty weight label for invalid input", () => {
+        expect(formatWeight(0)).toBe("");
+        expect(formatWeight(null)).toBe("");
+        expect(formatWeight(undefined)).toBe("");
+        expect(formatWeight(-50)).toBe("");
+    });
+
+    it("uses a weight label only for weighted lines", () => {
+        expect(formatQtyLabel({ qty: 250, is_weighted: true })).toBe("250 g");
+        expect(formatQtyLabel({ qty: 250, product: { is_weighted: true } })).toBe(
+            "250 g"
+        );
+        // Produk biasa tetap menampilkan qty apa adanya.
+        expect(formatQtyLabel({ qty: 3, is_weighted: false })).toBe("3");
+        expect(formatQtyLabel({ qty: 3 })).toBe("3");
+        expect(formatQtyLabel(null)).toBe("");
     });
 });

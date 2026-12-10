@@ -8,6 +8,7 @@ use App\Http\Resources\ProductResource;
 use App\Http\Traits\ApiResponder;
 use App\Models\Product;
 use App\Services\CashierShiftService;
+use App\Services\WeightedProductService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -17,6 +18,7 @@ class CatalogController extends Controller
 
     public function __construct(
         private readonly CashierShiftService $cashierShiftService,
+        private readonly WeightedProductService $weightedProductService,
     ) {}
 
     public function products(Request $request): JsonResponse
@@ -25,6 +27,9 @@ class CatalogController extends Controller
         $warehouseId = $shift?->warehouse_id;
 
         $products = Product::query()
+            // Induk varian tidak dijual langsung — stoknya nol dan tidak punya
+            // harga final, jadi harus hilang dari katalog kasir.
+            ->where('is_variant_parent', false)
             ->with(['category', 'modifierGroups.modifiers', 'modifierOverrides'])
             ->when($warehouseId, function ($q) use ($warehouseId) {
                 $q->where(function ($sub) use ($warehouseId) {
@@ -66,6 +71,7 @@ class CatalogController extends Controller
         $warehouseId = $shift?->warehouse_id;
 
         $product = Product::whereRaw('LOWER(barcode) = ?', [strtolower($validated['barcode'])])
+            ->where('is_variant_parent', false)
             ->when($warehouseId, fn ($q) => $q->whereHas('warehouses', fn ($w) => $w->where('product_warehouse.warehouse_id', $warehouseId)))
             ->first();
 
@@ -84,6 +90,12 @@ class CatalogController extends Controller
             'name' => $u->name,
             'conversion_factor' => (float) $u->pivot->conversion_factor,
         ]);
+
+        // Produk timbang: kasir butuh harga per kg + preset berat untuk
+        // menghitung langsung setelah scan, tanpa membuka layar lain.
+        if ($product->is_weighted) {
+            $data['weight'] = $this->weightedProductService->describe($product);
+        }
 
         return $this->ok($data, 'Produk ditemukan');
     }
